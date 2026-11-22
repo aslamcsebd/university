@@ -53,7 +53,7 @@
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Qty</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Purpose</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Issued At</th>
-                    </tr>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($recent as $issue)
@@ -62,9 +62,9 @@
                         <td class="px-4 py-3 text-center font-bold text-orange-600">{{ $issue->quantity }}</td>
                         <td class="px-4 py-3 text-gray-500">{{ $issue->purpose ?? '—' }}</td>
                         <td class="px-4 py-3 text-gray-500">{{ $issue->issued_at->format('d M Y H:i') }}</td>
-                    </tr>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$issue" /></td></tr>
                     @empty
-                    <tr><td colspan="4" class="px-4 py-8 text-center text-gray-400">No recent issues.</td></tr>
+                    <tr><td colspan="5" class="px-4 py-8 text-center text-gray-400">No recent issues.</td></tr>
                     @endforelse
                 </tbody>
             </table>

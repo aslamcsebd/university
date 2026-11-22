@@ -30,7 +30,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">To</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Days</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
-                    <th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -45,7 +45,7 @@
                         @php $sc=['pending'=>'bg-yellow-100 text-yellow-700','approved'=>'bg-green-100 text-green-700','rejected'=>'bg-red-100 text-red-700']; @endphp
                         <span class="px-2 py-0.5 rounded-full text-xs {{ $sc[$app->status] ?? 'bg-gray-100 text-gray-600' }}">{{ ucfirst($app->status) }}</span>
                     </td>
-                    <td class="px-5 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$app" /></td><td class="px-5 py-3 text-right">
                         @if($app->status === 'pending')
                         <div class="flex items-center justify-end gap-1">
                             @access('staff-leave.approve')
@@ -65,7 +65,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No leave applications found.</td></tr>
+                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No leave applications found.</td></tr>
                 @endforelse
             </tbody>
         </table>

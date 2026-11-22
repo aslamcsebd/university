@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class LeaveBalance extends Model
+class LeaveBalance extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['staff_id', 'leave_type_id', 'year', 'entitlement', 'used', 'balance'];

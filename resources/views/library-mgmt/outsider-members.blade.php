@@ -38,11 +38,7 @@
                     <td class="px-4 py-3 {{ $member->valid_until->isPast() ? 'text-red-600 font-semibold' : 'text-gray-600' }}">
                         {{ $member->valid_until->format('d M Y') }}
                     </td>
-                    <td class="px-4 py-3 text-center">
-                        <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $member->is_active ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700' }}">
-                            {{ $member->is_active ? 'Active' : 'Inactive' }}
-                        </span>
-                    </td>
+                    <td class="px-4 py-3 text-center"><x-record-status-switch :record="$member" /></td>
                     <td class="px-4 py-3 text-right">
                         <form method="POST" action="{{ route('library.members.destroy', $member) }}" onsubmit="return confirm('Remove member?')">
                             @csrf @method('DELETE')

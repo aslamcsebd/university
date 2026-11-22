@@ -38,7 +38,7 @@
             <span class="text-sm text-gray-400">{{ $results->total() }} records</span>
         </div>
         <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Course</th><th class="text-left px-5 py-3 font-medium text-gray-600">Marks</th><th class="text-left px-5 py-3 font-medium text-gray-600">%</th><th class="text-left px-5 py-3 font-medium text-gray-600">Grade</th><th class="text-left px-5 py-3 font-medium text-gray-600">GPA</th><th class="text-left px-5 py-3 font-medium text-gray-600">Pass</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th></tr></thead>
+            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Course</th><th class="text-left px-5 py-3 font-medium text-gray-600">Marks</th><th class="text-left px-5 py-3 font-medium text-gray-600">%</th><th class="text-left px-5 py-3 font-medium text-gray-600">Grade</th><th class="text-left px-5 py-3 font-medium text-gray-600">GPA</th><th class="text-left px-5 py-3 font-medium text-gray-600">Pass</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($results as $result)
                 <tr class="hover:bg-gray-50">
@@ -50,9 +50,9 @@
                     <td class="px-5 py-3 text-gray-700">{{ $result->gpa_point }}</td>
                     <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $result->is_pass ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{ $result->is_pass ? 'Pass' : 'Fail' }}</span></td>
                     <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $result->is_published ? 'bg-blue-100 text-blue-700' : 'bg-yellow-100 text-yellow-700' }}">{{ $result->is_published ? 'Published' : 'Draft' }}</span></td>
-                </tr>
+                <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$result" /></td></tr>
                 @empty
-                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No results yet. Select a semester and click "Process Results".</td></tr>
+                <tr><td colspan="9" class="px-5 py-12 text-center text-gray-400">No results yet. Select a semester and click "Process Results".</td></tr>
                 @endforelse
             </tbody>
         </table>

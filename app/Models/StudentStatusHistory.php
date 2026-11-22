@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class StudentStatusHistory extends Model
+class StudentStatusHistory extends ApplicationModel
 {
     use HasUuids;
     protected $table = 'student_status_history';

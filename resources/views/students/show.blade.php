@@ -58,10 +58,10 @@
             <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
                 <div class="px-5 py-4 border-b border-gray-100"><h3 class="font-semibold text-gray-900">Enrollment History</h3></div>
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Semester</th><th class="text-left px-5 py-2 font-medium text-gray-600">Section</th><th class="text-left px-5 py-2 font-medium text-gray-600">Enrolled</th><th class="text-left px-5 py-2 font-medium text-gray-600">Status</th></tr></thead>
+                    <thead class="bg-gray-50"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Semester</th><th class="text-left px-5 py-2 font-medium text-gray-600">Section</th><th class="text-left px-5 py-2 font-medium text-gray-600">Enrolled</th><th class="text-left px-5 py-2 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
                     <tbody class="divide-y divide-gray-100">
                         @foreach($student->enrollments as $enroll)
-                        <tr><td class="px-5 py-2 text-gray-700">{{ $enroll->semester?->name }}</td><td class="px-5 py-2 text-gray-500">{{ $enroll->section?->name ?? '—' }}</td><td class="px-5 py-2 text-gray-500">{{ $enroll->enrolled_at?->format('d M Y') }}</td><td class="px-5 py-2"><span class="px-2 py-0.5 rounded-full text-xs {{ $enroll->status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">{{ ucfirst($enroll->status) }}</span></td></tr>
+                        <tr><td class="px-5 py-2 text-gray-700">{{ $enroll->semester?->name }}</td><td class="px-5 py-2 text-gray-500">{{ $enroll->section?->name ?? '—' }}</td><td class="px-5 py-2 text-gray-500">{{ $enroll->enrolled_at?->format('d M Y') }}</td><td class="px-5 py-2"><span class="px-2 py-0.5 rounded-full text-xs {{ $enroll->status === 'active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">{{ ucfirst($enroll->status) }}</span></td><td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$enroll" /></td></tr>
                         @endforeach
                     </tbody>
                 </table>
@@ -74,6 +74,7 @@
                 @forelse($student->notes as $note)
                 <div class="mb-3 pb-3 border-b border-gray-100 last:border-0">
                     <p class="text-sm text-gray-700">{{ $note->note }}</p>
+                    <div class="mt-2"><x-record-status-switch :record="$note" /></div>
                     <p class="text-xs text-gray-400 mt-1">{{ $note->creator?->name }} — {{ $note->created_at->format('d M Y H:i') }}</p>
                 </div>
                 @empty<p class="text-sm text-gray-400">No notes.</p>@endforelse

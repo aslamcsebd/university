@@ -2,12 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-class Payment extends Model
+class Payment extends ApplicationModel
 {
     use HasUuids, LogsActivity;
 
@@ -29,7 +28,7 @@ class Payment extends Model
     public static function generateReceiptNo(): string
     {
         $year = date('Y');
-        $last = static::where('receipt_no', 'like', "RCP-{$year}-%")->orderByDesc('receipt_no')->first();
+        $last = static::withTrashed()->where('receipt_no', 'like', "RCP-{$year}-%")->orderByDesc('receipt_no')->first();
         $seq  = $last ? (intval(substr($last->receipt_no, -6)) + 1) : 1;
         return "RCP-{$year}-" . str_pad($seq, 6, '0', STR_PAD_LEFT);
     }

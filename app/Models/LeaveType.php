@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class LeaveType extends Model
+class LeaveType extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['name', 'days_allowed', 'applies_to', 'is_paid', 'carry_forward', 'is_active'];

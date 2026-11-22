@@ -11,12 +11,12 @@
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">Vehicles</h2></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Plate No</th><th class="text-left px-5 py-2 font-medium text-gray-600">Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Capacity</th><th class="text-left px-5 py-2 font-medium text-gray-600">Routes</th></tr></thead>
+                <thead class="bg-gray-50 border-b"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Plate No</th><th class="text-left px-5 py-2 font-medium text-gray-600">Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Capacity</th><th class="text-left px-5 py-2 font-medium text-gray-600">Routes</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($vehicles as $v)
-                    <tr><td class="px-5 py-2 font-mono font-medium text-gray-900">{{ $v->plate_no }}</td><td class="px-5 py-2 text-gray-500">{{ ucfirst($v->type) }}</td><td class="px-5 py-2 text-gray-700">{{ $v->capacity }}</td><td class="px-5 py-2 text-gray-500">{{ $v->routes_count }}</td></tr>
+                    <tr><td class="px-5 py-2 font-mono font-medium text-gray-900">{{ $v->plate_no }}</td><td class="px-5 py-2 text-gray-500">{{ ucfirst($v->type) }}</td><td class="px-5 py-2 text-gray-700">{{ $v->capacity }}</td><td class="px-5 py-2 text-gray-500">{{ $v->routes_count }}</td><td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$v" /></td></tr>
                     @empty
-                    <tr><td colspan="4" class="px-5 py-6 text-center text-gray-400">No vehicles.</td></tr>
+                    <tr><td colspan="5" class="px-5 py-6 text-center text-gray-400">No vehicles.</td></tr>
                     @endforelse
                 </tbody>
             </table>
@@ -36,12 +36,12 @@
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">Routes</h2></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Route</th><th class="text-left px-5 py-2 font-medium text-gray-600">Vehicle</th><th class="text-left px-5 py-2 font-medium text-gray-600">Fare</th><th class="text-left px-5 py-2 font-medium text-gray-600">Allocations</th></tr></thead>
+                <thead class="bg-gray-50 border-b"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Route</th><th class="text-left px-5 py-2 font-medium text-gray-600">Vehicle</th><th class="text-left px-5 py-2 font-medium text-gray-600">Fare</th><th class="text-left px-5 py-2 font-medium text-gray-600">Allocations</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($routes as $r)
-                    <tr><td class="px-5 py-2 font-medium text-gray-900">{{ $r->name }}</td><td class="px-5 py-2 text-gray-500">{{ $r->vehicle?->plate_no }}</td><td class="px-5 py-2 text-gray-700">{{ number_format($r->fare,2) }}</td><td class="px-5 py-2 text-gray-500">{{ $r->allocations_count }}</td></tr>
+                    <tr><td class="px-5 py-2 font-medium text-gray-900">{{ $r->name }}</td><td class="px-5 py-2 text-gray-500">{{ $r->vehicle?->plate_no }}</td><td class="px-5 py-2 text-gray-700">{{ number_format($r->fare,2) }}</td><td class="px-5 py-2 text-gray-500">{{ $r->allocations_count }}</td><td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$r" /></td></tr>
                     @empty
-                    <tr><td colspan="4" class="px-5 py-6 text-center text-gray-400">No routes.</td></tr>
+                    <tr><td colspan="5" class="px-5 py-6 text-center text-gray-400">No routes.</td></tr>
                     @endforelse
                 </tbody>
             </table>

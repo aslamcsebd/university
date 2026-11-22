@@ -63,7 +63,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Tax</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Net</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
-                    <th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -79,7 +79,7 @@
                     <td class="px-5 py-3 text-gray-500">{{ number_format($payroll->tax, 2) }}</td>
                     <td class="px-5 py-3 font-semibold text-gray-900">{{ number_format($payroll->net_salary, 2) }}</td>
                     <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $payroll->status_color }}">{{ ucfirst($payroll->status) }}</span></td>
-                    <td class="px-5 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$payroll" /></td><td class="px-5 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
                             @if($payroll->status === 'draft')
                                 @access('payroll.approve')
@@ -105,7 +105,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No payrolls for this period. Click "Generate Payrolls" above.</td></tr>
+                <tr><td colspan="9" class="px-5 py-12 text-center text-gray-400">No payrolls for this period. Click "Generate Payrolls" above.</td></tr>
                 @endforelse
             </tbody>
         </table>

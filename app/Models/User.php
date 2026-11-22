@@ -3,10 +3,9 @@
 namespace App\Models;
 
 use App\Models\Concerns\HasCustomPermissions;
-use App\Models\Concerns\RecordsCreator;
+use App\Models\Concerns\HasRecordLifecycle;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Activitylog\LogOptions;
@@ -14,7 +13,7 @@ use Spatie\Activitylog\Traits\LogsActivity;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasCustomPermissions, HasFactory, LogsActivity, Notifiable, RecordsCreator, SoftDeletes;
+    use HasCustomPermissions, HasFactory, HasRecordLifecycle, LogsActivity, Notifiable;
 
     protected $attributes = ['is_active' => true];
 

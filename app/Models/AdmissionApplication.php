@@ -2,15 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-class AdmissionApplication extends Model
+class AdmissionApplication extends ApplicationModel
 {
-    use HasUuids, SoftDeletes, LogsActivity;
+    use HasUuids, LogsActivity;
 
     protected $fillable = [
         'program_id', 'academic_session_id', 'applicant_name', 'email',
@@ -35,7 +33,7 @@ class AdmissionApplication extends Model
 
     public function program()         { return $this->belongsTo(Program::class); }
     public function academicSession() { return $this->belongsTo(AcademicSession::class); }
-    public function status()          { return $this->belongsTo(AdmissionStatus::class, 'status_id'); }
+    public function admissionStatus() { return $this->belongsTo(AdmissionStatus::class, 'status_id'); }
     public function reviewer()        { return $this->belongsTo(User::class, 'reviewed_by'); }
     public function statusHistory()   { return $this->hasMany(AdmissionStatusHistory::class, 'application_id')->latest(); }
 

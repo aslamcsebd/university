@@ -17,7 +17,7 @@
                         <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $member->person_type=='student'?'bg-purple-100 text-purple-700':'bg-blue-100 text-blue-700' }}">{{ ucfirst($member->person_type) }}</span></td>
                         <td class="px-5 py-3 text-gray-500">{{ $member->valid_until?->format('d M Y') ?? 'No expiry' }}</td>
                         <td class="px-5 py-3 text-gray-700">{{ $member->max_books }}</td>
-                        <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $member->is_active?'bg-green-100 text-green-700':'bg-red-100 text-red-700' }}">{{ $member->is_active?'Active':'Inactive' }}</span></td>
+                        <td class="px-5 py-3"><x-record-status-switch :record="$member" /></td>
                     </tr>
                     @empty
                     <tr><td colspan="5" class="px-5 py-10 text-center text-gray-400">No members yet.</td></tr>

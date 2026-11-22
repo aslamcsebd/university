@@ -18,7 +18,8 @@ class BatchController extends Controller
         if ($request->filled('program')) { $query->where('program_id', $request->program); }
         $batches  = $query->paginate(20)->withQueryString();
         $programs = Program::with('department')->where('is_active', true)->orderBy('name')->get();
-        return view('academic.batches.index', compact('batches', 'programs'));
+        $sessions = AcademicSession::orderBy('name')->get();
+        return view('academic.batches.index', compact('batches', 'programs', 'sessions'));
     }
 
     public function create()

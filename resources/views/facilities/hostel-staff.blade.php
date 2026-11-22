@@ -28,7 +28,7 @@
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Hostel / Room</th>
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Move In</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                    <th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -47,7 +47,7 @@
                             {{ ucfirst($alloc->status) }}
                         </span>
                     </td>
-                    <td class="px-4 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$alloc" /></td><td class="px-4 py-3 text-right">
                         @if($alloc->status === 'active')
                         <form method="POST" action="{{ route('hostel.allocations.vacate', $alloc) }}" onsubmit="return confirm('Vacate?')">
                             @csrf @method('PATCH')
@@ -57,7 +57,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="5" class="px-4 py-8 text-center text-gray-400">No staff allocations yet.</td></tr>
+                <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No staff allocations yet.</td></tr>
                 @endforelse
             </tbody>
         </table>

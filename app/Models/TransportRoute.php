@@ -1,8 +1,7 @@
 <?php
 namespace App\Models;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-class TransportRoute extends Model {
+class TransportRoute extends ApplicationModel {
     use HasUuids;
     protected $fillable = ['vehicle_id','name','from_location','to_location','fare','is_active'];
     protected function casts(): array { return ['is_active'=>'boolean']; }

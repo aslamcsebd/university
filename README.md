@@ -26,20 +26,66 @@ Password: 123456789
 
 ## Sync system setup
 
-With PHP, Composer, Node.js and npm installed, run:
+With PHP 8.3+, Composer, Node.js 20 (20.19+) or 22.12+ and npm installed,
+configure the server's `.env`, including its existing application key, and run:
 
 ```bash
 ./deploy.sh
 ```
 
-The script creates `.env` if missing, prepares storage permissions, installs
-backend and frontend dependencies, generates a missing application key, runs
-migrations, seeds initial roles/settings/users when there are no users, clears
-Laravel caches, links storage and builds frontend assets. Existing environment
-settings and application keys are preserved. It stops if a command fails.
+The script defaults to a live deployment. It preserves the existing `.env` and
+application key, prepares storage permissions, enters maintenance mode, installs
+production PHP dependencies with `composer install --no-dev`, installs frontend
+build dependencies with `npm ci --include=dev --ignore-scripts`, and builds assets
+before database changes. It clears stale configuration and route caches, checks
+the application key and runs pending migrations. Every deployment then runs
+`permissions:sync`, clears the application cache, refreshes the public storage
+symlink and signals queue workers to restart after their current job. A stale
+`public/hot` marker is removed so Laravel serves the built assets. Existing
+environment settings, application keys and permission grants are preserved.
+Configuration, route, event and view caches are rebuilt, then the application
+leaves maintenance mode after all steps succeed. The script stops if a command
+fails; if maintenance mode was enabled, it remains enabled until a successful
+retry. Normal live updates skip initial data seeding.
 
-First setup uses the example's SQLite database. For MySQL, configure `.env` before
-running the script. Start the application afterward with `composer run dev`.
+After each update on the dev server, run from the project root:
+
+```bash
+git pull --ff-only
+bash ./deploy.sh
+```
+
+`deploy.sh` belongs in Git so deployment changes travel with the application.
+A Git push does not execute it automatically; the server's deployment hook or CI
+job must call it after updating the checkout, or you can run the commands above.
+
+The cPanel entry point uses the same deployment sequence:
+
+```bash
+bash scripts/cpanel-deploy.sh /path/to/university
+```
+
+The cPanel server needs the same PHP, Composer, Node.js and npm prerequisites and
+an existing `.env`. If that deployment fails, maintenance mode remains enabled;
+fix the reported error and rerun the cPanel script. Queue workers need an existing
+process manager to start them again after receiving the restart signal.
+
+For local development setup, run:
+
+```bash
+DEPLOY_MODE=development bash ./deploy.sh
+```
+
+Development mode creates a missing `.env` from the example, generates a missing
+key, includes PHP development dependencies and seeds initial roles/settings/users
+only when there are no users. It leaves Laravel caches and maintenance mode
+disabled. First setup uses the example's SQLite database. For MySQL, configure
+`.env` before running the script. Start the application afterward with
+`composer run dev`.
+
+The individual `DEPLOY_CACHE`, `DEPLOY_MAINTENANCE`, `DEPLOY_NO_DEV` and
+`DEPLOY_BOOTSTRAP` switches accept `0` or `1` to override the mode's defaults.
+Use `DEPLOY_BOOTSTRAP=1` only for an intentional initial setup.
 
 For only the frontend build after code changes:
 

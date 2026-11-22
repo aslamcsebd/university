@@ -7,9 +7,10 @@
             <a href="{{ route('admission.statuses.index') }}" class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Status Types</a>
             @endaccess
             @access('admissions.create')
-            <a href="{{ route('admissions.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+            <button onclick="document.getElementById('createAdmissionModal').classList.remove('hidden')"
+                    class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> New Application
-            </a>
+            </button>
             @endaccess
         </div>
     </div>
@@ -53,6 +54,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Session</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Applied</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th>
                     <th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
@@ -67,11 +69,12 @@
                     <td class="px-5 py-3 text-gray-500">{{ $app->program?->name ?? '—' }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $app->academicSession?->name ?? '—' }}</td>
                     <td class="px-5 py-3">
-                        @if($app->status)
-                        <span class="px-2 py-0.5 rounded-full text-xs font-medium text-white" style="background-color: {{ $app->status->color }}">{{ $app->status->name }}</span>
+                        @if($app->admissionStatus)
+                        <span class="px-2 py-0.5 rounded-full text-xs font-medium text-white" style="background-color: {{ $app->admissionStatus->color }}">{{ $app->admissionStatus->name }}</span>
                         @else<span class="text-gray-400 text-xs">—</span>@endif
                     </td>
                     <td class="px-5 py-3 text-gray-500">{{ $app->created_at->format('d M Y') }}</td>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$app" /></td>
                     <td class="px-5 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
                             @access('admissions.show')
@@ -86,12 +89,83 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No applications yet. @access('admissions.create')
-<a href="{{ route('admissions.create') }}" class="text-blue-600">Create one →</a>
+                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No applications yet. @access('admissions.create')
+<button onclick="document.getElementById('createAdmissionModal').classList.remove('hidden')" class="text-blue-600">Create one →</button>
 @endaccess</td></tr>
                 @endforelse
             </tbody>
         </table>
         @if($applications->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $applications->links() }}</div>@endif
     </div>
+
+    {{-- New Application Modal --}}
+    @access('admissions.create')
+    <div id="createAdmissionModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('createAdmissionModal').classList.add('hidden')"></div>
+        <div class="relative bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 sticky top-0 bg-white">
+                <h2 class="text-base font-semibold text-gray-900">New Admission Application</h2>
+                <button type="button" onclick="document.getElementById('createAdmissionModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            @access('admissions.store')
+            <form method="POST" action="{{ route('admissions.store') }}">
+                @csrf
+                <div class="px-6 py-4 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Applicant Name <span class="text-red-500">*</span></label>
+                            <input type="text" name="applicant_name" value="{{ old('applicant_name') }}" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            @error('applicant_name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Email <span class="text-red-500">*</span></label>
+                            <input type="email" name="email" value="{{ old('email') }}" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            @error('email')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                            <input type="text" name="phone" value="{{ old('phone') }}" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Program <span class="text-red-500">*</span></label>
+                            <select name="program_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">— Select Program —</option>
+                                @foreach($programs as $p)<option value="{{ $p->id }}" {{ old('program_id')==$p->id?'selected':'' }}>{{ $p->name }} ({{ $p->level }})</option>@endforeach
+                            </select>
+                            @error('program_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Academic Session</label>
+                            <select name="academic_session_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">— Select Session —</option>
+                                @foreach($sessions as $s)<option value="{{ $s->id }}" {{ old('academic_session_id')==$s->id?'selected':'' }}>{{ $s->name }}</option>@endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Date of Birth</label>
+                            <input type="date" name="dob" value="{{ old('dob') }}" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                            <textarea name="address" rows="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('address') }}</textarea>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Remarks</label>
+                            <textarea name="remarks" rows="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('remarks') }}</textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+                    <button type="button" onclick="document.getElementById('createAdmissionModal').classList.add('hidden')"
+                            class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Submit Application</button>
+                </div>
+            </form>
+            @endaccess
+        </div>
+    </div>
+    @endaccess
+
 </x-app-layout>

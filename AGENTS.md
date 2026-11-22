@@ -3,6 +3,15 @@
 - After completing each task that changes project code, run `npm run build` from the project root as the final verification step.
 - Include the frontend build result in the final response. Fix failures caused by your changes and report any remaining blocker.
 
+# Application record lifecycle
+
+- Application data tables require `status`, `created_by`, and `deleted_at`. New status columns default to `active`; preserve existing workflow statuses and their defaults.
+- Application models extend `App\Models\ApplicationModel`; the authenticatable User model uses `HasRecordLifecycle`. These models stamp the authenticated creator on creation, protect creator ownership on edits, and use soft deletes. Keep creator IDs and deletion timestamps out of request input and controller assignments.
+- Keep existing `is_active` controls consistent with `status` through the shared model behavior. Exclude authorization tables, framework tables, and pivot tables from this lifecycle convention.
+- Keep deleted records in unique-number generation and preserve attachments during soft deletion. Unknown historical creators remain null.
+- Record switches use only Active/Inactive. Workflow models use a separate `is_active` flag so switching activity never changes an approval, payment, attendance, or enrollment outcome.
+- Add the shared `record-status-switch` component to new record lists and register fixed model/page mappings in `config/record-status.php`. Status routes require the page's view and edit permissions; retain user ownership and administrator protections.
+
 # New pages and permission registration
 
 - Every new application page must be added to `config/permission-pages.php` with a stable unique key, category, readable label, and named route prefix. Put it in the intended page order; the registry synchronizes that serial order into `permission_pages.sort_order`.

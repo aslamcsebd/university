@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class TaxSetting extends Model
+class TaxSetting extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['name', 'slabs', 'is_default'];

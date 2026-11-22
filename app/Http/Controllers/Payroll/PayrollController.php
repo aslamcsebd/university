@@ -44,7 +44,7 @@ class PayrollController extends Controller
 
         foreach ($staff as $member) {
             // Skip if already generated
-            if (Payroll::where('staff_id', $member->id)->where('month', $month)->where('year', $year)->exists()) {
+            if (Payroll::withTrashed()->where('staff_id', $member->id)->where('month', $month)->where('year', $year)->exists()) {
                 $skipped++;
                 continue;
             }

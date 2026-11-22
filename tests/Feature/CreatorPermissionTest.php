@@ -3,7 +3,13 @@
 namespace Tests\Feature;
 
 use App\Models\Permission;
+use App\Models\AdmissionApplication;
+use App\Models\AdmissionStatus;
+use App\Models\Department;
+use App\Models\Faculty;
+use App\Models\Program;
 use App\Models\Role;
+use App\Models\Student;
 use App\Models\User;
 use App\Services\AccessManagement;
 use App\Support\PermissionCatalog;
@@ -211,6 +217,37 @@ class CreatorPermissionTest extends TestCase
         $actor = $this->manager(['create.teachers']);
         $this->expectException(ValidationException::class);
         app(AccessManagement::class)->validateDefaultRole($actor, 'teacher');
+    }
+
+    public function test_admission_conversion_checks_default_role_grants_before_creating_owned_accounts(): void
+    {
+        $required = PermissionCatalog::forRoute('admissions.convert');
+        $actor = $this->manager($required);
+        $studentRole = Role::where('name', 'student')->firstOrFail();
+        $studentRole->syncPermissions(['view.students']);
+        $this->assertFalse($actor->can('view.students'));
+        $this->actingAs($actor);
+        $faculty = Faculty::create(['name' => 'Conversion faculty', 'short_name' => 'CF']);
+        $department = Department::create(['faculty_id' => $faculty->id, 'name' => 'Conversion department']);
+        $program = Program::create(['department_id' => $department->id, 'name' => 'Conversion program', 'short_name' => 'CP']);
+        $status = AdmissionStatus::create(['name' => 'Conversion approved', 'is_approval_trigger' => true]);
+        $admission = AdmissionApplication::create([
+            'program_id' => $program->id, 'status_id' => $status->id,
+            'applicant_name' => 'Conversion Student', 'email' => 'conversion@example.test',
+        ]);
+
+        $this->postJson(route('admissions.convert', $admission))->assertUnprocessable()->assertJsonValidationErrors('permissions');
+        $this->assertDatabaseMissing('users', ['email' => $admission->email]);
+        $this->assertDatabaseMissing('students', ['email' => $admission->email]);
+
+        $actor->roles()->first()->syncPermissions([...$required, 'view.students']);
+        $this->post(route('admissions.convert', $admission))->assertRedirect()->assertSessionHasNoErrors();
+        $account = User::where('email', $admission->email)->firstOrFail();
+        $student = Student::where('user_id', $account->id)->firstOrFail();
+        $this->assertSame($actor->id, $account->created_by);
+        $this->assertSame($actor->id, $student->created_by);
+        $this->assertTrue($account->hasRole('student'));
+        $this->assertEqualsCanonicalizing(['view.students'], $account->getAllPermissions()->pluck('name')->all());
     }
 
     public function test_foreign_existing_roles_are_hidden_and_preserved_when_updating_an_owned_user(): void

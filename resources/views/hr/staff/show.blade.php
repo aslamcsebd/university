@@ -44,10 +44,10 @@
                     @endaccess
                 </div>
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Month</th><th class="text-left px-5 py-2 font-medium text-gray-600">Gross</th><th class="text-left px-5 py-2 font-medium text-gray-600">Net</th><th class="text-left px-5 py-2 font-medium text-gray-600">Status</th></tr></thead>
+                    <thead class="bg-gray-50"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Month</th><th class="text-left px-5 py-2 font-medium text-gray-600">Gross</th><th class="text-left px-5 py-2 font-medium text-gray-600">Net</th><th class="text-left px-5 py-2 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
                     <tbody class="divide-y divide-gray-100">
                         @foreach($payrolls as $p)
-                        <tr><td class="px-5 py-2 text-gray-700">{{ $p->month_name }} {{ $p->year }}</td><td class="px-5 py-2 text-gray-700">{{ number_format($p->gross, 2) }}</td><td class="px-5 py-2 font-medium text-gray-900">{{ number_format($p->net_salary, 2) }}</td><td class="px-5 py-2"><span class="px-2 py-0.5 rounded-full text-xs {{ $p->status_color }}">{{ ucfirst($p->status) }}</span></td></tr>
+                        <tr><td class="px-5 py-2 text-gray-700">{{ $p->month_name }} {{ $p->year }}</td><td class="px-5 py-2 text-gray-700">{{ number_format($p->gross, 2) }}</td><td class="px-5 py-2 font-medium text-gray-900">{{ number_format($p->net_salary, 2) }}</td><td class="px-5 py-2"><span class="px-2 py-0.5 rounded-full text-xs {{ $p->status_color }}">{{ ucfirst($p->status) }}</span></td><td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$p" /></td></tr>
                         @endforeach
                     </tbody>
                 </table>

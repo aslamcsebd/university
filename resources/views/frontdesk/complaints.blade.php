@@ -4,7 +4,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Complainant</th><th class="text-left px-5 py-3 font-medium text-gray-600">Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Description</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-right px-5 py-3 font-medium text-gray-600">Update</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Complainant</th><th class="text-left px-5 py-3 font-medium text-gray-600">Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Description</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-right px-5 py-3 font-medium text-gray-600">Update</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($complaints as $c)
                     <tr class="hover:bg-gray-50">
@@ -27,9 +27,9 @@
                             </form>
                             @endaccess
                         </td>
-                    </tr>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$c" /></td></tr>
                     @empty
-                    <tr><td colspan="5" class="px-5 py-10 text-center text-gray-400">No complaints.</td></tr>
+                    <tr><td colspan="6" class="px-5 py-10 text-center text-gray-400">No complaints.</td></tr>
                     @endforelse
                 </tbody>
             </table>

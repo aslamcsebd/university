@@ -16,6 +16,7 @@ use App\Http\Controllers\Inventory;
 use App\Http\Controllers\Library;
 use App\Http\Controllers\Payroll;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecordStatusController;
 use App\Http\Controllers\Reports;
 use App\Http\Controllers\Roles\PermissionCategoryController;
 use App\Http\Controllers\Roles\PermissionController;
@@ -413,6 +414,16 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::post('/frontweb/news', [FrontWeb\FrontWebController::class, 'storeNews'])->name('frontweb.news.store');
     Route::delete('/frontweb/news/{news}', [FrontWeb\FrontWebController::class, 'destroyNews'])->name('frontweb.news.destroy');
     Route::get('/frontweb/pages', [FrontWeb\FrontWebController::class, 'pagesIndex'])->name('frontweb.pages.index');
+
+    // Fixed model registrations prevent a page action from targeting another module.
+    foreach (config('record-status.resources', []) as $resource => $definition) {
+        if (isset($definition['route'])) {
+            continue;
+        }
+        Route::patch('/record-status/'.$resource.'/{record}', [RecordStatusController::class, 'update'])
+            ->defaults('status_resource', $resource)
+            ->name($definition['prefix'].'.active');
+    }
 
     // NOTE: duplicate ComingSoon stubs removed — real controllers above handle these routes.
 });

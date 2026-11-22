@@ -2,15 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-class Semester extends Model
+class Semester extends ApplicationModel
 {
-    use HasUuids, SoftDeletes, LogsActivity;
+    use HasUuids, LogsActivity;
 
     protected $fillable = [
         'academic_session_id', 'name', 'term', 'start_date', 'end_date', 'is_current',

@@ -47,7 +47,7 @@
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Member</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Date</th>
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                        <th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
+                        <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -65,7 +65,7 @@
                                 {{ ucfirst($req->status) }}
                             </span>
                         </td>
-                        <td class="px-4 py-3 text-right">
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$req" /></td><td class="px-4 py-3 text-right">
                             @if($req->status === 'pending')
                             <div class="flex justify-end gap-1">
                                 <form method="POST" action="{{ route('library.book-requests.status', $req) }}">
@@ -83,7 +83,7 @@
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="5" class="px-4 py-8 text-center text-gray-400">No requests yet.</td></tr>
+                    <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No requests yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

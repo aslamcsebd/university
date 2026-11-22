@@ -36,7 +36,7 @@
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Net</th><th class="text-left px-5 py-3 font-medium text-gray-600">Paid</th><th class="text-left px-5 py-3 font-medium text-gray-600">Due</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
+            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Net</th><th class="text-left px-5 py-3 font-medium text-gray-600">Paid</th><th class="text-left px-5 py-3 font-medium text-gray-600">Due</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($assignments as $a)
                 <tr class="hover:bg-gray-50">
@@ -50,7 +50,7 @@
                         @php $sc=['pending'=>'bg-yellow-100 text-yellow-700','partial'=>'bg-blue-100 text-blue-700','paid'=>'bg-green-100 text-green-700','waived'=>'bg-gray-100 text-gray-600']; @endphp
                         <span class="px-2 py-0.5 rounded-full text-xs {{ $sc[$a->status]??'bg-gray-100 text-gray-600' }}">{{ ucfirst($a->status) }}</span>
                     </td>
-                    <td class="px-5 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$a" /></td><td class="px-5 py-3 text-right">
                         @if(in_array($a->status,['pending','partial']))
                         <div class="flex items-center justify-end gap-1">
                             @access('payments.create')
@@ -66,7 +66,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No fee assignments. @access('fee-assignments.create')
+                <tr><td colspan="9" class="px-5 py-12 text-center text-gray-400">No fee assignments. @access('fee-assignments.create')
 <a href="{{ route('fee-assignments.create') }}" class="text-blue-600">Assign one →</a>
 @endaccess</td></tr>
                 @endforelse

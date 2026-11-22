@@ -21,7 +21,7 @@
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Capacity</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Description</th>
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Rooms</th>
-                        <th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                        <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -31,7 +31,7 @@
                         <td class="px-4 py-3 text-center font-bold text-indigo-600">{{ $type->capacity }}</td>
                         <td class="px-4 py-3 text-gray-500 text-xs">{{ $type->description ?? '—' }}</td>
                         <td class="px-4 py-3 text-center font-bold text-gray-700">{{ $type->rooms_count }}</td>
-                        <td class="px-4 py-3 text-right">
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$type" /></td><td class="px-4 py-3 text-right">
                             <div class="flex justify-end gap-2">
                                 <button onclick="openEdit({{ $type->id }}, '{{ addslashes($type->name) }}', {{ $type->capacity }}, '{{ addslashes($type->description) }}')"
                                         class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
@@ -43,7 +43,7 @@
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="5" class="px-4 py-8 text-center text-gray-400">No room types yet.</td></tr>
+                    <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No room types yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

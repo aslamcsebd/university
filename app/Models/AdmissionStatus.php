@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class AdmissionStatus extends Model
+class AdmissionStatus extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['name', 'color', 'description', 'is_approval_trigger', 'order'];

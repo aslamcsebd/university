@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-class Payroll extends Model
+class Payroll extends ApplicationModel
 {
     use HasUuids, LogsActivity;
+
+    protected $attributes = ['status' => 'draft'];
 
     protected $fillable = [
         'staff_id', 'month', 'year', 'basic', 'gross',

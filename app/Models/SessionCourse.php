@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class SessionCourse extends Model
+class SessionCourse extends ApplicationModel
 {
     use HasUuids;
 

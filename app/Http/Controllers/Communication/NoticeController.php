@@ -32,7 +32,6 @@ class NoticeController extends Controller
             'expires_at'   => 'nullable|date|after:published_at',
             'is_pinned'    => 'boolean',
         ]);
-        $validated['created_by']  = auth()->id();
         $validated['is_pinned']   = $request->boolean('is_pinned');
         $validated['published_at'] = $validated['published_at'] ?? now();
         Notice::create($validated);
@@ -70,7 +69,6 @@ class NoticeController extends Controller
             'audience'     => 'required|in:all,students,staff,public',
             'is_published' => 'boolean',
         ]);
-        $validated['created_by']  = auth()->id();
         $validated['is_published'] = $request->boolean('is_published', true);
         Event::create($validated);
         return back()->with('success', 'Event created.');

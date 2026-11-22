@@ -15,7 +15,7 @@
                 </form>
             </div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Name</th><th class="text-left px-5 py-3 font-medium text-gray-600">Program</th><th class="text-left px-5 py-3 font-medium text-gray-600">Source</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-right px-5 py-3 font-medium text-gray-600">Update</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Name</th><th class="text-left px-5 py-3 font-medium text-gray-600">Program</th><th class="text-left px-5 py-3 font-medium text-gray-600">Source</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-right px-5 py-3 font-medium text-gray-600">Update</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($enquiries as $e)
                     <tr class="hover:bg-gray-50">
@@ -38,9 +38,9 @@
                             </form>
                             @endaccess
                         </td>
-                    </tr>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$e" /></td></tr>
                     @empty
-                    <tr><td colspan="5" class="px-5 py-10 text-center text-gray-400">No enquiries.</td></tr>
+                    <tr><td colspan="6" class="px-5 py-10 text-center text-gray-400">No enquiries.</td></tr>
                     @endforelse
                 </tbody>
             </table>

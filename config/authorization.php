@@ -1,7 +1,7 @@
 <?php
 
 // Explicit module/action catalog. Unknown routes are denied.
-return [
+$authorization = [
     'personal_routes' => ['dashboard', 'profile.edit', 'profile.update', 'profile.destroy', 'notifications.index', 'theme.save'],
     'categories' => [
         'dashboard' => 'Dashboard',
@@ -917,7 +917,7 @@ return [
         'users.permissions' => ['assign.roles', 'edit.users'],
         'users.show' => ['view.users'],
         'users.store' => ['create.users', 'assign.roles'],
-        'users.toggle' => ['edit.users'],
+        'users.toggle' => ['edit.users', 'view.users'],
         'users.update' => ['edit.users'],
         'visitors.checkout' => ['manage.frontdesk'],
         'visitors.index' => ['view.frontdesk'],
@@ -925,3 +925,14 @@ return [
         'visitors.store' => ['create.frontdesk'],
     ],
 ];
+
+// Each status action is explicitly restricted to its registered model and page.
+foreach ((require __DIR__.'/record-status.php')['resources'] as $resource) {
+    if (! isset($resource['route'])) {
+        $authorization['routes'][$resource['prefix'].'.active'] = [
+            'edit.'.$resource['page'], 'view.'.$resource['page'],
+        ];
+    }
+}
+
+return $authorization;

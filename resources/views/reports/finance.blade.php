@@ -6,7 +6,8 @@
         @endaccess
         <h1 class="text-2xl font-bold text-gray-900">Finance Report</h1>
     </div>
-    <div class="bg-white rounded-xl border border-gray-200 p-5 text-center text-gray-500">
-        <p class="text-sm">Report data loaded. {{ isset($students) ? count($students) : (isset($payments) ? count($payments) : (isset($payrolls) ? count($payrolls) : (isset($incomes) ? count($incomes) : (isset($issues) ? count($issues) : 0)))) }} records found.</p>
-    </div>
+    <h2 class="text-lg font-semibold text-gray-900 mb-3">Incomes</h2>
+    <x-record-list :records="$incomes" :columns="['Title' => 'title', 'Category' => 'category.name', 'Amount' => 'amount', 'Date' => 'date']" />
+    <h2 class="text-lg font-semibold text-gray-900 mt-6 mb-3">Expenses</h2>
+    <x-record-list :records="$expenses" :columns="['Title' => 'title', 'Category' => 'category.name', 'Amount' => 'amount', 'Date' => 'date']" />
 </x-app-layout>

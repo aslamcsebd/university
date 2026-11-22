@@ -3,9 +3,10 @@
     <div class="flex items-center justify-between mb-6">
         <div><h1 class="text-2xl font-bold text-gray-900">Academic Sessions</h1><p class="text-sm text-gray-500 mt-1">Manage academic years and semesters</p></div>
         @access('sessions.create')
-        <a href="{{ route('sessions.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+        <button onclick="document.getElementById('createSessionModal').classList.remove('hidden')"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Add Session
-        </a>
+        </button>
         @endaccess
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -18,6 +19,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">End Date</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Semesters</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Current</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th>
                     <th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
@@ -32,6 +34,7 @@
                     <td class="px-5 py-3">
                         @if($session->is_current)<span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs font-medium">Current</span>@else<span class="text-gray-400 text-xs">—</span>@endif
                     </td>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$session" /></td>
                     <td class="px-5 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
                             @access('sessions.edit')
@@ -46,12 +49,64 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No sessions yet. @access('sessions.create')
-<a href="{{ route('sessions.create') }}" class="text-blue-600">Add one →</a>
+                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No sessions yet. @access('sessions.create')
+<button onclick="document.getElementById('createSessionModal').classList.remove('hidden')" class="text-blue-600">Add one →</button>
 @endaccess</td></tr>
                 @endforelse
             </tbody>
         </table>
         @if($sessions->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $sessions->links() }}</div>@endif
     </div>
+
+    {{-- Create Session Modal --}}
+    @access('sessions.create')
+    <div id="createSessionModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('createSessionModal').classList.add('hidden')"></div>
+        <div class="relative bg-white rounded-xl shadow-xl w-full max-w-md">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-base font-semibold text-gray-900">Add Academic Session</h2>
+                <button type="button" onclick="document.getElementById('createSessionModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            @access('sessions.store')
+            <form method="POST" action="{{ route('sessions.store') }}">
+                @csrf
+                <div class="px-6 py-4 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Session Name <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" value="{{ old('name') }}" required placeholder="e.g. 2025-2026"
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-400 @enderror">
+                        @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Start Date <span class="text-red-500">*</span></label>
+                            <input type="date" name="start_date" value="{{ old('start_date') }}" required
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            @error('start_date')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">End Date <span class="text-red-500">*</span></label>
+                            <input type="date" name="end_date" value="{{ old('end_date') }}" required
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            @error('end_date')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" name="is_current" id="is_current" value="1" {{ old('is_current') ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600">
+                        <label for="is_current" class="text-sm text-gray-700">Set as Current Session</label>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+                    <button type="button" onclick="document.getElementById('createSessionModal').classList.add('hidden')"
+                            class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Create Session</button>
+                </div>
+            </form>
+            @endaccess
+        </div>
+    </div>
+    @endaccess
+
 </x-app-layout>

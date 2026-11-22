@@ -8,7 +8,9 @@ use App\Models\AdmissionStatus;
 use App\Models\AdmissionStatusHistory;
 use App\Models\AcademicSession;
 use App\Models\Program;
+use App\Services\AccessManagement;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class AdmissionController extends Controller
 {
@@ -39,7 +41,7 @@ class AdmissionController extends Controller
 
     public function index(Request $request)
     {
-        $query = AdmissionApplication::with(['program', 'status', 'academicSession'])->latest();
+        $query = AdmissionApplication::with(['program', 'admissionStatus', 'academicSession'])->latest();
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
@@ -99,7 +101,7 @@ class AdmissionController extends Controller
 
     public function show(AdmissionApplication $admission)
     {
-        $admission->load(['program.department', 'status', 'academicSession', 'statusHistory.status', 'statusHistory.changedBy']);
+        $admission->load(['program.department', 'admissionStatus', 'academicSession', 'statusHistory.admissionStatus', 'statusHistory.changedBy']);
         $statuses = AdmissionStatus::orderBy('order')->get();
         return view('admission.show', compact('admission', 'statuses'));
     }
@@ -129,13 +131,14 @@ class AdmissionController extends Controller
         return back()->with('success', 'Status updated.');
     }
 
-    public function convert(AdmissionApplication $admission)
+    public function convert(Request $request, AdmissionApplication $admission)
     {
-        if (!$admission->status?->is_approval_trigger) {
+        if (!$admission->admissionStatus?->is_approval_trigger) {
             return back()->with('error', 'Application must be in an approved status to convert.');
         }
 
-        $student = $admission->convertToStudent();
+        app(AccessManagement::class)->validateDefaultRole($request->user(), 'student');
+        $student = DB::transaction(fn () => $admission->convertToStudent());
 
         return redirect()->route('students.show', $student)
             ->with('success', 'Application converted to student successfully. Student ID: '.$student->student_id);

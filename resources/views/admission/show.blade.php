@@ -31,7 +31,7 @@
                     @forelse($admission->statusHistory as $hist)
                     <div class="px-5 py-3 flex items-center justify-between">
                         <div>
-                            @if($hist->status)<span class="px-2 py-0.5 rounded-full text-xs text-white font-medium" style="background-color: {{ $hist->status->color }}">{{ $hist->status->name }}</span>@endif
+                            @if($hist->admissionStatus)<span class="px-2 py-0.5 rounded-full text-xs text-white font-medium" style="background-color: {{ $hist->admissionStatus->color }}">{{ $hist->admissionStatus->name }}</span>@endif
                             @if($hist->note)<p class="text-xs text-gray-500 mt-1">{{ $hist->note }}</p>@endif
                         </div>
                         <div class="text-right text-xs text-gray-400">
@@ -51,8 +51,8 @@
             {{-- Current Status --}}
             <div class="bg-white rounded-xl border border-gray-200 p-5">
                 <h3 class="font-semibold text-gray-900 mb-3">Current Status</h3>
-                @if($admission->status)
-                <span class="px-3 py-1 rounded-full text-sm text-white font-medium" style="background-color: {{ $admission->status->color }}">{{ $admission->status->name }}</span>
+                @if($admission->admissionStatus)
+                <span class="px-3 py-1 rounded-full text-sm text-white font-medium" style="background-color: {{ $admission->admissionStatus->color }}">{{ $admission->admissionStatus->name }}</span>
                 @else<span class="text-gray-400 text-sm">Not set</span>@endif
                 <p class="text-xs text-gray-400 mt-2">Applied: {{ $admission->created_at->format('d M Y') }}</p>
             </div>
@@ -74,7 +74,7 @@
             @endaccess
 
             {{-- Convert to Student --}}
-            @if($admission->status?->is_approval_trigger)
+            @if($admission->admissionStatus?->is_approval_trigger)
             <div class="bg-green-50 border border-green-200 rounded-xl p-5">
                 <h3 class="font-semibold text-green-800 mb-2">Convert to Student</h3>
                 <p class="text-xs text-green-700 mb-3">Application is approved. Convert to create a student account.</p>

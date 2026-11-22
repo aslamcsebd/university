@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class GradeRule extends Model
+class GradeRule extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['grading_system_id', 'letter_grade', 'min_percentage', 'max_percentage', 'gpa_point', 'is_pass', 'sort_order'];

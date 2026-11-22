@@ -1,8 +1,7 @@
 <?php
 namespace App\Models;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-class Item extends Model {
+class Item extends ApplicationModel {
     use HasUuids;
     protected $fillable = ['category_id','store_id','name','code','unit','quantity','min_threshold','is_consumable','description'];
     protected function casts(): array { return ['is_consumable'=>'boolean']; }

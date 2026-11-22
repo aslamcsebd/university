@@ -2,15 +2,13 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-class Course extends Model
+class Course extends ApplicationModel
 {
-    use HasUuids, SoftDeletes, LogsActivity;
+    use HasUuids, LogsActivity;
 
     protected $fillable = [
         'department_id', 'name', 'code', 'credit_hours', 'type', 'description', 'is_active',

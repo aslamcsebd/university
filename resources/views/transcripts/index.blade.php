@@ -5,7 +5,7 @@
         <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">Generated Documents</h2></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Student</th><th class="text-left px-5 py-2 font-medium text-gray-600">Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Cert No</th><th class="text-left px-5 py-2 font-medium text-gray-600">Generated</th><th class="text-right px-5 py-2 font-medium text-gray-600">View</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Student</th><th class="text-left px-5 py-2 font-medium text-gray-600">Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Cert No</th><th class="text-left px-5 py-2 font-medium text-gray-600">Generated</th><th class="text-right px-5 py-2 font-medium text-gray-600">View</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($documents as $doc)
                     <tr class="hover:bg-gray-50">
@@ -16,9 +16,9 @@
                         <td class="px-5 py-2 text-right">@access('transcripts.show')
 <a href="{{ route('transcripts.show', $doc) }}" class="px-2 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">View</a>
 @endaccess</td>
-                    </tr>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$doc" /></td></tr>
                     @empty
-                    <tr><td colspan="5" class="px-5 py-8 text-center text-gray-400">No documents yet.</td></tr>
+                    <tr><td colspan="6" class="px-5 py-8 text-center text-gray-400">No documents yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

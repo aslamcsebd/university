@@ -31,8 +31,11 @@ class TeacherController extends Controller
 
         $teachers     = $query->paginate(20)->withQueryString();
         $departments  = Department::where('is_active', true)->orderBy('name')->get();
+        $designations = Designation::where('is_active', true)->orderBy('name')->get();
+        $workShifts   = WorkShift::where('is_active', true)->orderBy('name')->get();
+        $employeeId   = Staff::generateEmployeeId();
 
-        return view('hr.teachers.index', compact('teachers', 'departments'));
+        return view('hr.teachers.index', compact('teachers', 'departments', 'designations', 'workShifts', 'employeeId'));
     }
 
     public function create()

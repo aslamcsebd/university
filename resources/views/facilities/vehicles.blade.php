@@ -43,11 +43,7 @@
                     <td class="px-4 py-3 text-gray-600">{{ $vehicle->model ?? '—' }} {{ $vehicle->year ? '(' . $vehicle->year . ')' : '' }}</td>
                     <td class="px-4 py-3 text-center font-bold text-gray-700">{{ $vehicle->capacity }}</td>
                     <td class="px-4 py-3 text-gray-600">{{ $vehicle->driver ? $vehicle->driver->first_name . ' ' . $vehicle->driver->last_name : '—' }}</td>
-                    <td class="px-4 py-3 text-center">
-                        <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $vehicle->is_active ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700' }}">
-                            {{ $vehicle->is_active ? 'Active' : 'Inactive' }}
-                        </span>
-                    </td>
+                    <td class="px-4 py-3 text-center"><x-record-status-switch :record="$vehicle" /></td>
                     <td class="px-4 py-3 text-right">
                         <div class="flex justify-end gap-2">
                             <button onclick='openEditVehicle({{ json_encode($vehicle) }})'

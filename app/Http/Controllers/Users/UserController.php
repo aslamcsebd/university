@@ -141,10 +141,16 @@ class UserController extends Controller
     {
         Gate::authorize('update', $user);
         abort_if($request->user()->id === $user->id, 422, 'You cannot deactivate your own account.');
-        DB::transaction(function () use ($user) {
-            app(AccessManagement::class)->protectAdministrator($user, $user->getRoleNames()->all(), ! $user->is_active);
-            $user->update(['is_active' => ! $user->is_active]);
+        $request->validate(['is_active' => ['sometimes', 'boolean']]);
+        $active = $request->has('is_active') ? $request->boolean('is_active') : ! $user->is_active;
+        DB::transaction(function () use ($user, $active) {
+            app(AccessManagement::class)->protectAdministrator($user, $user->getRoleNames()->all(), $active);
+            $user->setRecordActive($active);
         });
+
+        if ($request->expectsJson()) {
+            return response()->json(['active' => $user->isRecordActive(), 'message' => 'Status updated.']);
+        }
 
         return back()->with('success', 'User status updated.');
     }

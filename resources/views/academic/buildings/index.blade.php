@@ -3,9 +3,10 @@
     <div class="flex items-center justify-between mb-6">
         <div><h1 class="text-2xl font-bold text-gray-900">Buildings</h1><p class="text-sm text-gray-500 mt-1">Manage campus buildings</p></div>
         @access('buildings.create')
-        <a href="{{ route('buildings.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+        <button onclick="document.getElementById('createBuildingModal').classList.remove('hidden')"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Add Building
-        </a>
+        </button>
         @endaccess
     </div>
     <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
@@ -43,7 +44,7 @@
                     <td class="px-5 py-3 text-gray-500">{{ $building->campus?->name ?? '—' }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $building->floors }}</td>
                     <td class="px-5 py-3 text-gray-700">{{ $building->rooms_count }}</td>
-                    <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $building->is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{ $building->is_active ? 'Active' : 'Inactive' }}</span></td>
+                    <td class="px-5 py-3"><x-record-status-switch :record="$building" /></td>
                     <td class="px-5 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
                             @access('buildings.edit')
@@ -59,11 +60,62 @@
                 </tr>
                 @empty
                 <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No buildings yet. @access('buildings.create')
-<a href="{{ route('buildings.create') }}" class="text-blue-600">Add one →</a>
+<button onclick="document.getElementById('createBuildingModal').classList.remove('hidden')" class="text-blue-600">Add one →</button>
 @endaccess</td></tr>
                 @endforelse
             </tbody>
         </table>
         @if($buildings->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $buildings->links() }}</div>@endif
     </div>
+
+    {{-- Create Building Modal --}}
+    @access('buildings.create')
+    <div id="createBuildingModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('createBuildingModal').classList.add('hidden')"></div>
+        <div class="relative bg-white rounded-xl shadow-xl w-full max-w-md">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-base font-semibold text-gray-900">Add Building</h2>
+                <button type="button" onclick="document.getElementById('createBuildingModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            @access('buildings.store')
+            <form method="POST" action="{{ route('buildings.store') }}">
+                @csrf
+                <div class="px-6 py-4 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Campus <span class="text-red-500">*</span></label>
+                        <select name="campus_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('campus_id') border-red-400 @enderror">
+                            <option value="">— Select Campus —</option>
+                            @foreach($campuses as $c)<option value="{{ $c->id }}" {{ old('campus_id') == $c->id ? 'selected' : '' }}>{{ $c->name }}</option>@endforeach
+                        </select>
+                        @error('campus_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Building Name <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" value="{{ old('name') }}" required
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-400 @enderror">
+                        @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Number of Floors</label>
+                        <input type="number" name="floors" value="{{ old('floors', 1) }}" min="1"
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                        <textarea name="description" rows="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('description') }}</textarea>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+                    <button type="button" onclick="document.getElementById('createBuildingModal').classList.add('hidden')"
+                            class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Create Building</button>
+                </div>
+            </form>
+            @endaccess
+        </div>
+    </div>
+    @endaccess
+
 </x-app-layout>

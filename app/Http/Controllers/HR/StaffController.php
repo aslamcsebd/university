@@ -34,8 +34,10 @@ class StaffController extends Controller
         $staff        = $query->where('is_teacher', false)->paginate(20)->withQueryString();
         $departments  = Department::where('is_active', true)->orderBy('name')->get();
         $designations = Designation::where('is_active', true)->orderBy('name')->get();
+        $workShifts   = WorkShift::where('is_active', true)->orderBy('name')->get();
+        $employeeId   = Staff::generateEmployeeId();
 
-        return view('hr.staff.index', compact('staff', 'departments', 'designations'));
+        return view('hr.staff.index', compact('staff', 'departments', 'designations', 'workShifts', 'employeeId'));
     }
 
     public function create()
@@ -165,7 +167,8 @@ class StaffController extends Controller
 
     public function toggleStatus(Staff $staff)
     {
-        $staff->update(['is_active' => !$staff->is_active]);
+        abort_if($staff->is_teacher, 404);
+        $staff->setRecordActive(! $staff->isRecordActive());
         return back()->with('success', 'Staff status updated.');
     }
 }

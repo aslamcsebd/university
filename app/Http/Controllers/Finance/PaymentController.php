@@ -95,7 +95,6 @@ class PaymentController extends Controller
             'reference'   => 'nullable|string',
             'notes'       => 'nullable|string',
         ]);
-        $validated['created_by'] = auth()->id();
         Income::create($validated);
         return back()->with('success', 'Income recorded.');
     }
@@ -117,7 +116,6 @@ class PaymentController extends Controller
             'reference'   => 'nullable|string',
             'notes'       => 'nullable|string',
         ]);
-        $validated['created_by'] = auth()->id();
         Expense::create($validated);
         return back()->with('success', 'Expense recorded.');
     }

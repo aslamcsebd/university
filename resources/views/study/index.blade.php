@@ -7,7 +7,7 @@
             <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
                 <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">Materials</h2></div>
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 border-b"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Title</th><th class="text-left px-5 py-2 font-medium text-gray-600">Course</th><th class="text-left px-5 py-2 font-medium text-gray-600">Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Size</th><th class="text-right px-5 py-2 font-medium text-gray-600">Del</th></tr></thead>
+                    <thead class="bg-gray-50 border-b"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Title</th><th class="text-left px-5 py-2 font-medium text-gray-600">Course</th><th class="text-left px-5 py-2 font-medium text-gray-600">Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Size</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-2 font-medium text-gray-600">Del</th></tr></thead>
                     <tbody class="divide-y divide-gray-100">
                         @forelse($contents as $c)
                         <tr class="hover:bg-gray-50">
@@ -15,7 +15,7 @@
                             <td class="px-5 py-2 text-gray-500">{{ $c->sessionCourse?->course?->name }}</td>
                             <td class="px-5 py-2"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs">{{ $c->contentType?->name ?? 'General' }}</span></td>
                             <td class="px-5 py-2 text-gray-400">{{ $c->file_size ?? '—' }}</td>
-                            <td class="px-5 py-2 text-right">
+                            <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$c" /></td><td class="px-5 py-2 text-right">
                                 @access('study-materials.contents.destroy')
                                 <form method="POST" action="{{ route('study-materials.contents.destroy', $c) }}" onsubmit="return confirm('Delete?')">@csrf @method('DELETE')
                                     <button type="submit" class="p-1 text-gray-400 hover:text-red-600 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
@@ -24,7 +24,7 @@
                             </td>
                         </tr>
                         @empty
-                        <tr><td colspan="5" class="px-5 py-6 text-center text-gray-400">No materials yet.</td></tr>
+                        <tr><td colspan="6" class="px-5 py-6 text-center text-gray-400">No materials yet.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
@@ -32,7 +32,7 @@
             <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
                 <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">Assignments</h2></div>
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 border-b"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Title</th><th class="text-left px-5 py-2 font-medium text-gray-600">Course</th><th class="text-left px-5 py-2 font-medium text-gray-600">Due Date</th><th class="text-left px-5 py-2 font-medium text-gray-600">Marks</th><th class="text-right px-5 py-2 font-medium text-gray-600">Del</th></tr></thead>
+                    <thead class="bg-gray-50 border-b"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Title</th><th class="text-left px-5 py-2 font-medium text-gray-600">Course</th><th class="text-left px-5 py-2 font-medium text-gray-600">Due Date</th><th class="text-left px-5 py-2 font-medium text-gray-600">Marks</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-2 font-medium text-gray-600">Del</th></tr></thead>
                     <tbody class="divide-y divide-gray-100">
                         @forelse($assignments as $a)
                         <tr class="hover:bg-gray-50">
@@ -40,7 +40,7 @@
                             <td class="px-5 py-2 text-gray-500">{{ $a->sessionCourse?->course?->name }}</td>
                             <td class="px-5 py-2 {{ $a->due_date->isPast() ? 'text-red-600' : 'text-gray-500' }}">{{ $a->due_date->format('d M Y') }}</td>
                             <td class="px-5 py-2 text-gray-500">{{ $a->max_marks ?? '—' }}</td>
-                            <td class="px-5 py-2 text-right">
+                            <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$a" /></td><td class="px-5 py-2 text-right">
                                 @access('study-materials.assignments.destroy')
                                 <form method="POST" action="{{ route('study-materials.assignments.destroy', $a) }}" onsubmit="return confirm('Delete?')">@csrf @method('DELETE')
                                     <button type="submit" class="p-1 text-gray-400 hover:text-red-600 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
@@ -49,7 +49,7 @@
                             </td>
                         </tr>
                         @empty
-                        <tr><td colspan="5" class="px-5 py-6 text-center text-gray-400">No assignments yet.</td></tr>
+                        <tr><td colspan="6" class="px-5 py-6 text-center text-gray-400">No assignments yet.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

@@ -20,7 +20,7 @@
             </div>
             <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
                 <table class="w-full text-sm">
-                    <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Item</th><th class="text-left px-5 py-3 font-medium text-gray-600">Category</th><th class="text-left px-5 py-3 font-medium text-gray-600">Store</th><th class="text-left px-5 py-3 font-medium text-gray-600">Qty</th><th class="text-left px-5 py-3 font-medium text-gray-600">Unit</th><th class="text-right px-5 py-3 font-medium text-gray-600">Stock In</th></tr></thead>
+                    <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Item</th><th class="text-left px-5 py-3 font-medium text-gray-600">Category</th><th class="text-left px-5 py-3 font-medium text-gray-600">Store</th><th class="text-left px-5 py-3 font-medium text-gray-600">Qty</th><th class="text-left px-5 py-3 font-medium text-gray-600">Unit</th><th class="text-right px-5 py-3 font-medium text-gray-600">Stock In</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
                     <tbody class="divide-y divide-gray-100">
                         @forelse($items as $item)
                         <tr class="hover:bg-gray-50 {{ $item->isLowStock() ? 'bg-red-50' : '' }}">
@@ -45,9 +45,9 @@
 @endaccess
 
                             </td>
-                        </tr>
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$item" /></td></tr>
                         @empty
-                        <tr><td colspan="6" class="px-5 py-12 text-center text-gray-400">No items yet.</td></tr>
+                        <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No items yet.</td></tr>
                         @endforelse
                     </tbody>
                 </table>

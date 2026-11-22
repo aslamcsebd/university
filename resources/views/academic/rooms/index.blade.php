@@ -3,9 +3,10 @@
     <div class="flex items-center justify-between mb-6">
         <div><h1 class="text-2xl font-bold text-gray-900">Rooms & Classrooms</h1><p class="text-sm text-gray-500 mt-1">Manage all rooms across buildings</p></div>
         @access('rooms.create')
-        <a href="{{ route('rooms.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+        <button onclick="document.getElementById('createRoomModal').classList.remove('hidden')"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Add Room
-        </a>
+        </button>
         @endaccess
     </div>
     <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
@@ -49,7 +50,7 @@
                     <td class="px-5 py-3 text-gray-700">{{ $room->capacity }}</td>
                     <td class="px-5 py-3">{{ $room->has_projector ? '✓' : '—' }}</td>
                     <td class="px-5 py-3">{{ $room->has_ac ? '✓' : '—' }}</td>
-                    <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $room->is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{ $room->is_active ? 'Active' : 'Inactive' }}</span></td>
+                    <td class="px-5 py-3"><x-record-status-switch :record="$room" /></td>
                     <td class="px-5 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
                             @access('rooms.edit')
@@ -65,11 +66,82 @@
                 </tr>
                 @empty
                 <tr><td colspan="10" class="px-5 py-12 text-center text-gray-400">No rooms yet. @access('rooms.create')
-<a href="{{ route('rooms.create') }}" class="text-blue-600">Add one →</a>
+<button onclick="document.getElementById('createRoomModal').classList.remove('hidden')" class="text-blue-600">Add one →</button>
 @endaccess</td></tr>
                 @endforelse
             </tbody>
         </table>
         @if($rooms->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $rooms->links() }}</div>@endif
     </div>
+
+    {{-- Create Room Modal --}}
+    @access('rooms.create')
+    <div id="createRoomModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('createRoomModal').classList.add('hidden')"></div>
+        <div class="relative bg-white rounded-xl shadow-xl w-full max-w-lg">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-base font-semibold text-gray-900">Add Room</h2>
+                <button type="button" onclick="document.getElementById('createRoomModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            @access('rooms.store')
+            <form method="POST" action="{{ route('rooms.store') }}">
+                @csrf
+                <div class="px-6 py-4 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Building <span class="text-red-500">*</span></label>
+                            <select name="building_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('building_id') border-red-400 @enderror">
+                                <option value="">— Select Building —</option>
+                                @foreach($buildings as $b)<option value="{{ $b->id }}" {{ old('building_id') == $b->id ? 'selected' : '' }}>{{ $b->name }} ({{ $b->campus?->name }})</option>@endforeach
+                            </select>
+                            @error('building_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Room Type</label>
+                            <select name="room_type_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">— Select Type —</option>
+                                @foreach($roomTypes as $rt)<option value="{{ $rt->id }}" {{ old('room_type_id') == $rt->id ? 'selected' : '' }}>{{ $rt->name }}</option>@endforeach
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Room Name / Number <span class="text-red-500">*</span></label>
+                            <input type="text" name="name" value="{{ old('name') }}" required placeholder="e.g. 101, Lab-A"
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-400 @enderror">
+                            @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Floor</label>
+                            <input type="number" name="floor" value="{{ old('floor', 1) }}" min="0"
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Capacity <span class="text-red-500">*</span></label>
+                            <input type="number" name="capacity" value="{{ old('capacity', 30) }}" required min="1"
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="flex flex-col gap-2 justify-end">
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" name="has_projector" id="has_projector" value="1" {{ old('has_projector') ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600">
+                                <label for="has_projector" class="text-sm text-gray-700">Has Projector</label>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <input type="checkbox" name="has_ac" id="has_ac" value="1" {{ old('has_ac') ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600">
+                                <label for="has_ac" class="text-sm text-gray-700">Has AC</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+                    <button type="button" onclick="document.getElementById('createRoomModal').classList.add('hidden')"
+                            class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Create Room</button>
+                </div>
+            </form>
+            @endaccess
+        </div>
+    </div>
+    @endaccess
+
 </x-app-layout>

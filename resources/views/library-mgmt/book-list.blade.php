@@ -45,7 +45,7 @@
                     <th class="px-4 py-3 text-left font-medium text-gray-600">ISBN</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Copies</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Available</th>
-                    <th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -64,7 +64,7 @@
                     <td class="px-4 py-3 text-center">
                         <span class="font-bold {{ $book->available > 0 ? 'text-green-600' : 'text-red-500' }}">{{ $book->available }}</span>
                     </td>
-                    <td class="px-4 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$book" /></td><td class="px-4 py-3 text-right">
                         <div class="flex justify-end gap-2">
                             <button onclick='openEditBook({{ json_encode($book) }})'
                                     class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
@@ -76,7 +76,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="7" class="px-4 py-8 text-center text-gray-400">No books found.</td></tr>
+                <tr><td colspan="8" class="px-4 py-8 text-center text-gray-400">No books found.</td></tr>
                 @endforelse
             </tbody>
         </table>

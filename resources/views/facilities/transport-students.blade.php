@@ -41,11 +41,7 @@
                     <td class="px-4 py-3 text-gray-600">{{ $alloc->route->name }}</td>
                     <td class="px-4 py-3 text-gray-500">{{ $alloc->stop?->name ?? '—' }}</td>
                     <td class="px-4 py-3 text-gray-500">{{ $alloc->start_date->format('d M Y') }}</td>
-                    <td class="px-4 py-3 text-center">
-                        <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $alloc->is_active ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600' }}">
-                            {{ $alloc->is_active ? 'Active' : 'Inactive' }}
-                        </span>
-                    </td>
+                    <td class="px-4 py-3 text-center"><x-record-status-switch :record="$alloc" /></td>
                     <td class="px-4 py-3 text-right">
                         @if($alloc->is_active)
                         <form method="POST" action="{{ route('transport.allocations.deactivate', $alloc) }}" onsubmit="return confirm('Deactivate?')">

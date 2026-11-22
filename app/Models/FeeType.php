@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class FeeType extends Model
+class FeeType extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['name', 'description', 'frequency', 'is_active'];

@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class ClassSchedule extends Model
+class ClassSchedule extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['session_course_id', 'day_of_week', 'start_time', 'end_time', 'room_id', 'is_active'];

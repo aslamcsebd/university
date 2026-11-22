@@ -23,7 +23,7 @@
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Scholarship</th><th class="text-left px-5 py-3 font-medium text-gray-600">Semester</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Applied</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
+            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Scholarship</th><th class="text-left px-5 py-3 font-medium text-gray-600">Semester</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Applied</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($applications as $app)
                 <tr class="hover:bg-gray-50">
@@ -35,7 +35,7 @@
                         <span class="px-2 py-0.5 rounded-full text-xs {{ $sc[$app->status]??'' }}">{{ ucfirst($app->status) }}</span>
                     </td>
                     <td class="px-5 py-3 text-gray-500">{{ $app->created_at->format('d M Y') }}</td>
-                    <td class="px-5 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$app" /></td><td class="px-5 py-3 text-right">
                         @if($app->status === 'pending')
                         <div class="flex items-center justify-end gap-1">
                             @access('scholarships.approve')
@@ -53,7 +53,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="6" class="px-5 py-12 text-center text-gray-400">No applications found.</td></tr>
+                <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No applications found.</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -57,7 +57,7 @@
             </div>
             <table class="w-full text-sm">
                 <thead class="bg-gray-50 border-b border-gray-100">
-                    <tr><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Capacity</th><th class="text-right px-5 py-2 font-medium text-gray-600">Remove</th></tr>
+                    <tr><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Capacity</th><th class="text-right px-5 py-2 font-medium text-gray-600">Remove</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($batch->sections as $section)
@@ -71,9 +71,9 @@
                             </form>
                             @endaccess
                         </td>
-                    </tr>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$section" /></td></tr>
                     @empty
-                    <tr><td colspan="3" class="px-5 py-6 text-center text-gray-400">No sections yet.</td></tr>
+                    <tr><td colspan="4" class="px-5 py-6 text-center text-gray-400">No sections yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

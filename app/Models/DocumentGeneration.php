@@ -1,8 +1,7 @@
 <?php
 namespace App\Models;
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-class DocumentGeneration extends Model {
+class DocumentGeneration extends ApplicationModel {
     use HasUuids;
     protected $fillable = ['student_id','document_type','semester_id','file_path','certificate_no','is_duplicate','generated_by','generated_at'];
     protected function casts(): array { return ['is_duplicate'=>'boolean','generated_at'=>'datetime']; }

@@ -18,6 +18,7 @@
                     @endaccess
                 </div>
                 <h3 class="font-semibold text-gray-900 text-lg">{{ $notice->title }}</h3>
+                <div class="mt-2"><x-record-status-switch :record="$notice" /></div>
                 <p class="text-sm text-gray-600 mt-2 line-clamp-3">{{ Str::limit(strip_tags($notice->content), 200) }}</p>
                 <div class="flex items-center gap-4 mt-3 text-xs text-gray-400">
                     <span>By {{ $notice->creator?->name }}</span>

@@ -20,6 +20,10 @@ trait RecordsCreator
                 throw ValidationException::withMessages(['created_by' => 'The original creator cannot be changed.']);
             }
         });
+        static::replicating(function ($model) {
+            // A new copy is stamped with its own creator when it is saved.
+            $model->created_by = null;
+        });
     }
 
     public function creator(): BelongsTo

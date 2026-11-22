@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class ExamType extends Model
+class ExamType extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['semester_id', 'name', 'description'];

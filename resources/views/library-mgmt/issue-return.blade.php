@@ -27,7 +27,7 @@
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Issue Date</th>
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Due Date</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                    <th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -51,7 +51,7 @@
                             {{ ucfirst($issue->status) }}
                         </span>
                     </td>
-                    <td class="px-4 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$issue" /></td><td class="px-4 py-3 text-right">
                         @access('library.return')
                         <form method="POST" action="{{ route('library.return', $issue) }}" onsubmit="return confirm('Process return?')">
                             @csrf
@@ -63,7 +63,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No active issues found.</td></tr>
+                <tr><td colspan="7" class="px-4 py-8 text-center text-gray-400">No active issues found.</td></tr>
                 @endforelse
             </tbody>
         </table>

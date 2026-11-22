@@ -3,9 +3,10 @@
     <div class="flex items-center justify-between mb-6">
         <div><h1 class="text-2xl font-bold text-gray-900">Campuses</h1><p class="text-sm text-gray-500 mt-1">Manage university campuses</p></div>
         @access('campuses.create')
-        <a href="{{ route('campuses.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+        <button onclick="document.getElementById('createCampusModal').classList.remove('hidden')"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Add Campus
-        </a>
+        </button>
         @endaccess
     </div>
     <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
@@ -39,7 +40,7 @@
                     <td class="px-5 py-3 text-gray-500">{{ Str::limit($campus->address, 40) ?? '—' }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $campus->phone ?? '—' }}</td>
                     <td class="px-5 py-3 text-gray-700">{{ $campus->buildings_count }}</td>
-                    <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $campus->is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{ $campus->is_active ? 'Active' : 'Inactive' }}</span></td>
+                    <td class="px-5 py-3"><x-record-status-switch :record="$campus" /></td>
                     <td class="px-5 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
                             @access('campuses.edit')
@@ -55,11 +56,54 @@
                 </tr>
                 @empty
                 <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No campuses found. @access('campuses.create')
-<a href="{{ route('campuses.create') }}" class="text-blue-600">Add one →</a>
+<button onclick="document.getElementById('createCampusModal').classList.remove('hidden')" class="text-blue-600">Add one →</button>
 @endaccess</td></tr>
                 @endforelse
             </tbody>
         </table>
         @if($campuses->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $campuses->links() }}</div>@endif
     </div>
+
+    {{-- Create Campus Modal --}}
+    @access('campuses.create')
+    <div id="createCampusModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('createCampusModal').classList.add('hidden')"></div>
+        <div class="relative bg-white rounded-xl shadow-xl w-full max-w-md">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-base font-semibold text-gray-900">Add Campus</h2>
+                <button type="button" onclick="document.getElementById('createCampusModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            @access('campuses.store')
+            <form method="POST" action="{{ route('campuses.store') }}">
+                @csrf
+                <div class="px-6 py-4 space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Name <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" value="{{ old('name') }}" required
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-400 @enderror">
+                        @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
+                        <textarea name="address" rows="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('address') }}</textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
+                        <input type="text" name="phone" value="{{ old('phone') }}"
+                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+                    <button type="button" onclick="document.getElementById('createCampusModal').classList.add('hidden')"
+                            class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Create Campus</button>
+                </div>
+            </form>
+            @endaccess
+        </div>
+    </div>
+    @endaccess
+
 </x-app-layout>

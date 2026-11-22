@@ -7,7 +7,6 @@ use App\Models\StudyContent;
 use App\Models\ContentType;
 use App\Models\SessionCourse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class StudyContentController extends Controller
 {
@@ -46,9 +45,6 @@ class StudyContentController extends Controller
 
     public function destroy(StudyContent $content)
     {
-        if ($content->file_path) {
-            Storage::disk('public')->delete($content->file_path);
-        }
         $content->delete();
         return back()->with('success', 'Content deleted.');
     }

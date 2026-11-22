@@ -23,7 +23,7 @@
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Receipt</th><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Method</th><th class="text-left px-5 py-3 font-medium text-gray-600">Date</th></tr></thead>
+            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Receipt</th><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Method</th><th class="text-left px-5 py-3 font-medium text-gray-600">Date</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($payments as $p)
                 <tr class="hover:bg-gray-50">
@@ -33,9 +33,9 @@
                     <td class="px-5 py-3 font-semibold text-gray-900">{{ number_format($p->amount,2) }}</td>
                     <td class="px-5 py-3"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs">{{ ucfirst(str_replace('_',' ',$p->payment_method)) }}</span></td>
                     <td class="px-5 py-3 text-gray-500">{{ $p->paid_at?->format('d M Y H:i') }}</td>
-                </tr>
+                <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$p" /></td></tr>
                 @empty
-                <tr><td colspan="6" class="px-5 py-12 text-center text-gray-400">No payments yet.</td></tr>
+                <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No payments yet.</td></tr>
                 @endforelse
             </tbody>
         </table>

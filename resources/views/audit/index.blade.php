@@ -102,7 +102,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">IP Address</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Time</th>
-                </tr>
+                <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($loginAudits as $audit)
@@ -122,9 +122,9 @@
                     </td>
                     <td class="px-5 py-3 text-gray-500">{{ $audit->ip_address ?? '—' }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $audit->created_at->diffForHumans() }}</td>
-                </tr>
+                <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$audit" /></td></tr>
                 @empty
-                <tr><td colspan="4" class="px-5 py-6 text-center text-gray-400">No login records</td></tr>
+                <tr><td colspan="5" class="px-5 py-6 text-center text-gray-400">No login records</td></tr>
                 @endforelse
             </tbody>
         </table>

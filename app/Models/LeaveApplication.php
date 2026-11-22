@@ -2,15 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-class LeaveApplication extends Model
+class LeaveApplication extends ApplicationModel
 {
-    use HasUuids, SoftDeletes, LogsActivity;
+    use HasUuids, LogsActivity;
+
+    protected $attributes = ['status' => 'pending'];
 
     protected $fillable = [
         'applicant_id', 'applicant_type', 'leave_type_id',

@@ -38,7 +38,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Section</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Enrolled</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
-                    <th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -53,7 +53,7 @@
                     <td class="px-5 py-3 text-gray-500">{{ $enroll->section?->name ?? '—' }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $enroll->enrolled_at?->format('d M Y') }}</td>
                     <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $enroll->status === 'active' ? 'bg-green-100 text-green-700' : ($enroll->status === 'withdrawn' ? 'bg-red-100 text-red-700' : 'bg-blue-100 text-blue-700') }}">{{ ucfirst($enroll->status) }}</span></td>
-                    <td class="px-5 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$enroll" /></td><td class="px-5 py-3 text-right">
                         @if($enroll->status === 'active')
                         @access('enrollments.withdraw')
                         <form method="POST" action="{{ route('enrollments.withdraw', $enroll) }}" onsubmit="return confirm('Withdraw this enrollment?')">@csrf @method('PATCH')
@@ -64,7 +64,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No enrollments found.</td></tr>
+                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No enrollments found.</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -7,9 +7,10 @@
             <p class="text-sm text-gray-500 mt-1">Manage university faculties</p>
         </div>
         @access('faculties.create')
-        <a href="{{ route('faculties.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+        <button onclick="document.getElementById('createFacultyModal').classList.remove('hidden')"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Add Faculty
-        </a>
+        </button>
         @endaccess
     </div>
 
@@ -48,11 +49,7 @@
                     <td class="px-5 py-3 text-gray-500">{{ $faculty->code ?? '—' }}</td>
                     <td class="px-5 py-3 text-gray-700">{{ $faculty->departments_count }}</td>
                     <td class="px-5 py-3 text-gray-700">{{ $faculty->programs_count }}</td>
-                    <td class="px-5 py-3">
-                        <span class="px-2 py-0.5 rounded-full text-xs {{ $faculty->is_active ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">
-                            {{ $faculty->is_active ? 'Active' : 'Inactive' }}
-                        </span>
-                    </td>
+                    <td class="px-5 py-3"><x-record-status-switch :record="$faculty" /></td>
                     <td class="px-5 py-3 text-right">
                         <div class="flex items-center justify-end gap-1">
                             @access('faculties.edit')
@@ -73,11 +70,65 @@
                 </tr>
                 @empty
                 <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No faculties yet. @access('faculties.create')
-<a href="{{ route('faculties.create') }}" class="text-blue-600">Add one →</a>
+<button onclick="document.getElementById('createFacultyModal').classList.remove('hidden')" class="text-blue-600">Add one →</button>
 @endaccess</td></tr>
                 @endforelse
             </tbody>
         </table>
         @if($faculties->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $faculties->links() }}</div>@endif
     </div>
+
+    {{-- Create Faculty Modal --}}
+    @access('faculties.create')
+    <div id="createFacultyModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('createFacultyModal').classList.add('hidden')"></div>
+        <div class="relative bg-white rounded-xl shadow-xl w-full max-w-lg">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
+                <h2 class="text-base font-semibold text-gray-900">Add Faculty</h2>
+                <button type="button" onclick="document.getElementById('createFacultyModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            @access('faculties.store')
+            <form method="POST" action="{{ route('faculties.store') }}">
+                @csrf
+                <div class="px-6 py-4 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Faculty Name <span class="text-red-500">*</span></label>
+                            <input type="text" name="name" value="{{ old('name') }}" required
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-400 @enderror">
+                            @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Short Name <span class="text-red-500">*</span></label>
+                            <input type="text" name="short_name" value="{{ old('short_name') }}" required maxlength="10"
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('short_name') border-red-400 @enderror">
+                            <p class="text-xs text-gray-400 mt-1">Max 10 characters (e.g. FCS, FBE)</p>
+                            @error('short_name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Code</label>
+                            <input type="text" name="code" value="{{ old('code') }}" maxlength="20"
+                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <p class="text-xs text-gray-400 mt-1">Auto-generated if left blank</p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                            <textarea name="description" rows="3"
+                                      class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('description') }}</textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+                    <button type="button" onclick="document.getElementById('createFacultyModal').classList.add('hidden')"
+                            class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Create Faculty</button>
+                </div>
+            </form>
+            @endaccess
+        </div>
+    </div>
+    @endaccess
+
 </x-app-layout>

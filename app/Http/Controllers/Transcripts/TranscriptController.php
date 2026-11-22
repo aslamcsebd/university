@@ -29,6 +29,7 @@ class TranscriptController extends Controller
         ]);
 
         $student = Student::findOrFail($validated['student_id']);
+        $validated['semester_id'] ??= null;
 
         // Check if already generated (mark as duplicate)
         $existing = DocumentGeneration::where('student_id', $validated['student_id'])
@@ -36,7 +37,7 @@ class TranscriptController extends Controller
             ->where('semester_id', $validated['semester_id'])
             ->first();
 
-        $certNo = 'DOC-' . strtoupper(substr($validated['document_type'], 0, 3)) . '-' . date('Y') . '-' . str_pad(DocumentGeneration::count() + 1, 5, '0', STR_PAD_LEFT);
+        $certNo = 'DOC-' . strtoupper(substr($validated['document_type'], 0, 3)) . '-' . date('Y') . '-' . str_pad(DocumentGeneration::withTrashed()->count() + 1, 5, '0', STR_PAD_LEFT);
 
         DocumentGeneration::create([
             'student_id'    => $validated['student_id'],

@@ -2,13 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class StaffNote extends Model
+class StaffNote extends ApplicationModel
 {
     use HasUuids;
-    protected $fillable = ['staff_id', 'note', 'created_by'];
+    protected $fillable = ['staff_id', 'note'];
     public function staff()   { return $this->belongsTo(Staff::class); }
-    public function creator() { return $this->belongsTo(User::class, 'created_by'); }
 }

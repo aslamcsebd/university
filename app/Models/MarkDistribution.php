@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class MarkDistribution extends Model
+class MarkDistribution extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['session_course_id', 'exam_type_id', 'total_marks', 'pass_marks', 'weightage'];

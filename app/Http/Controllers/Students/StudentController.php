@@ -178,7 +178,6 @@ class StudentController extends Controller
         StudentNote::create([
             'student_id' => $student->id,
             'note'       => $request->note,
-            'created_by' => auth()->id(),
         ]);
         return back()->with('success', 'Note added.');
     }

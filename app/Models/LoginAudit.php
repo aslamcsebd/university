@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class LoginAudit extends Model
+class LoginAudit extends ApplicationModel
 {
     use HasUuids;
 
@@ -20,6 +19,12 @@ class LoginAudit extends Model
         return [
             'created_at' => 'datetime',
         ];
+    }
+
+    protected function defaultRecordStatus(): ?string
+    {
+        // A login attempt must supply its actual outcome.
+        return null;
     }
 
     public function user()

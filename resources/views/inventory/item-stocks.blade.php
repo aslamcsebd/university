@@ -63,7 +63,7 @@
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Qty</th>
                         <th class="px-4 py-3 text-right font-medium text-gray-600">Total Cost</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Date</th>
-                    </tr>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($stocks as $stock)
@@ -73,9 +73,9 @@
                         <td class="px-4 py-3 text-center font-bold text-green-600">+{{ $stock->quantity }}</td>
                         <td class="px-4 py-3 text-right text-gray-700">৳{{ number_format($stock->total_cost, 2) }}</td>
                         <td class="px-4 py-3 text-gray-500">{{ $stock->purchase_date->format('d M Y') }}</td>
-                    </tr>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$stock" /></td></tr>
                     @empty
-                    <tr><td colspan="5" class="px-4 py-8 text-center text-gray-400">No stock entries yet.</td></tr>
+                    <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No stock entries yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

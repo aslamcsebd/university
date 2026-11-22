@@ -19,14 +19,17 @@ class ScheduleController extends Controller
 
         $schedules = ClassSchedule::with(['sessionCourse.course', 'sessionCourse.section.batch', 'room'])
             ->whereHas('sessionCourse', fn($q) => $semester ? $q->where('semester_id', $semester->id) : $q)
-            ->where('is_active', true)
             ->orderBy('day_of_week')->orderBy('start_time')
             ->get();
 
-        $semesters = Semester::with('academicSession')->orderByDesc('created_at')->get();
-        $days      = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        $semesters      = Semester::with('academicSession')->orderByDesc('created_at')->get();
+        $days           = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        $sessionCourses = SessionCourse::with(['course', 'section.batch', 'semester'])
+            ->whereHas('semester', fn($q) => $semester ? $q->where('id', $semester->id) : $q->where('is_current', true))
+            ->get();
+        $rooms = Room::where('is_active', true)->with('building')->orderBy('name')->get();
 
-        return view('schedules.index', compact('schedules', 'semesters', 'semester', 'days'));
+        return view('schedules.index', compact('schedules', 'semesters', 'semester', 'days', 'sessionCourses', 'rooms'));
     }
 
     public function create()

@@ -56,7 +56,6 @@ class StudyController extends Controller
             'due_date'          => 'required|date|after:today',
             'max_marks'         => 'nullable|numeric|min:0',
         ]);
-        $validated['created_by'] = auth()->id();
         Assignment::create($validated);
         return back()->with('success', 'Assignment created.');
     }

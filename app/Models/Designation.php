@@ -2,10 +2,9 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 
-class Designation extends Model
+class Designation extends ApplicationModel
 {
     use HasUuids;
     protected $fillable = ['name', 'description', 'is_active'];

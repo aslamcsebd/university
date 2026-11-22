@@ -2,14 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Spatie\Activitylog\Traits\LogsActivity;
 use Spatie\Activitylog\LogOptions;
 
-class FeeAssignment extends Model
+class FeeAssignment extends ApplicationModel
 {
     use HasUuids, LogsActivity;
+
+    protected $attributes = ['status' => 'pending'];
 
     protected $fillable = [
         'student_id','fee_type_id','semester_id','amount',

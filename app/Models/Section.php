@@ -2,13 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Section extends Model
+class Section extends ApplicationModel
 {
-    use HasUuids, SoftDeletes;
+    use HasUuids;
 
     protected $fillable = ['batch_id', 'semester_id', 'name', 'capacity'];
 

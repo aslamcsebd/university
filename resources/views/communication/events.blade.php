@@ -22,6 +22,7 @@
                         <p class="text-sm text-gray-500 mt-1">{{ $event->start_at->format('d M Y H:i') }} – {{ $event->end_at->format('H:i') }}</p>
                         @if($event->location)<p class="text-xs text-gray-400 mt-0.5">📍 {{ $event->location }}</p>@endif
                         <div class="flex items-center gap-2 mt-2">
+                            <x-record-status-switch :record="$event" />
                             <span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs">{{ ucfirst($event->audience) }}</span>
                             <span class="px-2 py-0.5 rounded-full text-xs {{ $event->is_published?'bg-green-100 text-green-700':'bg-yellow-100 text-yellow-700' }}">{{ $event->is_published?'Published':'Draft' }}</span>
                         </div>

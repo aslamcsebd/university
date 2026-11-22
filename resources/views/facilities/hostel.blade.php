@@ -20,6 +20,7 @@
                     <span class="px-2 py-0.5 rounded-full text-xs {{ $hostel->type=='male'?'bg-blue-100 text-blue-700':($hostel->type=='female'?'bg-pink-100 text-pink-700':'bg-green-100 text-green-700') }}">{{ ucfirst($hostel->type) }}</span>
                 </div>
                 <p class="text-2xl font-bold text-gray-900 mt-3">{{ $hostel->rooms_count }}</p>
+                <div class="mt-3"><x-record-status-switch :record="$hostel" /></div>
                 <p class="text-xs text-gray-500">Rooms</p>
                 @access('hostel.rooms')
                 <a href="{{ route('hostel.rooms', $hostel) }}" class="mt-3 block text-xs text-blue-600 hover:underline">Manage Rooms →</a>
@@ -63,7 +64,7 @@
                     <button type="submit" class="px-3 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">Add</button>
                 </form>
                 @endaccess
-                @foreach($roomTypes as $rt)<p class="text-xs text-gray-600 py-1 border-b border-gray-100">{{ $rt->name }} (Cap: {{ $rt->capacity }})</p>@endforeach
+                @foreach($roomTypes as $rt)<div class="flex items-center justify-between gap-2 py-2 border-b border-gray-100"><span class="text-xs text-gray-600">{{ $rt->name }} (Cap: {{ $rt->capacity }})</span><x-record-status-switch :record="$rt" /></div>@endforeach
             </div>
         </div>
     </div>

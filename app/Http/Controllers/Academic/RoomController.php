@@ -17,7 +17,8 @@ class RoomController extends Controller
         if ($request->filled('building')) { $query->where('building_id', $request->building); }
         $rooms     = $query->paginate(20)->withQueryString();
         $buildings = Building::with('campus')->where('is_active', true)->orderBy('name')->get();
-        return view('academic.rooms.index', compact('rooms', 'buildings'));
+        $roomTypes = RoomType::orderBy('name')->get();
+        return view('academic.rooms.index', compact('rooms', 'buildings', 'roomTypes'));
     }
 
     public function create()

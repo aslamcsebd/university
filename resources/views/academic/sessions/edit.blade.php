@@ -53,7 +53,7 @@
                         <th class="text-left px-5 py-2 font-medium text-gray-600">End</th>
                         <th class="text-left px-5 py-2 font-medium text-gray-600">Current</th>
                         <th class="text-right px-5 py-2 font-medium text-gray-600">Remove</th>
-                    </tr>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($session->semesters as $sem)
@@ -70,9 +70,9 @@
                             </form>
                             @endaccess
                         </td>
-                    </tr>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$sem" /></td></tr>
                     @empty
-                    <tr><td colspan="6" class="px-5 py-6 text-center text-gray-400">No semesters yet.</td></tr>
+                    <tr><td colspan="7" class="px-5 py-6 text-center text-gray-400">No semesters yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

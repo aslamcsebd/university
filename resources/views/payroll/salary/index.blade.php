@@ -17,7 +17,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Basic Salary</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Gross</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Effective From</th>
-                    <th class="text-right px-5 py-3 font-medium text-gray-600">Action</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Action</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -32,14 +32,14 @@
                     <td class="px-5 py-3 text-gray-700">{{ $member->salaryStructure ? number_format($member->salaryStructure->basic_salary, 2) : '—' }}</td>
                     <td class="px-5 py-3 font-medium text-gray-900">{{ $member->salaryStructure ? number_format($member->salaryStructure->grossSalary(), 2) : '—' }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $member->salaryStructure?->effective_from?->format('d M Y') ?? '—' }}</td>
-                    <td class="px-5 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$member" /></td><td class="px-5 py-3 text-right">
                         @access('salary.edit')
                         <a href="{{ route('salary.edit', $member) }}" class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs hover:bg-blue-700">{{ $member->salaryStructure ? 'Edit' : 'Set Salary' }}</a>
                         @endaccess
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No staff found.</td></tr>
+                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No staff found.</td></tr>
                 @endforelse
             </tbody>
         </table>
