@@ -230,10 +230,20 @@
             .dark .rw-child-page { border-color: #334155; background: #1e293b; }
             .dark .rw-child-page-heading { border-color: #334155; }
             .dark .rw-child-page-name { color: #94a3b8; }
+            /* Switch presentation once at the workspace instead of updating every row. */
+            .rw-page:not(.is-editing) .rw-modules .rw-checkbox,
+            .rw-page.is-editing .rw-permission-bullet { display: none; }
+            .rw-page.is-editing .rw-permission { cursor: pointer; }
+            .rw-page.is-editing .rw-permission:hover { background: #eff6ff; }
+            .rw-page.is-editing .rw-permission.is-disabled .rw-permission-name > span,
+            .rw-page:not(.is-editing) .rw-permission.is-checked:not(.is-disabled) span { color: #334155; }
+            .dark .rw-page.is-editing .rw-permission:hover { background: #263d5e; }
+            .dark .rw-page.is-editing .rw-permission.is-disabled .rw-permission-name > span,
+            .dark .rw-page:not(.is-editing) .rw-permission.is-checked:not(.is-disabled) span { color: #cbd5e1; }
         </style>
     @endpush
 
-    <div class="rw-page" x-data="rolesWorkspace(@js($workspaceRoles), @js($workspaceModules), @js($grantablePermissionKeys), @js($canCreateRole), @js($initialRoleId), @js($workspaceEndpoints))">
+    <div class="rw-page" :class="{ 'is-editing': isEditing }" x-data="rolesWorkspace(@js($workspaceRoles), @js($workspaceModules), @js($grantablePermissionKeys), @js($canCreateRole), @js($initialRoleId), @js($workspaceEndpoints))">
         <div class="rw-heading">
             <div>
                 <h1>Roles & Permissions</h1>
@@ -304,7 +314,7 @@
                         </div>
                         <div class="rw-search-wrap rw-header-search">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
-                            <input data-permission-search class="rw-input" type="search" placeholder="Search permissions" aria-label="Search modules or permissions" x-model="permissionSearch">
+                            <input data-permission-search class="rw-input" type="search" placeholder="Search permissions" aria-label="Search modules or permissions" x-model.debounce.120ms="permissionSearch">
                         </div>
                         <div class="rw-header-bulk" x-show="isEditing" x-cloak>
                             <label for="rw-select-all-permissions" class="rw-select-all" :class="{ 'is-disabled': isBusy || isReadOnly }">
@@ -327,13 +337,13 @@
 
                     <p class="rw-inline-error" x-show="feedback && feedbackType === 'error'" x-text="feedback" role="alert" x-cloak></p>
 
-                    <div id="rw-permission-categories" class="rw-modules">
+                    <div id="rw-permission-categories" class="rw-modules" @click.capture="if (!isEditing) $event.preventDefault()">
                         <template x-for="module in visibleModules" :key="module.id">
                             <fieldset class="rw-module" :data-module-key="module.key" x-show="selectedRole">
                                 <legend class="sr-only" x-text="module.label"></legend>
                                 <div class="rw-module-heading">
                                     <span class="rw-module-title">
-                                        <template x-if="isEditing"><input class="rw-checkbox" type="checkbox" :id="'rw-category-' + module.id" data-parent-id="rw-select-all-permissions" :data-category-id="module.id" :aria-controls="'rw-category-permissions-' + module.id" :checked="moduleAllSelected(module)" @change="toggleModule(module)" :disabled="isReadOnly || !modulePermissionKeys(module).some(key => canToggle(key))" :aria-label="'Select all permissions in ' + module.label"></template>
+                                        <input class="rw-checkbox" type="checkbox" :id="'rw-category-' + module.id" data-parent-id="rw-select-all-permissions" :data-category-id="module.id" :aria-controls="'rw-category-permissions-' + module.id" :checked="moduleAllSelected(module)" @change="toggleModule(module)" :disabled="isBusy || isReadOnly || !modulePermissionKeys(module).length" :aria-label="'Select all permissions in ' + module.label">
                                         <label class="rw-category-name" :for="'rw-category-' + module.id" x-text="module.label"></label>
                                     </span>
                                     <span class="rw-module-count" x-text="moduleSelectedCount(module) + '/' + modulePermissionCount(module)"></span>
@@ -343,15 +353,15 @@
                                         <fieldset class="rw-child-page" :data-page-key="page.key">
                                             <legend class="sr-only" x-text="page.label"></legend>
                                             <div class="rw-child-page-heading">
-                                                <template x-if="isEditing"><input class="rw-checkbox" type="checkbox" :id="'rw-page-' + page.id" :data-parent-id="'rw-category-' + module.id" :aria-controls="'rw-page-permissions-' + page.id" :checked="pageAllSelected(module, page)" @change="togglePage(module, page, $event.target.checked)" :disabled="!pagePermissionKeys(module, page).some(key => canToggle(key))" :aria-label="'Select all permissions for ' + page.label"></template>
+                                                <input class="rw-checkbox" type="checkbox" :id="'rw-page-' + page.id" :data-parent-id="'rw-category-' + module.id" :aria-controls="'rw-page-permissions-' + page.id" :checked="pageAllSelected(module, page)" @change="togglePage(module, page, $event.target.checked)" :disabled="isBusy || isReadOnly || !pagePermissionKeys(module, page).length" :aria-label="'Select all permissions for ' + page.label">
                                                 <label class="rw-child-page-name" :for="'rw-page-' + page.id" x-text="page.label"></label>
                                                 <span class="rw-module-count" x-text="pageSelectedCount(module, page) + '/' + pagePermissionKeys(module, page).length"></span>
                                             </div>
                                             <div class="rw-permission-grid" :id="'rw-page-permissions-' + page.id">
                                                 <template x-for="permission in page.permissions" :key="permission.key">
-                                                    <label class="rw-permission" :for="'rw-permission-' + module.id + '-' + permission.key" :title="permission.label + ' (' + permission.key + ')'" :class="{ 'is-checked': isEditing && isSelected(permission.key), 'is-editable': isEditing && canToggle(permission.key), 'is-disabled': !isEditing && !isEnabled(permission.key) }">
-                                                        <template x-if="isEditing"><input class="rw-checkbox" type="checkbox" :id="'rw-permission-' + module.id + '-' + permission.key" :data-parent-id="'rw-page-' + page.id" :data-category-id="module.id" :data-page-id="page.id" :data-permission-key="permission.key" :checked="isSelected(permission.key)" @change="togglePermission(permission.key)" :disabled="!canToggle(permission.key)" :aria-label="module.label + ': ' + page.label + ': ' + permission.label"></template>
-                                                        <span class="rw-permission-bullet" x-show="!isEditing" :class="{ 'is-disabled': !isEnabled(permission.key) }" aria-hidden="true"></span>
+                                                    <label class="rw-permission" :for="'rw-permission-' + module.id + '-' + permission.key" :title="permission.label + ' (' + permission.key + ')'" :class="{ 'is-checked': isSelected(permission.key), 'is-disabled': !isEnabled(permission.key) }">
+                                                        <input class="rw-checkbox" type="checkbox" :id="'rw-permission-' + module.id + '-' + permission.key" :data-parent-id="'rw-page-' + page.id" :data-category-id="module.id" :data-page-id="page.id" :data-permission-key="permission.key" :checked="isSelected(permission.key)" @change="togglePermission(permission.key)" :disabled="isBusy || isReadOnly || !isGrantable(permission.key)" :aria-label="module.label + ': ' + page.label + ': ' + permission.label">
+                                                        <span class="rw-permission-bullet" :class="{ 'is-disabled': !isEnabled(permission.key) }" aria-hidden="true"></span>
                                                         <span class="rw-permission-name"><span x-text="permission.displayLabel"></span></span>
                                                     </label>
                                                 </template>

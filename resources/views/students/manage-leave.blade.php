@@ -3,7 +3,7 @@
 @section('heading', 'Manage Leave — Students')
 
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Leave</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Leave</a>
 @endsection
 
 @section('content')
@@ -15,28 +15,33 @@ $leaves = [
     ['id'=>'LV-004','name'=>'Emily Clark', 'type'=>'Medical',  'from'=>'Jul 20','to'=>'Jul 22','days'=>3,'status'=>'Rejected'],
 ];
 @endphp
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;">
-    @foreach([['Total','10','📋','linear-gradient(135deg,#6366f1,#818cf8)'],['Approved','6','✅','linear-gradient(135deg,#10b981,#34d399)'],['Pending','2','⏳','linear-gradient(135deg,#f59e0b,#fbbf24)'],['Rejected','2','❌','linear-gradient(135deg,#ef4444,#f87171)']] as $s)
-    <div style="background:{{$s[3]}};border-radius:14px;padding:18px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;">
-        <div><div style="font-size:26px;font-weight:800;">{{$s[1]}}</div><div style="font-size:12px;opacity:.9;margin-top:2px;">{{$s[0]}}</div></div>
-        <div style="font-size:30px;opacity:.5;">{{$s[2]}}</div>
-    </div>
+<div class="grid grid-cols-4 gap-4 mb-6">
+    @foreach([['Total','10','📋'],['Approved','6','✅'],['Pending','2','⏳'],['Rejected','2','❌']] as $s)
+    <x-stat-card :value="$s[1]" :label="$s[0]" :symbol="$s[2]" accent="text-gray-900" />
     @endforeach
 </div>
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Student</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>
         @foreach($leaves as $l)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$l['id']}}</td>
-            <td style="font-weight:600;">{{$l['name']}}</td>
-            <td style="color:#64748b;">{{$l['type']}}</td>
-            <td style="color:#64748b;">{{$l['from']}}</td>
-            <td style="color:#64748b;">{{$l['to']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$l['days']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$l['status']==='Approved'?'#d1fae5':($l['status']==='Pending'?'#fef3c7':'#fee2e2')}};color:{{$l['status']==='Approved'?'#065f46':($l['status']==='Pending'?'#92400e':'#991b1b')}};">{{$l['status']}}</span></td>
-            <td><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">View</a></td>
+            <td class="px-5 py-3 font-bold text-blue-600">{{$l['id']}}</td>
+            <td class="px-5 py-3 font-semibold">{{$l['name']}}</td>
+            <td class="px-5 py-3 text-gray-500 text-sm">{{$l['type']}}</td>
+            <td class="px-5 py-3 text-gray-500 text-sm">{{$l['from']}}</td>
+            <td class="px-5 py-3 text-gray-500 text-sm">{{$l['to']}}</td>
+            <td class="px-5 py-3 text-center font-bold">{{$l['days']}}</td>
+            <td class="px-5 py-3">
+                @if($l['status']==='Approved')
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">{{$l['status']}}</span>
+                @elseif($l['status']==='Pending')
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">{{$l['status']}}</span>
+                @else
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700">{{$l['status']}}</span>
+                @endif
+            </td>
+            <td class="px-5 py-3"><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">View</a></td>
         </tr>
         @endforeach
         </tbody>

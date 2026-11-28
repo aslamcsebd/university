@@ -2,12 +2,12 @@
 @section('title', 'Apply Leave')
 @section('heading', 'Apply Leave')
 @section('content')
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-<div class="card" style="padding:24px;">
-    <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:18px;">🏖️ Leave Application</div>
-    <div style="display:flex;flex-direction:column;gap:14px;">
+<div class="grid grid-cols-2 gap-5">
+<div class="bg-white rounded-xl border border-gray-200 p-6">
+    <div class="text-sm font-bold text-gray-900 mb-5">🏖 Leave Application</div>
+    <div class="flex flex-col gap-4">
         <div><label class="form-label">Leave Type</label><select class="form-select"><option>Medical Leave</option><option>Personal Leave</option><option>Family Emergency</option><option>Conference/Training</option></select></div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="grid grid-cols-2 gap-3">
             <div><label class="form-label">From Date</label><input type="date" class="form-input"></div>
             <div><label class="form-label">To Date</label><input type="date" class="form-input"></div>
         </div>
@@ -16,18 +16,18 @@
         <button class="btn btn-primary">Submit Application</button>
     </div>
 </div>
-<div class="card" style="overflow:hidden;">
-    <div style="padding:14px 20px;border-bottom:1px solid #f1f5f9;font-size:14px;font-weight:700;color:#1e1b4b;">My Leave Balance</div>
-    <div style="padding:16px 20px;display:flex;flex-direction:column;gap:12px;">
-        @foreach([['Medical Leave',12,8,4,'#ef4444'],['Personal Leave',6,4,2,'#6366f1'],['Annual Leave',20,15,5,'#10b981'],['Emergency Leave',3,1,2,'#f59e0b']] as $l)
-        @php $used=$l[2]; $total=$l[1]; $pct=round($used/$total*100); @endphp
-        <div style="padding:12px 14px;background:#f8fafc;border-radius:10px;">
-            <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-                <span style="font-size:13px;font-weight:600;color:#1e293b;">{{$l[0]}}</span>
-                <span style="font-size:12px;color:#64748b;">{{$l[2]}} used / {{$l[1]}} total</span>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div class="px-5 py-3 border-b border-gray-200 font-semibold text-gray-900 text-sm">My Leave Balance</div>
+    <div class="p-5 flex flex-col gap-3">
+        @foreach([['Medical Leave',12,8,4,'bg-red-500'],['Personal Leave',6,4,2,'bg-indigo-500'],['Annual Leave',20,15,5,'bg-green-500'],['Emergency Leave',3,1,2,'bg-amber-500']] as $l)
+        @php $pct=round($l[2]/$l[1]*100); @endphp
+        <div class="bg-gray-50 rounded-lg p-3">
+            <div class="flex justify-between mb-2">
+                <span class="text-sm font-semibold text-gray-900">{{$l[0]}}</span>
+                <span class="text-xs text-gray-500">{{$l[2]}} used / {{$l[1]}} total</span>
             </div>
-            <div style="height:6px;background:#e2e8f0;border-radius:9999px;overflow:hidden;"><div style="height:100%;width:{{$pct}}%;background:{{$l[4]}};border-radius:9999px;"></div></div>
-            <div style="font-size:11px;color:#10b981;font-weight:600;margin-top:4px;">{{$l[3]}} days remaining</div>
+            <div class="h-1.5 bg-gray-200 rounded-full overflow-hidden"><div class="h-full {{ $l[4] }} rounded-full" style="width:{{$pct}}%"></div></div>
+            <div class="text-xs text-green-600 font-semibold mt-1.5">{{$l[3]}} days remaining</div>
         </div>
         @endforeach
     </div>

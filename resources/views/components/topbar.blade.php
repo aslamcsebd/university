@@ -3,7 +3,8 @@
 
     <div class="flex items-center gap-3">
         {{-- Sidebar toggle --}}
-        <button @click="sidebarOpen = !sidebarOpen"
+        <button type="button" @click="sidebarOpen = !sidebarOpen"
+                aria-label="Toggle sidebar" aria-controls="application-sidebar" :aria-expanded="sidebarOpen.toString()"
                 class="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>

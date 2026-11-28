@@ -41,7 +41,7 @@
         @access('fee-assignments.bulk')
         <div class="bg-white rounded-xl border border-gray-200 p-6">
             <h3 class="font-semibold text-gray-900 mb-4">Bulk — Assign to Entire Batch</h3>
-            <form method="POST" action="{{ route('fee-assignments.bulk') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form data-confirm="Assign fee to all active students in this batch?" method="POST" action="{{ route('fee-assignments.bulk') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 @csrf
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Batch <span class="text-red-500">*</span></label>
                     <select name="batch_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -57,7 +57,7 @@
                 </div>
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Amount <span class="text-red-500">*</span></label><input type="number" name="amount" required min="0" step="0.01" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Due Date</label><input type="date" name="due_date" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
-                <div class="sm:col-span-2 flex justify-end"><button type="submit" onclick="return confirm('Assign fee to all active students in this batch?')" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Bulk Assign</button></div>
+                <div class="sm:col-span-2 flex justify-end"><button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Bulk Assign</button></div>
             </form>
         </div>
         @endaccess

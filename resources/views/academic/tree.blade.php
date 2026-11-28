@@ -229,22 +229,10 @@ foreach ($sections as $sec) {
             $studCount = countLeaves($sections[1]['items']);
             $advCount  = countLeaves($sections[2]['items']);
         @endphp
-        <div class="kpi-card">
-            <span class="kpi-icon">📊</span>
-            <div><div class="kpi-val">{{ $grandTotal }}</div><div class="kpi-lbl">Total Menu Items</div></div>
-        </div>
-        <div class="kpi-card">
-            <span class="kpi-icon">🎓</span>
-            <div><div class="kpi-val">{{ $acadCount }}</div><div class="kpi-lbl">Academy Dashboard</div></div>
-        </div>
-        <div class="kpi-card">
-            <span class="kpi-icon">🧑‍🎓</span>
-            <div><div class="kpi-val">{{ $studCount }}</div><div class="kpi-lbl">Student Panel</div></div>
-        </div>
-        <div class="kpi-card">
-            <span class="kpi-icon">🗂️</span>
-            <div><div class="kpi-val">{{ $advCount }}</div><div class="kpi-lbl">Advanced Nav</div></div>
-        </div>
+        <x-stat-card :value="$grandTotal" label="Total Menu Items" symbol="📊" class="flex-1" />
+        <x-stat-card :value="$acadCount" label="Academy Dashboard" symbol="🎓" class="flex-1" />
+        <x-stat-card :value="$studCount" label="Student Panel" symbol="🧑‍🎓" class="flex-1" />
+        <x-stat-card :value="$advCount" label="Advanced Nav" symbol="🗂️" class="flex-1" />
     </div>
 
     {{-- Controls --}}
@@ -317,32 +305,28 @@ foreach ($sections as $sec) {
 {{-- ═══════════════════════════════════════════════════════════
      SUPER TREE — Interactive Canvas Relationship Map
 ═══════════════════════════════════════════════════════════ --}}
-<div style="margin-top:40px;">
-
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px;">
-        <div style="flex:1;height:2px;background:linear-gradient(90deg,#6366f1,#8b5cf6,#ec4899);"></div>
-        <span style="font-size:18px;font-weight:800;color:#1e1b4b;white-space:nowrap;">🕸️ Super Relationship Tree</span>
-        <div style="flex:1;height:2px;background:linear-gradient(90deg,#ec4899,#8b5cf6,#6366f1);"></div>
+<div class="mt-10">
+    <div class="flex items-center gap-3 mb-2">
+        <div class="flex-1 h-0.5" style="background:linear-gradient(90deg,#6366f1,#8b5cf6,#ec4899)"></div>
+        <span class="text-lg font-bold text-gray-900 whitespace-nowrap">🕸️ Super Relationship Tree</span>
+        <div class="flex-1 h-0.5" style="background:linear-gradient(90deg,#ec4899,#8b5cf6,#6366f1)"></div>
     </div>
-    <p style="text-align:center;font-size:12px;color:#9ca3af;margin:0 0 16px;">Drag nodes · Hover to highlight connections · Click to pin/unpin</p>
+    <p class="text-center text-xs text-gray-400 mb-4">Drag nodes · Hover to highlight connections · Click to pin/unpin</p>
 
-    <div style="background:#0f0c29;border-radius:16px;border:1px solid rgba(99,102,241,.3);overflow:hidden;position:relative;">
-        {{-- toolbar --}}
-        <div style="display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid rgba(255,255,255,.07);">
-            <button onclick="stReset()" style="padding:4px 12px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);cursor:pointer;">⟳ Reset</button>
-            <button onclick="stFitAll()" style="padding:4px 12px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);cursor:pointer;">⊡ Fit</button>
-            <button onclick="stToggleLabels()" style="padding:4px 12px;border-radius:6px;font-size:11px;font-weight:700;background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);cursor:pointer;">🏷 Labels</button>
-            <div style="flex:1;"></div>
-            {{-- legend --}}
-            <span style="font-size:10px;color:#6366f1;font-weight:700;">● Academic</span>
-            <span style="font-size:10px;color:#10b981;font-weight:700;">● Student</span>
-            <span style="font-size:10px;color:#f59e0b;font-weight:700;">● Advanced</span>
-            <span style="font-size:10px;color:#ec4899;font-weight:700;">● Shared</span>
+    <div class="rounded-2xl overflow-hidden relative" style="background:#0f0c29;border:1px solid rgba(99,102,241,.3);">
+        <div class="flex items-center gap-2 px-4 py-2.5" style="border-bottom:1px solid rgba(255,255,255,.07);">
+            <button onclick="stReset()" class="px-3 py-1 rounded text-xs font-bold" style="background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);cursor:pointer;">⟳ Reset</button>
+            <button onclick="stFitAll()" class="px-3 py-1 rounded text-xs font-bold" style="background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);cursor:pointer;">⊡ Fit</button>
+            <button onclick="stToggleLabels()" class="px-3 py-1 rounded text-xs font-bold" style="background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);cursor:pointer;">🏷 Labels</button>
+            <div class="flex-1"></div>
+            <span class="text-xs font-bold text-indigo-500">● Academic</span>
+            <span class="text-xs font-bold text-green-500">● Student</span>
+            <span class="text-xs font-bold text-amber-500">● Advanced</span>
+            <span class="text-xs font-bold text-pink-500">● Shared</span>
         </div>
         <canvas id="superTreeCanvas" style="display:block;width:100%;cursor:grab;"></canvas>
     </div>
 
-    {{-- tooltip --}}
     <div id="stTooltip" style="position:fixed;display:none;background:#1e1b4b;color:#e0e7ff;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid rgba(99,102,241,.5);pointer-events:none;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.4);"></div>
 </div>
 

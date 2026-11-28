@@ -3,13 +3,19 @@
 namespace App\Http\Controllers\Inventory;
 
 use App\Http\Controllers\Controller;
+use App\Models\Department;
 use App\Models\Item;
 use App\Models\ItemCategory;
-use App\Models\ItemStock;
 use App\Models\ItemIssue;
 use App\Models\Store;
 use App\Models\Supplier;
+use App\Models\Staff;
+use App\Models\Student;
+use App\Support\PermissionCatalog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class InventoryController extends Controller
 {
@@ -22,7 +28,19 @@ class InventoryController extends Controller
         $categories = ItemCategory::orderBy('name')->get();
         $stores     = Store::orderBy('name')->get();
         $lowStock   = Item::whereRaw('quantity <= min_threshold')->count();
-        return view('inventory.index', compact('items','categories','stores','lowStock'));
+        $issues = ItemIssue::with('item')->orderByDesc('issued_at')->paginate(10, pageName: 'issues_page')->withQueryString();
+        $recipients = [];
+        if (PermissionCatalog::canVisit($request->user(), 'inventory.issue')) {
+            $recipients = [
+                'student' => Student::active()->where('is_active', true)->orderBy('first_name')->get()
+                    ->mapWithKeys(fn (Student $student) => [$student->id => $student->full_name.' ('.$student->student_id.')']),
+                'staff' => Staff::active()->orderBy('first_name')->get()
+                    ->mapWithKeys(fn (Staff $staff) => [$staff->id => $staff->full_name.' ('.$staff->employee_id.')']),
+                'department' => Department::where('status', 'active')->orderBy('name')->pluck('name', 'id'),
+            ];
+        }
+        $issuableItems = $recipients ? Item::where('status', 'active')->where('quantity', '>', 0)->orderBy('name')->get() : collect();
+        return view('inventory.index', compact('items', 'categories', 'stores', 'lowStock', 'issues', 'recipients', 'issuableItems'));
     }
 
     public function storeItem(Request $request)
@@ -44,8 +62,8 @@ class InventoryController extends Controller
     public function stockIn(Request $request)
     {
         $validated = $request->validate([
-            'item_id'       => 'required|exists:items,id',
-            'supplier_id'   => 'nullable|exists:suppliers,id',
+            'item_id'       => 'required|uuid',
+            'supplier_id'   => ['nullable', Rule::exists('suppliers', 'id')->withoutTrashed()],
             'quantity'      => 'required|numeric|min:0.01',
             'unit_cost'     => 'nullable|numeric|min:0',
             'purchase_date' => 'required|date',
@@ -53,30 +71,48 @@ class InventoryController extends Controller
         ]);
         $validated['total_cost']  = ($validated['unit_cost'] ?? 0) * $validated['quantity'];
         $validated['received_by'] = auth()->id();
-        ItemStock::create($validated);
-        Item::findOrFail($validated['item_id'])->increment('quantity', $validated['quantity']);
+        $validated['unit_cost'] ??= 0;
+        DB::transaction(function () use ($validated) {
+            $item = Item::where('status', 'active')->lockForUpdate()->findOrFail($validated['item_id']);
+            $item->stocks()->create($validated);
+            $item->increment('quantity', $validated['quantity']);
+        }, 3);
         return back()->with('success', 'Stock added successfully.');
     }
 
     public function issueItem(Request $request)
     {
+        if ($request->filled('recipient')) {
+            $recipient = $request->validate(['recipient' => 'required|string'])['recipient'];
+            [$type, $id] = array_pad(explode(':', $recipient, 2), 2, null);
+            $request->merge(['issued_to_type' => $type, 'issued_to_id' => $id]);
+        }
         $validated = $request->validate([
-            'item_id'              => 'required|exists:items,id',
+            'item_id'              => 'required|uuid',
             'quantity'             => 'required|numeric|min:0.01',
-            'issued_to_id'         => 'nullable|string',
+            'issued_to_id'         => 'required|uuid',
             'issued_to_type'       => 'required|in:staff,student,department',
             'purpose'              => 'nullable|string',
-            'expected_return_date' => 'nullable|date|after:today',
+            'expected_return_date' => 'nullable|date|after_or_equal:today',
         ]);
 
-        $item = Item::findOrFail($validated['item_id']);
-        if ($item->quantity < $validated['quantity']) {
-            return back()->with('error', "Insufficient stock. Available: {$item->quantity} {$item->unit}");
-        }
+        $recipientQuery = match ($validated['issued_to_type']) {
+            'student' => Student::active()->where('is_active', true),
+            'staff' => Staff::active(),
+            'department' => Department::where('status', 'active'),
+        };
+        DB::transaction(function () use ($recipientQuery, $validated) {
+            if (! $recipientQuery->whereKey($validated['issued_to_id'])->exists()) {
+                throw ValidationException::withMessages(['recipient' => 'Choose an active recipient.']);
+            }
+            $item = Item::where('status', 'active')->lockForUpdate()->findOrFail($validated['item_id']);
+            if ($item->quantity < $validated['quantity']) {
+                throw ValidationException::withMessages(['quantity' => "Insufficient stock. Available: {$item->quantity} {$item->unit}"]);
+            }
 
-        $validated['issued_by'] = auth()->id();
-        ItemIssue::create($validated);
-        $item->decrement('quantity', $validated['quantity']);
+            $item->issues()->create($validated + ['issued_by' => auth()->id()]);
+            $item->decrement('quantity', $validated['quantity']);
+        }, 3);
         return back()->with('success', 'Item issued.');
     }
 

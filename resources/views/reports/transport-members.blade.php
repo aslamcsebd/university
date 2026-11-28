@@ -10,19 +10,19 @@ $routes = [
     ['route'=>'Route E','vehicle'=>'MNO-7890','capacity'=>25,'students'=>20,'staff'=>2,'total'=>22,'occupancy'=>'88%'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>Route</th><th>Vehicle</th><th>Capacity</th><th>Students</th><th>Staff</th><th>Total</th><th>Occupancy</th></tr></thead>
         <tbody>
         @foreach($routes as $r)
         <tr>
-            <td style="font-weight:700;color:#1e293b;">{{$r['route']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$r['vehicle']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$r['capacity']}}</td>
-            <td style="text-align:center;font-weight:700;color:#6366f1;">{{$r['students']}}</td>
-            <td style="text-align:center;font-weight:700;color:#f59e0b;">{{$r['staff']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$r['total']}}</td>
-            <td style="font-weight:700;color:#10b981;">{{$r['occupancy']}}</td>
+            <td class="font-bold text-gray-900">{{$r['route']}}</td>
+            <td class="text-gray-500 text-xs">{{$r['vehicle']}}</td>
+            <td class="text-center font-bold">{{$r['capacity']}}</td>
+            <td class="text-center font-bold text-blue-600">{{$r['students']}}</td>
+            <td class="text-center font-bold text-amber-500">{{$r['staff']}}</td>
+            <td class="text-center font-bold">{{$r['total']}}</td>
+            <td class="font-bold text-green-600">{{$r['occupancy']}}</td>
         </tr>
         @endforeach
         </tbody>

@@ -19,12 +19,20 @@
                     </div>
                     <span class="px-2 py-0.5 rounded-full text-xs {{ $hostel->type=='male'?'bg-blue-100 text-blue-700':($hostel->type=='female'?'bg-pink-100 text-pink-700':'bg-green-100 text-green-700') }}">{{ ucfirst($hostel->type) }}</span>
                 </div>
-                <p class="text-2xl font-bold text-gray-900 mt-3">{{ $hostel->rooms_count }}</p>
+                <x-stat-card :value="$hostel->rooms_count" label="Rooms" icon-name="office-building" :compact="true" class="mt-3" />
                 <div class="mt-3"><x-record-status-switch :record="$hostel" /></div>
-                <p class="text-xs text-gray-500">Rooms</p>
                 @access('hostel.rooms')
                 <a href="{{ route('hostel.rooms', $hostel) }}" class="mt-3 block text-xs text-blue-600 hover:underline">Manage Rooms →</a>
                 @endaccess
+                <div class="mt-3 space-y-2">
+                    @access('hostel.update')
+                        <details @if(old('form_key') === $hostel->id) open @endif>
+                            <summary class="cursor-pointer text-sm font-medium text-blue-600">Edit Hostel</summary>
+                            <div class="mt-3">@include('facilities.hostel-form', ['hostelRecord' => $hostel])</div>
+                        </details>
+                    @endaccess
+                    @include('facilities.delete-record', ['destroyRoute' => 'hostel.destroy', 'parameters' => $hostel, 'confirmation' => 'Delete this hostel?'])
+                </div>
             </div>
             @empty
             <div class="col-span-2 bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-400">No hostels yet.</div>
@@ -34,24 +42,7 @@
             @access('hostel.store')
             <div class="bg-white rounded-xl border border-gray-200 p-5">
                 <h3 class="font-semibold text-gray-900 mb-4">Add Hostel</h3>
-                <form method="POST" action="{{ route('hostel.store') }}" class="space-y-3">
-                    @csrf
-                    <div><label class="block text-xs font-medium text-gray-700 mb-1">Name *</label><input type="text" name="name" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
-                    <div><label class="block text-xs font-medium text-gray-700 mb-1">Type *</label>
-                        <select name="type" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <option value="male">Male</option>
-                            <option value="female">Female</option>
-                            <option value="mixed">Mixed</option>
-                        </select>
-                    </div>
-                    <div><label class="block text-xs font-medium text-gray-700 mb-1">Campus</label>
-                        <select name="campus_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <option value="">— Optional —</option>
-                            @foreach($campuses as $c)<option value="{{ $c->id }}">{{ $c->name }}</option>@endforeach
-                        </select>
-                    </div>
-                    <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Add Hostel</button>
-                </form>
+                @include('facilities.hostel-form')
             </div>
             @endaccess
             <div class="bg-white rounded-xl border border-gray-200 p-5">
@@ -64,7 +55,24 @@
                     <button type="submit" class="px-3 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">Add</button>
                 </form>
                 @endaccess
-                @foreach($roomTypes as $rt)<div class="flex items-center justify-between gap-2 py-2 border-b border-gray-100"><span class="text-xs text-gray-600">{{ $rt->name }} (Cap: {{ $rt->capacity }})</span><x-record-status-switch :record="$rt" /></div>@endforeach
+                @foreach($roomTypes as $type)
+                    <div class="space-y-2 border-b border-gray-100 py-2">
+                        <div class="flex items-center justify-between gap-2 text-sm text-gray-700"><span>{{ $type->name }} ({{ $type->capacity }} beds)</span><x-record-status-switch :record="$type" /></div>
+                        @access('hostel.room-types.update')
+                            <details @if(old('form_key') === $type->id) open @endif>
+                                <summary class="cursor-pointer text-sm font-medium text-blue-600">Edit Type</summary>
+                                <form method="POST" action="{{ route('hostel.room-types.update', $type) }}" class="mt-2 space-y-2">
+                                    @csrf @method('PUT')
+                                    <input type="hidden" name="form_key" value="{{ $type->id }}">
+                                    <label class="block text-sm text-gray-700">Name<input name="name" required maxlength="100" value="{{ old('form_key') === $type->id ? old('name') : $type->name }}" class="mt-1 block w-full rounded-lg border-gray-300 text-sm"></label>
+                                    <label class="block text-sm text-gray-700">Capacity<input name="capacity" type="number" required min="1" value="{{ old('form_key') === $type->id ? old('capacity') : $type->capacity }}" class="mt-1 block w-full rounded-lg border-gray-300 text-sm"></label>
+                                    <button type="submit" class="rounded-lg bg-blue-600 px-3 py-2 text-sm text-white">Save Type</button>
+                                </form>
+                            </details>
+                        @endaccess
+                        @include('facilities.delete-record', ['destroyRoute' => 'hostel.room-types.destroy', 'parameters' => $type, 'confirmation' => 'Delete this room type?'])
+                    </div>
+                @endforeach
             </div>
         </div>
     </div>

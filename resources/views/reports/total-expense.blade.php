@@ -12,19 +12,19 @@ $monthly = [
     ['month'=>'Jan 2024','salary'=>'$32,000','utilities'=>'$2,400','equipment'=>'$5,800','maintenance'=>'$1,200','other'=>'$450','total'=>'$41,850'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>Month</th><th>Salary</th><th>Utilities</th><th>Equipment</th><th>Maintenance</th><th>Other</th><th>Total</th></tr></thead>
         <tbody>
         @foreach($monthly as $m)
         <tr>
-            <td style="font-weight:700;color:#1e293b;">{{$m['month']}}</td>
-            <td style="color:#64748b;">{{$m['salary']}}</td>
-            <td style="color:#64748b;">{{$m['utilities']}}</td>
-            <td style="color:#64748b;">{{$m['equipment']}}</td>
-            <td style="color:#64748b;">{{$m['maintenance']}}</td>
-            <td style="color:#64748b;">{{$m['other']}}</td>
-            <td style="font-weight:700;color:#ef4444;">{{$m['total']}}</td>
+            <td class="font-bold text-gray-900">{{$m['month']}}</td>
+            <td class="text-gray-500">{{$m['salary']}}</td>
+            <td class="text-gray-500">{{$m['utilities']}}</td>
+            <td class="text-gray-500">{{$m['equipment']}}</td>
+            <td class="text-gray-500">{{$m['maintenance']}}</td>
+            <td class="text-gray-500">{{$m['other']}}</td>
+            <td class="font-bold text-red-500">{{$m['total']}}</td>
         </tr>
         @endforeach
         </tbody>

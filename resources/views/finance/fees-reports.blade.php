@@ -12,20 +12,39 @@ $records = [
 ];
 $colors = ['Paid'=>['#d1fae5','#065f46'],'Partial'=>['#fef3c7','#92400e'],'Unpaid'=>['#fee2e2','#991b1b']];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>Invoice</th><th>Student</th><th>Type</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Date</th><th>Status</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-100">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Invoice</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Student</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Type</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Amount</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Paid</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Balance</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($records as $r)
-        <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$r['id']}}</td>
-            <td style="font-weight:600;">{{$r['student']}}</td>
-            <td style="color:#64748b;">{{$r['type']}}</td>
-            <td style="font-weight:700;">{{$r['amount']}}</td>
-            <td style="color:#10b981;font-weight:700;">{{$r['paid']}}</td>
-            <td style="color:#ef4444;font-weight:700;">{{$r['balance']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$r['date']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$colors[$r['status']][0]}};color:{{$colors[$r['status']][1]}};">{{$r['status']}}</span></td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 text-sm font-bold text-blue-600">{{$r['id']}}</td>
+            <td class="px-4 py-3 text-sm font-semibold text-gray-900">{{$r['student']}}</td>
+            <td class="px-4 py-3 text-sm text-gray-500">{{$r['type']}}</td>
+            <td class="px-4 py-3 text-sm font-bold text-gray-900">{{$r['amount']}}</td>
+            <td class="px-4 py-3 text-sm font-bold text-green-600">{{$r['paid']}}</td>
+            <td class="px-4 py-3 text-sm font-bold text-red-500">{{$r['balance']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$r['date']}}</td>
+            <td class="px-4 py-3">
+                @if($r['status'] === 'Paid')
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">{{$r['status']}}</span>
+                @elseif($r['status'] === 'Partial')
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">{{$r['status']}}</span>
+                @else
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">{{$r['status']}}</span>
+                @endif
+            </td>
         </tr>
         @endforeach
         </tbody>

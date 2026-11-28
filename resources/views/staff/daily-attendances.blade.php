@@ -2,7 +2,7 @@
 @section('title', 'Daily Attendances')
 @section('heading', 'Daily Attendances')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Mark Attendance</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Mark Attendance</a>
 @endsection
 @section('content')
 @php
@@ -14,33 +14,31 @@ $staff = [
     ['id'=>'STF-005','name'=>'Mr. Hargreaves','in'=>'—',       'out'=>'—',       'hours'=>'—',     'status'=>'Leave'],
 ];
 @endphp
-<div style="display:flex;gap:10px;margin-bottom:16px;align-items:center;">
-    <input type="date" class="form-input" style="width:180px;" value="2025-07-15">
-    <select class="form-select" style="width:200px;"><option>All Departments</option></select>
+<div class="flex gap-2.5 mb-4 items-center">
+    <input type="date" class="form-input w-44" value="2025-07-15">
+    <select class="form-select w-48"><option>All Departments</option></select>
     <button class="btn btn-primary">Filter</button>
 </div>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;">
-    @foreach([['Present','3','✅','linear-gradient(135deg,#10b981,#34d399)'],['Absent','1','❌','linear-gradient(135deg,#ef4444,#f87171)'],['Late','1','⏰','linear-gradient(135deg,#f59e0b,#fbbf24)'],['On Leave','1','🏖️','linear-gradient(135deg,#8b5cf6,#a78bfa)']] as $s)
-    <div style="background:{{$s[3]}};border-radius:14px;padding:18px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;">
-        <div><div style="font-size:26px;font-weight:800;">{{$s[1]}}</div><div style="font-size:12px;opacity:.9;margin-top:2px;">{{$s[0]}}</div></div>
-        <div style="font-size:30px;opacity:.5;">{{$s[2]}}</div>
-    </div>
-    @endforeach
+<div class="grid grid-cols-4 gap-4 mb-6">
+    <x-stat-card value="3" label="Present" symbol="✅" accent="text-gray-900" />
+    <x-stat-card value="1" label="Absent" symbol="❌" accent="text-gray-900" />
+    <x-stat-card value="1" label="Late" symbol="⏰" accent="text-gray-900" />
+    <x-stat-card value="1" label="On Leave" symbol="🏖️" accent="text-gray-900" />
 </div>
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Name</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>
         @foreach($staff as $s)
-        @php $colors=['Present'=>['#d1fae5','#065f46'],'Absent'=>['#fee2e2','#991b1b'],'Late'=>['#fef3c7','#92400e'],'Leave'=>['#f5f3ff','#6d28d9']]; $c=$colors[$s['status']]; @endphp
+        @php $colors=['Present'=>['bg-green-100 text-green-800'],'Absent'=>['bg-red-100 text-red-800'],'Late'=>['bg-amber-100 text-amber-800'],'Leave'=>['bg-violet-100 text-violet-800']]; $c=$colors[$s['status']][0]; @endphp
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$s['id']}}</td>
-            <td style="font-weight:600;">{{$s['name']}}</td>
-            <td style="color:#64748b;">{{$s['in']}}</td>
-            <td style="color:#64748b;">{{$s['out']}}</td>
-            <td style="font-weight:600;">{{$s['hours']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$c[0]}};color:{{$c[1]}};">{{$s['status']}}</span></td>
-            <td><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a></td>
+            <td class="font-bold text-blue-600">{{$s['id']}}</td>
+            <td class="font-semibold">{{$s['name']}}</td>
+            <td class="text-gray-500">{{$s['in']}}</td>
+            <td class="text-gray-500">{{$s['out']}}</td>
+            <td class="font-semibold">{{$s['hours']}}</td>
+            <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{$c}}">{{$s['status']}}</span></td>
+            <td><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Edit</a></td>
         </tr>
         @endforeach
         </tbody>

@@ -11,19 +11,19 @@ $courses = [
     ['code'=>'CS201','name'=>'M.Sc Computer Science', 'dept'=>'CS',     'enrolled'=>18,'active'=>18,'graduated'=>0, 'dropped'=>0],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>Code</th><th>Course</th><th>Department</th><th>Enrolled</th><th>Active</th><th>Graduated</th><th>Dropped</th></tr></thead>
         <tbody>
         @foreach($courses as $c)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$c['code']}}</td>
-            <td style="font-weight:600;">{{$c['name']}}</td>
-            <td style="color:#64748b;">{{$c['dept']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$c['enrolled']}}</td>
-            <td style="text-align:center;font-weight:700;color:#10b981;">{{$c['active']}}</td>
-            <td style="text-align:center;font-weight:700;color:#6366f1;">{{$c['graduated']}}</td>
-            <td style="text-align:center;font-weight:700;color:#ef4444;">{{$c['dropped']}}</td>
+            <td class="font-bold text-blue-600">{{$c['code']}}</td>
+            <td class="font-semibold">{{$c['name']}}</td>
+            <td class="text-gray-500">{{$c['dept']}}</td>
+            <td class="text-center font-bold">{{$c['enrolled']}}</td>
+            <td class="text-center font-bold text-green-600">{{$c['active']}}</td>
+            <td class="text-center font-bold text-blue-600">{{$c['graduated']}}</td>
+            <td class="text-center font-bold text-red-500">{{$c['dropped']}}</td>
         </tr>
         @endforeach
         </tbody>

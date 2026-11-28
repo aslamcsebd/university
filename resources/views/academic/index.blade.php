@@ -7,7 +7,7 @@
     </div>
 
     {{-- Stats --}}
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-6">
         @foreach([
             ['label' => 'Faculties',    'value' => $stats['faculties'],   'color' => 'blue',   'route' => 'faculties.index'],
             ['label' => 'Departments',  'value' => $stats['departments'], 'color' => 'purple', 'route' => 'departments.index'],
@@ -16,11 +16,7 @@
             ['label' => 'Campuses',     'value' => $stats['campuses'],    'color' => 'red',    'route' => 'campuses.index'],
             ['label' => 'Sessions',     'value' => $stats['sessions'],    'color' => 'indigo', 'route' => 'sessions.index'],
         ] as $stat)
-        <a href="{{ route($stat['route']) }}"
-           class="bg-white rounded-xl border border-gray-200 p-4 hover:shadow-sm transition-shadow">
-            <p class="text-2xl font-bold text-{{ $stat['color'] }}-600">{{ $stat['value'] }}</p>
-            <p class="text-xs text-gray-500 mt-1">{{ $stat['label'] }}</p>
-        </a>
+        <x-stat-card :value="$stat['value']" :label="$stat['label']" :tone="$stat['color']" :href="route($stat['route'])" />
         @endforeach
     </div>
 
@@ -71,7 +67,7 @@
         <div class="col-span-3 bg-white rounded-xl border border-gray-200 p-12 text-center text-gray-400">
             No faculties yet.
             @access('faculties.create')
-            <a href="{{ route('faculties.create') }}" class="text-blue-600 hover:underline ml-1">Create the first faculty →</a>
+            <a href="{{ route('faculties.index') }}" class="text-blue-600 hover:underline ml-1">Create the first faculty →</a>
             @endaccess
         </div>
         @endforelse

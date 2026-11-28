@@ -184,7 +184,7 @@ class StudentController extends Controller
 
     public function alumniIndex(Request $request)
     {
-        $query = Student::with(['program', 'batch'])->where('is_active', false)->latest();
+        $query = Student::with(['program', 'batch'])->whereIn('status', ['graduated', 'alumni'])->latest();
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {

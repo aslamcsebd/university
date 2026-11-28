@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Examination;
 
 use App\Http\Controllers\Controller;
+use App\Models\ExamSchedule;
 use App\Models\ExamType;
 use App\Models\MarkDistribution;
 use App\Models\StudentMark;
@@ -148,23 +149,35 @@ class ExamController extends Controller
     // Admit Cards
     public function admitCardsIndex(Request $request)
     {
-        $semester       = Semester::where('is_current', true)->first();
-        $sessionCourses = SessionCourse::with(['course', 'section'])
-            ->whereHas('semester', fn($q) => $q->where('is_current', true))->get();
-
-        $selectedCourse = $request->filled('session_course_id')
-            ? SessionCourse::with(['course', 'section'])->find($request->session_course_id)
-            : null;
+        $data = $request->validate([
+            'session_course_id' => 'nullable|uuid',
+            'print_students' => 'sometimes|array|max:50',
+            'print_students.*' => 'uuid|distinct',
+        ]);
+        $semester = Semester::where('is_current', true)->first();
+        $sessionCourses = SessionCourse::with(['course', 'section'])->where('status', 'active')
+            ->where('semester_id', $semester?->id)->get();
+        $selectedCourse = $sessionCourses->firstWhere('id', $data['session_course_id'] ?? null);
 
         $students = collect();
+        $schedules = collect();
         if ($selectedCourse) {
-            $students = StudentEnrollment::where('semester_id', $selectedCourse->semester_id)
-                ->where('status', 'active')
-                ->with('student.program')
-                ->get()
-                ->map(fn($e) => $e->student);
+            $enrollments = StudentEnrollment::where('semester_id', $selectedCourse->semester_id)
+                ->when($selectedCourse->section_id, fn ($query, $section) => $query->where('section_id', $section))
+                ->where('status', 'active')->where('is_active', true)
+                ->whereHas('student', fn ($student) => $student->active()->where('is_active', true))
+                ->with(['student.program', 'student.batch']);
+            $schedules = ExamSchedule::where('session_course_id', $selectedCourse->id)->where('is_published', true)
+                ->where('status', 'active')->with('room')->orderBy('date')->orderBy('start_time')->get();
+
+            if (! empty($data['print_students'])) {
+                $students = $enrollments->whereIn('student_id', $data['print_students'])->get()->pluck('student')->unique('id');
+                abort_if($students->isEmpty() || $schedules->isEmpty(), 404);
+                return view('students.print-cards', ['title' => 'Exam Admit Cards', ...compact('students', 'selectedCourse', 'semester', 'schedules')]);
+            }
+            $students = $enrollments->orderBy('student_id')->paginate(50)->withQueryString()->through(fn ($enrollment) => $enrollment->student);
         }
 
-        return view('examinations.admit-cards', compact('sessionCourses', 'selectedCourse', 'students', 'semester'));
+        return view('examinations.admit-cards', compact('sessionCourses', 'selectedCourse', 'students', 'semester', 'schedules'));
     }
 }

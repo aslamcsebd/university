@@ -3,12 +3,6 @@
 @section('heading', 'Collected Fees Report')
 @section('content')
 @php
-$stats = [
-    ['label'=>'Total Collected','value'=>'$69,700','icon'=>'💰','grad'=>'linear-gradient(135deg,#10b981,#34d399)'],
-    ['label'=>'Pending',        'value'=>'$12,400','icon'=>'⏳','grad'=>'linear-gradient(135deg,#f59e0b,#fbbf24)'],
-    ['label'=>'Overdue',        'value'=>'$4,800', 'icon'=>'⚠️','grad'=>'linear-gradient(135deg,#ef4444,#f87171)'],
-    ['label'=>'This Month',     'value'=>'$18,200','icon'=>'📅','grad'=>'linear-gradient(135deg,#6366f1,#818cf8)'],
-];
 $records = [
     ['type'=>'Tuition Fee','collected'=>'$48,000','pending'=>'$6,000','total'=>'$54,000','pct'=>'89%'],
     ['type'=>'Exam Fee',   'collected'=>'$8,000', 'pending'=>'$2,000','total'=>'$10,000','pct'=>'80%'],
@@ -17,25 +11,23 @@ $records = [
     ['type'=>'Hostel',     'collected'=>'$2,000', 'pending'=>'$500',  'total'=>'$2,500', 'pct'=>'80%'],
 ];
 @endphp
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;">
-    @foreach($stats as $s)
-    <div style="background:{{$s['grad']}};border-radius:14px;padding:18px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;">
-        <div><div style="font-size:26px;font-weight:800;">{{$s['value']}}</div><div style="font-size:12px;opacity:.9;margin-top:2px;">{{$s['label']}}</div></div>
-        <div style="font-size:30px;opacity:.5;">{{$s['icon']}}</div>
-    </div>
-    @endforeach
+<div class="grid grid-cols-4 gap-4 mb-6">
+    <x-stat-card value="$69,700" label="Total Collected" symbol="💰" accent="text-gray-900" />
+    <x-stat-card value="$12,400" label="Pending" symbol="⏳" accent="text-gray-900" />
+    <x-stat-card value="$4,800" label="Overdue" symbol="⚠️" accent="text-gray-900" />
+    <x-stat-card value="$18,200" label="This Month" symbol="📅" accent="text-gray-900" />
 </div>
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>Fee Type</th><th>Collected</th><th>Pending</th><th>Total</th><th>Collection %</th></tr></thead>
         <tbody>
         @foreach($records as $r)
         <tr>
-            <td style="font-weight:600;">{{$r['type']}}</td>
-            <td style="font-weight:700;color:#10b981;">{{$r['collected']}}</td>
-            <td style="font-weight:700;color:#ef4444;">{{$r['pending']}}</td>
-            <td style="font-weight:700;">{{$r['total']}}</td>
-            <td style="font-weight:700;color:#6366f1;">{{$r['pct']}}</td>
+            <td class="font-semibold">{{$r['type']}}</td>
+            <td class="font-bold text-green-600">{{$r['collected']}}</td>
+            <td class="font-bold text-red-500">{{$r['pending']}}</td>
+            <td class="font-bold">{{$r['total']}}</td>
+            <td class="font-bold text-blue-600">{{$r['pct']}}</td>
         </tr>
         @endforeach
         </tbody>

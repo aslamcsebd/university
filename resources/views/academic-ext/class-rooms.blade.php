@@ -1,11 +1,9 @@
 @extends('layouts.academic')
 @section('title', 'Class Rooms')
 @section('heading', 'Class Rooms')
-
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Room</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Room</a>
 @endsection
-
 @section('content')
 @php
 $rooms = [
@@ -16,29 +14,26 @@ $rooms = [
     ['id'=>'CR-005','name'=>'Lab 2',   'building'=>'Block B','type'=>'Lab',    'capacity'=>30,'status'=>'Maintenance','features'=>['Computers']],
 ];
 @endphp
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;">
-    @foreach([['Total Rooms','5','🏫','linear-gradient(135deg,#6366f1,#818cf8)'],['Available','3','✅','linear-gradient(135deg,#10b981,#34d399)'],['Occupied','1','🔴','linear-gradient(135deg,#ef4444,#f87171)'],['Maintenance','1','🔧','linear-gradient(135deg,#f59e0b,#fbbf24)']] as $s)
-    <div style="background:{{$s[3]}};border-radius:14px;padding:18px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;">
-        <div><div style="font-size:26px;font-weight:800;">{{$s[1]}}</div><div style="font-size:12px;opacity:.9;margin-top:2px;">{{$s[0]}}</div></div>
-        <div style="font-size:30px;opacity:.5;">{{$s[2]}}</div>
-    </div>
+<div class="grid grid-cols-4 gap-4 mb-6">
+    @foreach([['Total Rooms','5','🏫'],['Available','3','✅'],['Occupied','1','🔴'],['Maintenance','1','🔧']] as $s)
+    <x-stat-card :value="$s[1]" :label="$s[0]" :symbol="$s[2]" accent="text-gray-900" />
     @endforeach
 </div>
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Room</th><th>Building</th><th>Type</th><th>Capacity</th><th>Features</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>
         @foreach($rooms as $r)
-        @php $colors=['Available'=>['#d1fae5','#065f46'],'Occupied'=>['#fee2e2','#991b1b'],'Maintenance'=>['#fef3c7','#92400e']]; $c=$colors[$r['status']]; @endphp
+        @php $colors=['Available'=>'bg-green-100 text-green-700','Occupied'=>'bg-red-100 text-red-700','Maintenance'=>'bg-amber-100 text-amber-700']; @endphp
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$r['id']}}</td>
-            <td style="font-weight:600;">{{$r['name']}}</td>
-            <td style="color:#64748b;">{{$r['building']}}</td>
-            <td style="color:#64748b;">{{$r['type']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$r['capacity']}}</td>
-            <td><div style="display:flex;gap:4px;flex-wrap:wrap;">@foreach($r['features'] as $f)<span style="padding:2px 6px;background:#f1f5f9;border-radius:4px;font-size:10px;color:#475569;">{{$f}}</span>@endforeach</div></td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$c[0]}};color:{{$c[1]}};">{{$r['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+            <td class="font-bold text-blue-600">{{$r['id']}}</td>
+            <td class="font-semibold text-gray-900">{{$r['name']}}</td>
+            <td class="text-gray-500">{{$r['building']}}</td>
+            <td class="text-gray-500">{{$r['type']}}</td>
+            <td class="text-center font-bold text-gray-900">{{$r['capacity']}}</td>
+            <td><div class="flex gap-1 flex-wrap">@foreach($r['features'] as $f)<span class="px-1.5 py-0.5 bg-gray-100 rounded text-xs text-gray-600">{{$f}}</span>@endforeach</div></td>
+            <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $colors[$r['status']] ?? 'bg-gray-100 text-gray-600' }}">{{$r['status']}}</span></td>
+            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
         </tr>
         @endforeach
         </tbody>

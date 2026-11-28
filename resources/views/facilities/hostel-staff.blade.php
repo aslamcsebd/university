@@ -13,12 +13,6 @@
         </button>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div class="mb-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{{ session('error') }}</div>
-    @endif
 
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
@@ -49,7 +43,7 @@
                     </td>
                     <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$alloc" /></td><td class="px-4 py-3 text-right">
                         @if($alloc->status === 'active')
-                        <form method="POST" action="{{ route('hostel.allocations.vacate', $alloc) }}" onsubmit="return confirm('Vacate?')">
+                        <form method="POST" action="{{ route('hostel.allocations.vacate', $alloc) }}" data-confirm="Vacate?">
                             @csrf @method('PATCH')
                             <button type="submit" class="px-3 py-1 bg-orange-500 text-white rounded text-xs hover:bg-orange-600">Vacate</button>
                         </form>

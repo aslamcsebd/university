@@ -2,9 +2,9 @@
     <x-slot name="title">Finance Overview</x-slot>
     <div class="mb-6"><h1 class="text-2xl font-bold text-gray-900">Income & Expense Overview</h1><p class="text-sm text-gray-500 mt-1">This month's summary</p></div>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
-        <div class="bg-green-50 border border-green-200 rounded-xl p-5"><p class="text-sm text-green-600 font-medium">Total Income (This Month)</p><p class="text-3xl font-bold text-green-800 mt-1">{{ number_format($totalIncome,2) }}</p></div>
-        <div class="bg-red-50 border border-red-200 rounded-xl p-5"><p class="text-sm text-red-600 font-medium">Total Expense (This Month)</p><p class="text-3xl font-bold text-red-800 mt-1">{{ number_format($totalExpense,2) }}</p></div>
-        <div class="bg-blue-50 border border-blue-200 rounded-xl p-5"><p class="text-sm text-blue-600 font-medium">Net Balance</p><p class="text-3xl font-bold text-blue-800 mt-1">{{ number_format($totalIncome - $totalExpense,2) }}</p></div>
+        <x-stat-card :value="number_format($totalIncome,2)" label="Total Income (This Month)" accent="bg-green-50" />
+        <x-stat-card :value="number_format($totalExpense,2)" label="Total Expense (This Month)" accent="bg-red-50" />
+        <x-stat-card :value="number_format($totalIncome - $totalExpense,2)" label="Net Balance" accent="bg-blue-50" />
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">

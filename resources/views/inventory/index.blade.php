@@ -77,7 +77,8 @@
                         <div><label class="block text-xs font-medium text-gray-700 mb-1">Unit *</label><input type="text" name="unit" required placeholder="pcs, kg, ltr" class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                         <div><label class="block text-xs font-medium text-gray-700 mb-1">Min Threshold</label><input type="number" name="min_threshold" value="5" min="0" step="0.01" class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                     </div>
-                    <div class="flex items-center gap-2"><input type="checkbox" name="is_consumable" value="1" checked class="rounded border-gray-300 text-blue-600"><label class="text-sm text-gray-700">Consumable</label></div>
+                    <input type="hidden" name="is_consumable" value="0">
+                    <label class="flex items-center gap-2 text-sm text-gray-700"><input type="checkbox" name="is_consumable" value="1" checked class="rounded border-gray-300 text-blue-600">Consumable</label>
                     <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Add Item</button>
                 </form>
             </div>
@@ -95,4 +96,36 @@
             @endaccess
         </div>
     </div>
+    @access('inventory.issue')
+        <details class="mt-5" @if(old('recipient')) open @endif>
+            <summary class="inline-block cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Issue Stock</summary>
+            <form method="POST" action="{{ route('inventory.issue') }}" class="mt-3 grid grid-cols-1 items-end gap-4 rounded-xl border border-gray-200 bg-white p-5 lg:grid-cols-3">
+                @csrf
+                <label class="text-sm text-gray-700">Item
+                    <select name="item_id" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm">
+                        <option value="">Choose an item in stock</option>
+                        @foreach($issuableItems as $item)<option value="{{ $item->id }}" @selected(old('item_id') === $item->id)>{{ $item->name }} ({{ $item->quantity }} {{ $item->unit }} available)</option>@endforeach
+                    </select>
+                </label>
+                <label class="text-sm text-gray-700">Recipient
+                    <select name="recipient" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm">
+                        <option value="">Choose a recipient</option>
+                        @foreach($recipients as $type => $people)
+                            <optgroup label="{{ ucfirst($type) }}">
+                                @foreach($people as $id => $name)<option value="{{ $type }}:{{ $id }}" @selected(old('recipient') === $type.':'.$id)>{{ $name }}</option>@endforeach
+                            </optgroup>
+                        @endforeach
+                    </select>
+                </label>
+                <label class="text-sm text-gray-700">Quantity<input type="number" name="quantity" min="0.01" step="0.01" value="{{ old('quantity') }}" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm"></label>
+                <label class="text-sm text-gray-700">Expected return date<input type="date" name="expected_return_date" value="{{ old('expected_return_date') }}" class="mt-1 block w-full rounded-lg border-gray-300 text-sm"></label>
+                <label class="text-sm text-gray-700">Purpose<input type="text" name="purpose" value="{{ old('purpose') }}" class="mt-1 block w-full rounded-lg border-gray-300 text-sm"></label>
+                <button type="submit" class="justify-self-start rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Issue Item</button>
+            </form>
+        </details>
+    @endaccess
+    <section class="mt-5">
+        <h2 class="mb-3 font-semibold text-gray-900">Stock Issue History</h2>
+        <x-record-list :records="$issues" :columns="['Item' => 'item.name', 'Quantity' => 'quantity', 'Recipient type' => 'issued_to_type', 'Purpose' => 'purpose', 'Issued' => 'issued_at', 'Expected return' => 'expected_return_date']" empty="No stock has been issued." />
+    </section>
 </x-app-layout>

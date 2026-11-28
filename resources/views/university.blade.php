@@ -352,5 +352,6 @@
     </div>
 </footer>
 
+    <x-sweet-alert />
 </body>
 </html>

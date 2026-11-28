@@ -2,7 +2,7 @@
 @section('title', 'Postal Exchanges')
 @section('heading', 'Postal Exchanges')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Record</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Record</a>
 @endsection
 @section('content')
 @php
@@ -13,20 +13,44 @@ $posts = [
     ['id'=>'PST-004','from'=>'HR Dept',         'to'=>'Staff',        'type'=>'Sent',    'subject'=>'Appointment Letter',    'date'=>'2024-01-21','status'=>'Sent'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>ID</th><th>From</th><th>To</th><th>Type</th><th>Subject</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">ID</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">From</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">To</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Type</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Subject</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($posts as $p)
-        <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$p['id']}}</td>
-            <td style="color:#64748b;">{{$p['from']}}</td>
-            <td style="color:#64748b;">{{$p['to']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$p['type']==='Received'?'#dbeafe':'#d1fae5'}};color:{{$p['type']==='Received'?'#1e40af':'#065f46'}};">{{$p['type']}}</span></td>
-            <td style="color:#64748b;font-size:12px;">{{$p['subject']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$p['date']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#f1f5f9;color:#64748b;">{{$p['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 font-bold text-indigo-600">{{$p['id']}}</td>
+            <td class="px-4 py-3 text-gray-500">{{$p['from']}}</td>
+            <td class="px-4 py-3 text-gray-500">{{$p['to']}}</td>
+            <td class="px-4 py-3">
+                @if($p['type'] === 'Received')
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">{{$p['type']}}</span>
+                @else
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">{{$p['type']}}</span>
+                @endif
+            </td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$p['subject']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$p['date']}}</td>
+            <td class="px-4 py-3">
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">{{$p['status']}}</span>
+            </td>
+            <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <a href="#" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Edit</a>
+                    <a href="#" class="text-xs font-semibold text-red-500 hover:text-red-700">Delete</a>
+                </div>
+            </td>
         </tr>
         @endforeach
         </tbody>

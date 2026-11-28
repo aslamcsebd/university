@@ -2,34 +2,28 @@
 @section('title', 'SMS Getaways')
 @section('heading', 'SMS Getaways')
 @section('content')
-<div class="card" style="max-width:600px;">
-    <form style="display:flex;flex-direction:column;gap:16px;">
-        <div>
-            <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">SMS Provider</label>
-            <select style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;color:#374151;">
-                <option>Twilio</option>
-                <option>Nexmo / Vonage</option>
-                <option>AWS SNS</option>
-                <option>Custom API</option>
-            </select>
+@php
+$gateways = [
+    ['name'=>'Twilio',   'icon'=>'📱','enabled'=>true],
+    ['name'=>'Nexmo',    'icon'=>'💬','enabled'=>false],
+    ['name'=>'BulkSMS',  'icon'=>'📲','enabled'=>false],
+];
+@endphp
+<div class="flex flex-col gap-4 max-w-xl">
+    @foreach($gateways as $g)
+    <div class="bg-white rounded-xl border border-gray-200 p-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl">{{$g['icon']}}</span>
+            <div>
+                <div class="font-bold text-gray-900">{{$g['name']}}</div>
+                <div class="text-xs text-gray-400">SMS gateway integration</div>
+            </div>
         </div>
-        <div>
-            <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">API Key</label>
-            <input type="text" placeholder="<credential>" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;">
+        <div class="flex items-center gap-3">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $g['enabled'] ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">{{$g['enabled']?'Enabled':'Disabled'}}</span>
+            <a href="#" class="text-xs text-blue-600 font-semibold">Configure</a>
         </div>
-        <div>
-            <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">API Secret</label>
-            <input type="password" placeholder="••••••••" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;">
-        </div>
-        <div>
-            <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Sender ID</label>
-            <input type="text" value="GrandUni" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;">
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-            <input type="checkbox" id="sms_active" checked style="width:16px;height:16px;">
-            <label for="sms_active" style="font-size:13px;font-weight:600;color:#374151;">Enable SMS Notifications</label>
-        </div>
-        <button type="submit" style="padding:10px 24px;background:#4f46e5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;align-self:flex-start;">Save Settings</button>
-    </form>
+    </div>
+    @endforeach
 </div>
 @endsection

@@ -2,7 +2,7 @@
 @section('title', 'Enquiry List')
 @section('heading', 'Enquiry List')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Enquiry</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Enquiry</a>
 @endsection
 @section('content')
 @php
@@ -13,22 +13,44 @@ $enquiries = [
     ['id'=>'ENQ-004','name'=>'<name>','phone'=>'<phone number>','source'=>'Phone',    'course'=>'B.A Eng', 'date'=>'2024-01-22','status'=>'Converted'],
     ['id'=>'ENQ-005','name'=>'<name>','phone'=>'<phone number>','source'=>'Walk-in',  'course'=>'B.Sc CS', 'date'=>'2024-01-22','status'=>'New'],
 ];
-$colors = ['New'=>['#dbeafe','#1e40af'],'Followed Up'=>['#fef3c7','#92400e'],'Converted'=>['#d1fae5','#065f46']];
+$statusClasses = [
+    'New'         => 'bg-blue-100 text-blue-800',
+    'Followed Up' => 'bg-amber-100 text-amber-800',
+    'Converted'   => 'bg-green-100 text-green-700',
+];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Source</th><th>Course</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">ID</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Phone</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Source</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Course</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($enquiries as $e)
-        <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$e['id']}}</td>
-            <td style="font-weight:600;">{{$e['name']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$e['phone']}}</td>
-            <td style="color:#64748b;">{{$e['source']}}</td>
-            <td style="color:#64748b;">{{$e['course']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$e['date']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$colors[$e['status']][0]}};color:{{$colors[$e['status']][1]}};">{{$e['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 font-bold text-indigo-600">{{$e['id']}}</td>
+            <td class="px-4 py-3 font-semibold text-gray-900">{{$e['name']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$e['phone']}}</td>
+            <td class="px-4 py-3 text-gray-500">{{$e['source']}}</td>
+            <td class="px-4 py-3 text-gray-500">{{$e['course']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$e['date']}}</td>
+            <td class="px-4 py-3">
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $statusClasses[$e['status']] }}">{{$e['status']}}</span>
+            </td>
+            <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <a href="#" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Edit</a>
+                    <a href="#" class="text-xs font-semibold text-red-500 hover:text-red-700">Delete</a>
+                </div>
+            </td>
         </tr>
         @endforeach
         </tbody>

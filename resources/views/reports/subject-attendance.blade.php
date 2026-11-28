@@ -11,18 +11,18 @@ $subjects = [
     ['code'=>'CS305','name'=>'Computer Networks',   'teacher'=>'Mr. Kumar',  'classes'=>16,'avg_attendance'=>'94%','below_75'=>0],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>Code</th><th>Subject</th><th>Teacher</th><th>Classes Held</th><th>Avg Attendance</th><th>Below 75%</th></tr></thead>
         <tbody>
         @foreach($subjects as $s)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$s['code']}}</td>
-            <td style="font-weight:600;">{{$s['name']}}</td>
-            <td style="color:#64748b;">{{$s['teacher']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$s['classes']}}</td>
-            <td style="font-weight:700;color:#10b981;">{{$s['avg_attendance']}}</td>
-            <td style="text-align:center;font-weight:700;color:{{$s['below_75']>0?'#ef4444':'#10b981'}};">{{$s['below_75']}}</td>
+            <td class="font-bold text-blue-600">{{$s['code']}}</td>
+            <td class="font-semibold">{{$s['name']}}</td>
+            <td class="text-gray-500">{{$s['teacher']}}</td>
+            <td class="text-center font-bold">{{$s['classes']}}</td>
+            <td class="font-bold text-green-600">{{$s['avg_attendance']}}</td>
+            <td class="text-center font-bold {{ $s['below_75']>0 ? 'text-red-500' : 'text-green-600' }}">{{$s['below_75']}}</td>
         </tr>
         @endforeach
         </tbody>

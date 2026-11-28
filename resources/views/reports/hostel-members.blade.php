@@ -9,18 +9,18 @@ $hostels = [
     ['name'=>'Boys Hostel C', 'capacity'=>40,'students'=>35,'staff'=>2,'vacant'=>5, 'occupancy'=>'88%'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>Hostel</th><th>Capacity</th><th>Students</th><th>Staff</th><th>Vacant</th><th>Occupancy</th></tr></thead>
         <tbody>
         @foreach($hostels as $h)
         <tr>
-            <td style="font-weight:700;color:#1e293b;">{{$h['name']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$h['capacity']}}</td>
-            <td style="text-align:center;font-weight:700;color:#6366f1;">{{$h['students']}}</td>
-            <td style="text-align:center;font-weight:700;color:#f59e0b;">{{$h['staff']}}</td>
-            <td style="text-align:center;font-weight:700;color:#10b981;">{{$h['vacant']}}</td>
-            <td style="font-weight:700;color:#6366f1;">{{$h['occupancy']}}</td>
+            <td class="font-bold text-gray-900">{{$h['name']}}</td>
+            <td class="text-center font-bold">{{$h['capacity']}}</td>
+            <td class="text-center font-bold text-blue-600">{{$h['students']}}</td>
+            <td class="text-center font-bold text-amber-500">{{$h['staff']}}</td>
+            <td class="text-center font-bold text-green-600">{{$h['vacant']}}</td>
+            <td class="font-bold text-blue-600">{{$h['occupancy']}}</td>
         </tr>
         @endforeach
         </tbody>

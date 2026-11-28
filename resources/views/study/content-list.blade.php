@@ -1,40 +1,38 @@
 @extends('layouts.academic')
 @section('title', 'Content List')
 @section('heading', 'Content List')
-
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Upload Content</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Upload Content</a>
 @endsection
-
 @section('content')
 @php
 $contents = [
-    ['id'=>'CNT-001','title'=>'Data Structures Lecture Notes Ch.1','subject'=>'CS201','type'=>'PDF',  'size'=>'2.4 MB','uploaded'=>'Jul 10, 2025','downloads'=>124,'color'=>'#ef4444'],
-    ['id'=>'CNT-002','title'=>'Calculus II Formula Sheet',          'subject'=>'MATH202','type'=>'PDF','size'=>'0.8 MB','uploaded'=>'Jul 11, 2025','downloads'=>98, 'color'=>'#ef4444'],
-    ['id'=>'CNT-003','title'=>'Physics Lab Manual',                 'subject'=>'PHY101','type'=>'PDF', 'size'=>'5.1 MB','uploaded'=>'Jul 08, 2025','downloads'=>76, 'color'=>'#ef4444'],
-    ['id'=>'CNT-004','title'=>'Database Design Tutorial Video',     'subject'=>'CS301', 'type'=>'Video','size'=>'145 MB','uploaded'=>'Jul 12, 2025','downloads'=>55,'color'=>'#6366f1'],
-    ['id'=>'CNT-005','title'=>'Software Engineering Slides',        'subject'=>'CS302', 'type'=>'PPT', 'size'=>'8.2 MB','uploaded'=>'Jul 09, 2025','downloads'=>88, 'color'=>'#f59e0b'],
+    ['id'=>'CNT-001','title'=>'Data Structures Lecture Notes Ch.1','subject'=>'CS201',  'type'=>'PDF',  'size'=>'2.4 MB','uploaded'=>'Jul 10, 2025','downloads'=>124],
+    ['id'=>'CNT-002','title'=>'Calculus II Formula Sheet',          'subject'=>'MATH202','type'=>'PDF',  'size'=>'0.8 MB','uploaded'=>'Jul 11, 2025','downloads'=>98],
+    ['id'=>'CNT-003','title'=>'Physics Lab Manual',                 'subject'=>'PHY101', 'type'=>'PDF',  'size'=>'5.1 MB','uploaded'=>'Jul 08, 2025','downloads'=>76],
+    ['id'=>'CNT-004','title'=>'Database Design Tutorial Video',     'subject'=>'CS301',  'type'=>'Video','size'=>'145 MB','uploaded'=>'Jul 12, 2025','downloads'=>55],
+    ['id'=>'CNT-005','title'=>'Software Engineering Slides',        'subject'=>'CS302',  'type'=>'PPT',  'size'=>'8.2 MB','uploaded'=>'Jul 09, 2025','downloads'=>88],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <div style="padding:14px 20px;border-bottom:1px solid #f1f5f9;display:flex;gap:10px;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div class="px-5 py-3 border-b border-gray-200 flex gap-3">
         <input placeholder="Search content..." class="form-input" style="max-width:260px;">
-        <select class="form-select" style="width:160px;"><option>All Types</option><option>PDF</option><option>Video</option><option>PPT</option></select>
-        <select class="form-select" style="width:180px;"><option>All Subjects</option></select>
+        <select class="form-select" style="width:140px;"><option>All Types</option><option>PDF</option><option>Video</option><option>PPT</option></select>
+        <select class="form-select" style="width:160px;"><option>All Subjects</option></select>
     </div>
     <table>
         <thead><tr><th>ID</th><th>Title</th><th>Subject</th><th>Type</th><th>Size</th><th>Uploaded</th><th>Downloads</th><th>Action</th></tr></thead>
         <tbody>
         @foreach($contents as $c)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$c['id']}}</td>
-            <td style="font-weight:600;">{{$c['title']}}</td>
-            <td><span style="padding:2px 8px;background:#eef2ff;color:#6366f1;border-radius:6px;font-size:11px;font-weight:700;">{{$c['subject']}}</span></td>
-            <td><span style="padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;background:{{$c['color']}}22;color:{{$c['color']}};">{{$c['type']}}</span></td>
-            <td style="color:#64748b;">{{$c['size']}}</td>
-            <td style="color:#64748b;">{{$c['uploaded']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$c['downloads']}}</td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">⬇ Download</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+            <td class="font-bold text-blue-600">{{$c['id']}}</td>
+            <td class="font-semibold text-gray-900">{{$c['title']}}</td>
+            <td><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-600 text-xs font-bold">{{$c['subject']}}</span></td>
+            <td><span class="px-2 py-0.5 rounded text-xs font-bold bg-gray-100 text-gray-700">{{$c['type']}}</span></td>
+            <td class="text-gray-500">{{$c['size']}}</td>
+            <td class="text-gray-500 text-xs">{{$c['uploaded']}}</td>
+            <td class="text-center font-bold text-gray-900">{{$c['downloads']}}</td>
+            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">⬇ Download</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
         </tr>
         @endforeach
         </tbody>

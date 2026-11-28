@@ -10,21 +10,21 @@ $records = [
     ['id'=>'INV-I004','person'=>'Mr. Hassan',  'item'=>'Whiteboard','qty'=>1,'issued'=>'2024-01-15','returned'=>'—',         'status'=>'Issued'],
     ['id'=>'INV-I005','person'=>'Bob Smith',   'item'=>'Lab Coat',  'qty'=>1,'issued'=>'2024-01-05','returned'=>'2024-01-20','status'=>'Returned'],
 ];
-$colors = ['Issued'=>['#dbeafe','#1e40af'],'Returned'=>['#d1fae5','#065f46'],'Overdue'=>['#fee2e2','#991b1b']];
+$colors = ['Issued'=>'bg-blue-100 text-blue-800','Returned'=>'bg-green-100 text-green-800','Overdue'=>'bg-red-100 text-red-800'];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Person</th><th>Item</th><th>Qty</th><th>Issued</th><th>Returned</th><th>Status</th></tr></thead>
         <tbody>
         @foreach($records as $r)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$r['id']}}</td>
-            <td style="font-weight:600;">{{$r['person']}}</td>
-            <td style="color:#64748b;">{{$r['item']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$r['qty']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$r['issued']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$r['returned']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$colors[$r['status']][0]}};color:{{$colors[$r['status']][1]}};">{{$r['status']}}</span></td>
+            <td class="font-bold text-blue-600">{{$r['id']}}</td>
+            <td class="font-semibold">{{$r['person']}}</td>
+            <td class="text-gray-500">{{$r['item']}}</td>
+            <td class="text-center font-bold">{{$r['qty']}}</td>
+            <td class="text-gray-500 text-xs">{{$r['issued']}}</td>
+            <td class="text-gray-500 text-xs">{{$r['returned']}}</td>
+            <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{$colors[$r['status']]}}">{{$r['status']}}</span></td>
         </tr>
         @endforeach
         </tbody>

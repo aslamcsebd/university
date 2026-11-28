@@ -2,7 +2,7 @@
 @section('title', 'Visitor Logs')
 @section('heading', 'Visitor Logs')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Visitor</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Visitor</a>
 @endsection
 @section('content')
 @php
@@ -14,20 +14,37 @@ $visitors = [
     ['id'=>'VIS-005','name'=>'<name>','purpose'=>'Meeting','host'=>'Principal',  'in'=>'15:30','out'=>'—',    'date'=>'2024-01-22','status'=>'Inside'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Purpose</th><th>Host</th><th>In</th><th>Out</th><th>Date</th><th>Status</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">ID</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Purpose</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Host</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">In</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Out</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($visitors as $v)
-        <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$v['id']}}</td>
-            <td style="font-weight:600;">{{$v['name']}}</td>
-            <td style="color:#64748b;">{{$v['purpose']}}</td>
-            <td style="color:#64748b;">{{$v['host']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$v['in']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$v['out']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$v['date']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$v['status']==='Inside'?'#dbeafe':'#f1f5f9'}};color:{{$v['status']==='Inside'?'#1e40af':'#64748b'}};">{{$v['status']}}</span></td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 font-bold text-indigo-600">{{$v['id']}}</td>
+            <td class="px-4 py-3 font-semibold text-gray-900">{{$v['name']}}</td>
+            <td class="px-4 py-3 text-gray-500">{{$v['purpose']}}</td>
+            <td class="px-4 py-3 text-gray-500">{{$v['host']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$v['in']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$v['out']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$v['date']}}</td>
+            <td class="px-4 py-3">
+                @if($v['status'] === 'Inside')
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">{{$v['status']}}</span>
+                @else
+                    <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">{{$v['status']}}</span>
+                @endif
+            </td>
         </tr>
         @endforeach
         </tbody>

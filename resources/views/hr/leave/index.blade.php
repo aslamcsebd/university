@@ -1,6 +1,33 @@
 <x-app-layout>
-    <x-slot name="title">Leave Management</x-slot>
-    <div class="mb-6"><h1 class="text-2xl font-bold text-gray-900">Leave Management</h1><p class="text-sm text-gray-500 mt-1">Review and manage staff leave applications</p></div>
+    <x-slot name="title">{{ $studentLeave ? 'Student Leave' : 'Staff Leave' }}</x-slot>
+    <h1 class="mb-6 text-2xl font-bold text-gray-900">{{ $studentLeave ? 'Student Leave' : 'Staff Leave' }}</h1>
+    @access($prefix.'.store')
+        <details class="mb-5" @if($errors->any()) open @endif>
+            <summary class="inline-block cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Add Leave Application</summary>
+            <div class="mt-3 rounded-xl border border-gray-200 bg-white p-5">
+                @if($applicantOptions->isEmpty())
+                    <p class="text-sm text-gray-600">The applicant needs an active linked user account.</p>
+                @elseif($leaveTypes->isEmpty())
+                    <p class="text-sm text-gray-600">An active leave type is required.</p>
+                @else
+                    <form method="POST" action="{{ route($prefix.'.store') }}" class="grid grid-cols-1 items-end gap-4 lg:grid-cols-3">
+                        @csrf
+                        <x-searchable-select id="leave-applicant" name="person_id" :label="$studentLeave ? 'Student' : 'Staff'" :options="$applicantOptions" :selected="old('person_id')" required />
+                        <label class="text-sm text-gray-700">Leave type
+                            <select name="leave_type_id" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm">
+                                <option value="">Choose a leave type</option>
+                                @foreach($leaveTypes as $type)<option value="{{ $type->id }}" @selected(old('leave_type_id') === $type->id)>{{ $type->name }}</option>@endforeach
+                            </select>
+                        </label>
+                        <label class="text-sm text-gray-700">From<input type="date" name="from_date" value="{{ old('from_date') }}" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm"></label>
+                        <label class="text-sm text-gray-700">To<input type="date" name="to_date" value="{{ old('to_date') }}" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm"></label>
+                        <label class="text-sm text-gray-700">Reason<input name="reason" value="{{ old('reason') }}" maxlength="2000" class="mt-1 block w-full rounded-lg border-gray-300 text-sm"></label>
+                        <button type="submit" class="justify-self-start rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Save Application</button>
+                    </form>
+                @endif
+            </div>
+        </details>
+    @endaccess
     <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
         <form method="GET" class="flex flex-wrap gap-3">
             <select name="status" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -14,8 +41,8 @@
                 @foreach($leaveTypes as $lt)<option value="{{ $lt->id }}" {{ request('leave_type')==$lt->id?'selected':'' }}>{{ $lt->name }}</option>@endforeach
             </select>
             <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-lg text-sm">Filter</button>
-            @if(request()->hasAny(['status','leave_type']))@access('staff-leave.index')
-<a href="{{ route('staff-leave.index') }}" class="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Clear</a>
+            @if(request()->hasAny(['status','leave_type']))@access($prefix.'.index')
+<a href="{{ route($prefix.'.index') }}" class="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Clear</a>
 @endaccess
 @endif
         </form>
@@ -48,13 +75,13 @@
                     <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$app" /></td><td class="px-5 py-3 text-right">
                         @if($app->status === 'pending')
                         <div class="flex items-center justify-end gap-1">
-                            @access('staff-leave.approve')
-                            <form method="POST" action="{{ route('staff-leave.approve', $app) }}">@csrf
+                            @access($prefix.'.approve')
+                            <form method="POST" action="{{ route($prefix.'.approve', $app) }}">@csrf
                                 <button type="submit" class="px-3 py-1 bg-green-600 text-white rounded-lg text-xs hover:bg-green-700">Approve</button>
                             </form>
                             @endaccess
-                            @access('staff-leave.reject')
-                            <form method="POST" action="{{ route('staff-leave.reject', $app) }}">@csrf
+                            @access($prefix.'.reject')
+                            <form method="POST" action="{{ route($prefix.'.reject', $app) }}">@csrf
                                 <button type="submit" class="px-3 py-1 bg-red-600 text-white rounded-lg text-xs hover:bg-red-700">Reject</button>
                             </form>
                             @endaccess

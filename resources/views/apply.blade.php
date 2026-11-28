@@ -309,9 +309,9 @@ function validateStep2() {
     const prog = document.querySelector('input[name="programme"]:checked');
     const intake = document.getElementById('intake').value;
     const mode = document.getElementById('mode').value;
-    if (!prog) { alert('Please select a programme.'); return false; }
-    if (!intake) { alert('Please select an intake.'); return false; }
-    if (!mode) { alert('Please select a study mode.'); return false; }
+    if (!prog) { window.AppAlert.warning('Please select a programme.'); return false; }
+    if (!intake) { window.AppAlert.warning('Please select an intake.'); return false; }
+    if (!mode) { window.AppAlert.warning('Please select a study mode.'); return false; }
     return true;
 }
 
@@ -358,5 +358,6 @@ function submitApp() {
     window.scrollTo({top:0,behavior:'smooth'});
 }
 </script>
+    <x-sweet-alert />
 </body>
 </html>

@@ -56,7 +56,7 @@
                     <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$enroll" /></td><td class="px-5 py-3 text-right">
                         @if($enroll->status === 'active')
                         @access('enrollments.withdraw')
-                        <form method="POST" action="{{ route('enrollments.withdraw', $enroll) }}" onsubmit="return confirm('Withdraw this enrollment?')">@csrf @method('PATCH')
+                        <form method="POST" action="{{ route('enrollments.withdraw', $enroll) }}" data-confirm="Withdraw this enrollment?">@csrf @method('PATCH')
                             <button type="submit" class="px-3 py-1 bg-red-100 text-red-700 rounded-lg text-xs hover:bg-red-200">Withdraw</button>
                         </form>
                         @endaccess

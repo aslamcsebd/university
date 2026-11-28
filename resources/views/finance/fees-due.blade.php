@@ -11,20 +11,39 @@ $fees = [
     ['id'=>'STU-105','name'=>'Eva Green',    'course'=>'B.A Eng',  'semester'=>'Sem 4','amount'=>'$800', 'due'=>'2024-03-15','status'=>'Pending'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>Student ID</th><th>Name</th><th>Course</th><th>Semester</th><th>Amount</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-100">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Student ID</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Course</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Semester</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Amount</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Due Date</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($fees as $f)
-        <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$f['id']}}</td>
-            <td style="font-weight:600;">{{$f['name']}}</td>
-            <td style="color:#64748b;">{{$f['course']}}</td>
-            <td style="color:#64748b;">{{$f['semester']}}</td>
-            <td style="font-weight:700;color:#ef4444;">{{$f['amount']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$f['due']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$f['status']==='Overdue'?'#fee2e2':'#fef3c7'}};color:{{$f['status']==='Overdue'?'#991b1b':'#92400e'}};">{{$f['status']}}</span></td>
-            <td><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Collect</a></td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 text-sm font-bold text-blue-600">{{$f['id']}}</td>
+            <td class="px-4 py-3 text-sm font-semibold text-gray-900">{{$f['name']}}</td>
+            <td class="px-4 py-3 text-sm text-gray-500">{{$f['course']}}</td>
+            <td class="px-4 py-3 text-sm text-gray-500">{{$f['semester']}}</td>
+            <td class="px-4 py-3 text-sm font-bold text-red-500">{{$f['amount']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$f['due']}}</td>
+            <td class="px-4 py-3">
+                @if($f['status'] === 'Overdue')
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">{{$f['status']}}</span>
+                @else
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">{{$f['status']}}</span>
+                @endif
+            </td>
+            <td class="px-4 py-3">
+                <a href="#" class="text-xs font-semibold text-blue-600 hover:text-blue-800">Collect</a>
+            </td>
         </tr>
         @endforeach
         </tbody>

@@ -5,9 +5,6 @@
         <h1 class="text-2xl font-bold text-gray-900">Library Settings</h1>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
 
     <div class="max-w-xl bg-white rounded-xl border border-gray-200 p-6">
         <form method="POST" action="{{ route('library.card-setting.update') }}" class="space-y-5">

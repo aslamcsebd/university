@@ -79,7 +79,7 @@
                 <h3 class="font-semibold text-green-800 mb-2">Convert to Student</h3>
                 <p class="text-xs text-green-700 mb-3">Application is approved. Convert to create a student account.</p>
                 @access('admissions.convert')
-                <form method="POST" action="{{ route('admissions.convert', $admission) }}" onsubmit="return confirm('Convert this application to a student?')">
+                <form method="POST" action="{{ route('admissions.convert', $admission) }}" data-confirm="Convert this application to a student?">
                     @csrf
                     <button type="submit" class="w-full py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700">Convert to Student</button>
                 </form>

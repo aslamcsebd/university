@@ -2,12 +2,12 @@
 @section('title', 'Assign Group Fees')
 @section('heading', 'Assign Group Fees')
 @section('content')
-<div class="card" style="max-width:600px;">
-    <form style="display:flex;flex-direction:column;gap:16px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden max-w-2xl p-6">
+    <form class="flex flex-col gap-4">
+        <div class="grid grid-cols-2 gap-3">
             <div>
-                <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Course</label>
-                <select style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;color:#374151;">
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Course</label>
+                <select class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option>Select Course</option>
                     <option>B.Sc Computer Science</option>
                     <option>B.Com</option>
@@ -15,8 +15,8 @@
                 </select>
             </div>
             <div>
-                <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Semester</label>
-                <select style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;color:#374151;">
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Semester</label>
+                <select class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
                     <option>Select Semester</option>
                     <option>Semester 1</option>
                     <option>Semester 2</option>
@@ -25,25 +25,27 @@
             </div>
         </div>
         <div>
-            <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Fees Type</label>
-            <select style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;color:#374151;">
+            <label class="block text-sm font-semibold text-gray-700 mb-1.5">Fees Type</label>
+            <select class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option>Select Fees Type</option>
                 <option>Tuition Fee</option>
                 <option>Exam Fee</option>
                 <option>Library Fee</option>
             </select>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+        <div class="grid grid-cols-2 gap-3">
             <div>
-                <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Amount ($)</label>
-                <input type="number" placeholder="0.00" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;">
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Amount ($)</label>
+                <input type="number" placeholder="0.00" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
             <div>
-                <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Due Date</label>
-                <input type="date" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;">
+                <label class="block text-sm font-semibold text-gray-700 mb-1.5">Due Date</label>
+                <input type="date" class="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             </div>
         </div>
-        <button type="submit" style="padding:10px 24px;background:#4f46e5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;align-self:flex-start;">Assign to Group</button>
+        <div>
+            <button type="submit" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Assign to Group</button>
+        </div>
     </form>
 </div>
 @endsection

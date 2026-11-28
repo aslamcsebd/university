@@ -2,31 +2,34 @@
 @section('title', 'Work Shift Types')
 @section('heading', 'Work Shift Types')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Shift</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Shift</a>
 @endsection
 @section('content')
-<div style="display:grid;grid-template-columns:2fr 1fr;gap:20px;">
-<div class="card" style="overflow:hidden;">
+<div class="grid gap-5" style="grid-template-columns:2fr 1fr">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>#</th><th>Shift Name</th><th>Start Time</th><th>End Time</th><th>Hours</th><th>Staff</th><th>Action</th></tr></thead>
         <tbody>
-        @foreach([['1','Morning Shift','08:00 AM','02:00 PM','6 hrs',12,'#6366f1','#eef2ff'],['2','Afternoon Shift','02:00 PM','08:00 PM','6 hrs',8,'#f59e0b','#fef3c7'],['3','Full Day','08:00 AM','05:00 PM','9 hrs',4,'#10b981','#d1fae5']] as $s)
+        @foreach([['1','Morning Shift','08:00 AM','02:00 PM','6 hrs',12,'text-blue-600','bg-blue-50'],['2','Afternoon Shift','02:00 PM','08:00 PM','6 hrs',8,'text-amber-500','bg-amber-50'],['3','Full Day','08:00 AM','05:00 PM','9 hrs',4,'text-green-600','bg-green-100']] as $s)
         <tr>
-            <td style="color:#94a3b8;">{{$s[0]}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;background:{{$s[7]}};color:{{$s[6]}};">{{$s[1]}}</span></td>
-            <td style="font-weight:600;color:#1e293b;">{{$s[2]}}</td>
-            <td style="font-weight:600;color:#1e293b;">{{$s[3]}}</td>
-            <td style="color:#64748b;">{{$s[4]}}</td>
-            <td style="text-align:center;font-weight:700;">{{$s[5]}}</td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+            <td class="text-gray-400">{{$s[0]}}</td>
+            <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{$s[7]}} {{$s[6]}}">{{$s[1]}}</span></td>
+            <td class="font-semibold text-gray-900">{{$s[2]}}</td>
+            <td class="font-semibold text-gray-900">{{$s[3]}}</td>
+            <td class="text-gray-500">{{$s[4]}}</td>
+            <td class="text-center font-bold">{{$s[5]}}</td>
+            <td class="flex gap-2">
+                <a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Edit</a>
+                <a href="#" class="text-xs text-red-500 font-semibold hover:underline">Delete</a>
+            </td>
         </tr>
         @endforeach
         </tbody>
     </table>
 </div>
-<div class="card" style="padding:24px;">
-    <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:16px;">➕ Add Shift</div>
-    <div style="display:flex;flex-direction:column;gap:12px;">
+<div class="bg-white rounded-xl border border-gray-200 p-6">
+    <div class="text-sm font-bold text-gray-900 mb-4">➕ Add Shift</div>
+    <div class="flex flex-col gap-3">
         <div><label class="form-label">Shift Name</label><input class="form-input" placeholder="e.g. Morning Shift"></div>
         <div><label class="form-label">Start Time</label><input type="time" class="form-input" value="08:00"></div>
         <div><label class="form-label">End Time</label><input type="time" class="form-input" value="14:00"></div>

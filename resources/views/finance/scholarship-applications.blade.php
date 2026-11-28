@@ -6,6 +6,29 @@
         @endaccess
         <h1 class="text-2xl font-bold text-gray-900">Scholarship Applications</h1>
     </div>
+    @access('scholarships.apply')
+        <details class="mb-5" @if($errors->any()) open @endif>
+            <summary class="inline-block cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Add Application</summary>
+            <form method="POST" action="{{ route('scholarships.apply') }}" class="mt-3 grid grid-cols-1 items-end gap-4 rounded-xl border border-gray-200 bg-white p-5 lg:grid-cols-3">
+                @csrf
+                <x-searchable-select id="scholarship-student" name="student_id" label="Student" :options="$studentOptions" :selected="old('student_id')" required />
+                <label class="text-sm text-gray-700">Scholarship
+                    <select name="scholarship_id" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm">
+                        <option value="">Choose a scholarship</option>
+                        @foreach($scholarships as $scholarship)<option value="{{ $scholarship->id }}" @selected(old('scholarship_id') === $scholarship->id)>{{ $scholarship->name }}</option>@endforeach
+                    </select>
+                </label>
+                <label class="text-sm text-gray-700">Semester
+                    <select name="semester_id" class="mt-1 block w-full rounded-lg border-gray-300 text-sm">
+                        <option value="">Choose a semester (optional)</option>
+                        @foreach($semesters as $semester)<option value="{{ $semester->id }}" @selected(old('semester_id') === $semester->id)>{{ $semester->name }} · {{ $semester->academicSession?->name }}</option>@endforeach
+                    </select>
+                </label>
+                <label class="text-sm text-gray-700 lg:col-span-2">Notes<textarea name="notes" rows="2" class="mt-1 block w-full rounded-lg border-gray-300 text-sm">{{ old('notes') }}</textarea></label>
+                <button type="submit" class="justify-self-start rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Submit Application</button>
+            </form>
+        </details>
+    @endaccess
     <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
         <form method="GET" class="flex flex-wrap gap-3">
             <select name="status" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">

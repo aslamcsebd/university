@@ -13,12 +13,6 @@
         </button>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div class="mb-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{{ session('error') }}</div>
-    @endif
 
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
@@ -44,7 +38,7 @@
                     <td class="px-4 py-3 text-center"><x-record-status-switch :record="$alloc" /></td>
                     <td class="px-4 py-3 text-right">
                         @if($alloc->is_active)
-                        <form method="POST" action="{{ route('transport.allocations.deactivate', $alloc) }}" onsubmit="return confirm('Deactivate?')">
+                        <form method="POST" action="{{ route('transport.allocations.deactivate', $alloc) }}" data-confirm="Deactivate?">
                             @csrf @method('PATCH')
                             <button type="submit" class="px-3 py-1 bg-orange-500 text-white rounded text-xs hover:bg-orange-600">Deactivate</button>
                         </form>

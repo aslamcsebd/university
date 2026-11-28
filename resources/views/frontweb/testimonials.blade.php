@@ -2,30 +2,30 @@
 @section('title', 'Testimonials')
 @section('heading', 'Testimonials — Web Content')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Testimonial</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Testimonial</a>
 @endsection
 @section('content')
 @php
 $testimonials = [
-    ['id'=>1,'name'=>'<name>','role'=>'Alumni, B.Sc CS 2022',  'rating'=>5,'quote'=>'Grand University shaped my career in the best way possible.','status'=>'Active'],
-    ['id'=>2,'name'=>'<name>','role'=>'Alumni, MBA 2021',      'rating'=>5,'quote'=>'The faculty and facilities here are world-class.',            'status'=>'Active'],
-    ['id'=>3,'name'=>'<name>','role'=>'Current Student, B.Com','rating'=>4,'quote'=>'Great learning environment and supportive staff.',            'status'=>'Active'],
-    ['id'=>4,'name'=>'<name>','role'=>'Alumni, B.A Eng 2023',  'rating'=>5,'quote'=>'The best decision I made was choosing this university.',     'status'=>'Inactive'],
+    ['id'=>1,'name'=>'Alumni Name','role'=>'Alumni, B.Sc CS 2022',  'rating'=>5,'quote'=>'Grand University shaped my career in the best way possible.','status'=>'Active'],
+    ['id'=>2,'name'=>'Alumni Name','role'=>'Alumni, MBA 2021',      'rating'=>5,'quote'=>'The faculty and facilities here are world-class.',            'status'=>'Active'],
+    ['id'=>3,'name'=>'Student',   'role'=>'Current Student, B.Com', 'rating'=>4,'quote'=>'Great learning environment and supportive staff.',            'status'=>'Active'],
+    ['id'=>4,'name'=>'Alumni Name','role'=>'Alumni, B.A Eng 2023',  'rating'=>5,'quote'=>'The best decision I made was choosing this university.',     'status'=>'Inactive'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>#</th><th>Name</th><th>Role</th><th>Rating</th><th>Quote</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>
         @foreach($testimonials as $t)
         <tr>
-            <td style="color:#64748b;">{{$t['id']}}</td>
-            <td style="font-weight:700;color:#1e293b;">{{$t['name']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$t['role']}}</td>
-            <td style="color:#f59e0b;font-weight:700;">{{str_repeat('★',$t['rating'])}}</td>
-            <td style="color:#64748b;font-size:12px;max-width:200px;">{{$t['quote']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$t['status']==='Active'?'#d1fae5':'#fee2e2'}};color:{{$t['status']==='Active'?'#065f46':'#991b1b'}};">{{$t['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+            <td class="text-gray-400">{{$t['id']}}</td>
+            <td class="font-bold text-gray-900">{{$t['name']}}</td>
+            <td class="text-gray-500 text-xs">{{$t['role']}}</td>
+            <td class="font-bold text-amber-500">{{str_repeat('★',$t['rating'])}}</td>
+            <td class="text-gray-500 text-xs" style="max-width:200px;">{{$t['quote']}}</td>
+            <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $t['status']==='Active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{$t['status']}}</span></td>
+            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
         </tr>
         @endforeach
         </tbody>

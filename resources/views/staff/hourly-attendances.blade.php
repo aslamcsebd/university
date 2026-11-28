@@ -11,25 +11,25 @@ $records = [
     ['id'=>'STF-004','name'=>'Dr. Yusuf',     'date'=>'Jul 15','slot'=>'10:00-11:00','subject'=>'CS301','room'=>'Room 102','status'=>'Present'],
 ];
 @endphp
-<div style="display:flex;gap:10px;margin-bottom:16px;">
-    <input type="date" class="form-input" style="width:180px;" value="2025-07-15">
-    <select class="form-select" style="width:200px;"><option>All Staff</option></select>
+<div class="flex gap-2.5 mb-4">
+    <input type="date" class="form-input w-44" value="2025-07-15">
+    <select class="form-select w-48"><option>All Staff</option></select>
     <button class="btn btn-primary">Filter</button>
 </div>
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>Staff ID</th><th>Name</th><th>Date</th><th>Time Slot</th><th>Subject</th><th>Room</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>
         @foreach($records as $r)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$r['id']}}</td>
-            <td style="font-weight:600;">{{$r['name']}}</td>
-            <td style="color:#64748b;">{{$r['date']}}</td>
-            <td style="font-weight:600;color:#1e293b;">{{$r['slot']}}</td>
-            <td><span style="padding:2px 8px;background:#eef2ff;color:#6366f1;border-radius:6px;font-size:11px;font-weight:700;">{{$r['subject']}}</span></td>
-            <td style="color:#64748b;">{{$r['room']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$r['status']==='Present'?'#d1fae5':'#fee2e2'}};color:{{$r['status']==='Present'?'#065f46':'#991b1b'}};">{{$r['status']}}</span></td>
-            <td><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a></td>
+            <td class="font-bold text-blue-600">{{$r['id']}}</td>
+            <td class="font-semibold">{{$r['name']}}</td>
+            <td class="text-gray-500">{{$r['date']}}</td>
+            <td class="font-semibold text-gray-900">{{$r['slot']}}</td>
+            <td><span class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-xs font-bold">{{$r['subject']}}</span></td>
+            <td class="text-gray-500">{{$r['room']}}</td>
+            <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $r['status']==='Present' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">{{$r['status']}}</span></td>
+            <td><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Edit</a></td>
         </tr>
         @endforeach
         </tbody>

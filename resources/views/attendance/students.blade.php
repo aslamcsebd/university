@@ -41,7 +41,7 @@
     async function loadStudents() {
         const courseId = document.getElementById('courseSelect').value;
         const date = document.getElementById('dateInput').value;
-        if (!courseId || !date) { alert('Select course and date'); return; }
+        if (!courseId || !date) { window.AppAlert.warning('Select course and date.'); return; }
         document.getElementById('hiddenCourse').value = courseId;
         document.getElementById('hiddenDate').value = date;
         const res = await fetch(`/attendance/students/list?session_course_id=${courseId}&date=${date}`);

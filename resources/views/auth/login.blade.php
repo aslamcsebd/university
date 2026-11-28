@@ -538,12 +538,6 @@
         {{-- Form --}}
         <div class="form-section">
 
-            @if (session('status'))
-                <div style="background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:10px;padding:10px 14px;display:flex;align-items:center;gap:8px;margin-bottom:16px;">
-                    <svg width="14" height="14" fill="none" stroke="#16a34a" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                    <span style="font-size:.8rem;color:#15803d;">{{ session('status') }}</span>
-                </div>
-            @endif
 
             <form method="POST" action="{{ route('login') }}">
                 @csrf
@@ -671,5 +665,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
     if(card) pick(card);
 });
 </script>
+    <x-sweet-alert />
 </body>
 </html>

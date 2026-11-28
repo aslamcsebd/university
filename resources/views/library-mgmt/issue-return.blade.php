@@ -5,12 +5,6 @@
         <h1 class="text-2xl font-bold text-gray-900">Issue & Return</h1>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div class="mb-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{{ session('error') }}</div>
-    @endif
 
     <form method="GET" class="flex gap-3 mb-4">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search by member name or number..."
@@ -53,7 +47,7 @@
                     </td>
                     <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$issue" /></td><td class="px-4 py-3 text-right">
                         @access('library.return')
-                        <form method="POST" action="{{ route('library.return', $issue) }}" onsubmit="return confirm('Process return?')">
+                        <form method="POST" action="{{ route('library.return', $issue) }}" data-confirm="Process return?">
                             @csrf
                             <button type="submit" class="px-3 py-1 bg-green-600 text-white rounded text-xs font-medium hover:bg-green-700">
                                 Return

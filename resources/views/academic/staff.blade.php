@@ -3,7 +3,7 @@
 @section('heading', 'Academic Staff')
 
 @section('header-actions')
-    <button class="btn btn-primary" onclick="openModal('modal-add')">+ Assign Staff</button>
+    <button class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700" onclick="openModal('modal-add')">+ Assign Staff</button>
 @endsection
 
 @section('content')
@@ -17,47 +17,44 @@ $staff = [
 ];
 @endphp
 
-<div style="display:flex;gap:20px;align-items:flex-start;">
+<div class="flex gap-5 items-start">
 
 {{-- Left Tips --}}
-<div style="width:230px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;">
-    <div style="background:#1e1b4b;border-radius:12px;padding:18px;color:#fff;">
-        <div style="font-size:13px;font-weight:700;margin-bottom:12px;">💡 Academic Staff</div>
-        <p style="font-size:11px;color:#c7d2fe;line-height:1.6;margin:0 0 10px;">Academic staff are employees assigned to teach or manage subjects within a department.</p>
-        <p style="font-size:11px;color:#c7d2fe;line-height:1.6;margin:0;">A <strong style="color:#fff;">Manager</strong> can oversee scheduling for their department.</p>
+<div class="w-56 flex-shrink-0 flex flex-col gap-3">
+    <div class="bg-indigo-950 rounded-xl p-5 text-white">
+        <div class="text-sm font-bold mb-3">💡 Academic Staff</div>
+        <p class="text-xs text-indigo-200 leading-relaxed mb-2">Academic staff are employees assigned to teach or manage subjects within a department.</p>
+        <p class="text-xs text-indigo-200 leading-relaxed">A <strong class="text-white">Manager</strong> can oversee scheduling for their department.</p>
     </div>
-    <div style="background:#fff;border-radius:12px;border:1px solid #e2e8f0;padding:16px;">
-        <div style="font-size:12px;font-weight:700;color:#1e1b4b;margin-bottom:10px;">📊 Summary</div>
+    <div class="bg-white rounded-xl border border-gray-200 p-4">
+        <div class="text-xs font-bold text-indigo-950 mb-2">📊 Summary</div>
         @php
             $active   = count(array_filter($staff, fn($s) => $s['status']==='Active'));
             $managers = count(array_filter($staff, fn($s) => $s['manager']));
             $depts    = count(array_unique(array_column($staff,'dept')));
         @endphp
-        @foreach([['Total Staff',count($staff),'#4f46e5'],['Active',$active,'#10b981'],['Managers',$managers,'#0ea5e9'],['Departments',$depts,'#f59e0b']] as [$l,$v,$c])
-        <div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1f5f9;">
-            <span style="font-size:12px;color:#64748b;">{{ $l }}</span>
-            <span style="font-size:15px;font-weight:800;color:{{ $c }};">{{ $v }}</span>
-        </div>
+        @foreach([['Total Staff',count($staff),'text-indigo-600'],['Active',$active,'text-green-600'],['Managers',$managers,'text-sky-500'],['Departments',$depts,'text-amber-500']] as [$l,$v,$c])
+        <x-stat-card :value="$v" :label="$l" :accent="$c" :compact="true" class="mb-2" />
         @endforeach
     </div>
-    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px;">
-        <div style="font-size:12px;font-weight:700;color:#065f46;margin-bottom:6px;">✅ Tip</div>
-        <p style="font-size:11px;color:#166534;line-height:1.6;margin:0;">Assign staff to departments before creating timetable slots. Only active staff appear in the slot scheduler.</p>
+    <div class="bg-green-50 border border-green-200 rounded-xl p-3.5">
+        <div class="text-xs font-bold text-green-900 mb-1.5">✅ Tip</div>
+        <p class="text-xs text-green-800 leading-relaxed">Assign staff to departments before creating timetable slots. Only active staff appear in the slot scheduler.</p>
     </div>
-    <div style="background:#fef9c3;border:1px solid #fde68a;border-radius:12px;padding:14px;">
-        <div style="font-size:12px;font-weight:700;color:#854d0e;margin-bottom:6px;">⚠️ Note</div>
-        <p style="font-size:11px;color:#92400e;line-height:1.6;margin:0;">Removing a staff member will not delete their existing timetable slots — only future scheduling is affected.</p>
+    <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3.5">
+        <div class="text-xs font-bold text-yellow-900 mb-1.5">⚠️ Note</div>
+        <p class="text-xs text-yellow-800 leading-relaxed">Removing a staff member will not delete their existing timetable slots — only future scheduling is affected.</p>
     </div>
 </div>
 
 {{-- Right Table --}}
-<div style="flex:1;">
-<div class="card">
-    <div style="padding:16px 20px; border-bottom:1px solid #e5e7eb; display:flex; align-items:center; justify-content:space-between;">
-        <span style="font-size:16px; font-weight:700; color:#1e1b4b;">{{ count($staff) }} Staff Assigned</span>
-        <div style="display:flex;gap:10px;">
-            <select class="form-select" style="width:170px;"><option>All Departments</option><option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>Data Science</option></select>
-            <input class="form-input" style="width:200px;" placeholder="Search staff…" type="text">
+<div class="flex-1">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div class="px-5 py-4 border-b border-gray-200 flex items-center justify-between">
+        <span class="text-base font-bold text-indigo-950">{{ count($staff) }} Staff Assigned</span>
+        <div class="flex gap-2.5">
+            <select class="form-select w-44"><option>All Departments</option><option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>Data Science</option></select>
+            <input class="form-input w-52" placeholder="Search staff…" type="text">
         </div>
     </div>
     <table>
@@ -75,8 +72,8 @@ $staff = [
             @foreach($staff as $s)
             <tr>
                 <td>
-                    <div style="font-weight:600; font-size:13px;">{{ $s['name'] }}</div>
-                    <div style="font-size:11px; color:#9ca3af;">{{ $s['email'] }}</div>
+                    <div class="font-semibold text-sm">{{ $s['name'] }}</div>
+                    <div class="text-xs text-gray-400">{{ $s['email'] }}</div>
                 </td>
                 <td>{{ $s['dept'] }}</td>
                 <td>{{ $s['org'] }}</td>
@@ -91,7 +88,7 @@ $staff = [
                     <span class="badge {{ $s['status']==='Active' ? 'badge-green' : 'badge-red' }}">{{ $s['status'] }}</span>
                 </td>
                 <td>
-                    <div style="display:flex; gap:6px;">
+                    <div class="flex gap-1.5">
                         <button class="btn btn-secondary btn-sm" onclick="openModal('modal-edit')">Edit</button>
                         <button class="btn btn-danger btn-sm">Remove</button>
                     </div>
@@ -101,16 +98,14 @@ $staff = [
         </tbody>
     </table>
 </div>
-
-</div>{{-- end card --}}
-</div>{{-- end right --}}
-</div>{{-- end flex --}}
+</div>
+</div>
 
 {{-- Add Modal --}}
 <div id="modal-add" data-modal style="display:none;" class="modal">
     <div class="modal-box">
-        <h2 style="font-size:16px; font-weight:700; margin:0 0 20px;">Assign Academic Staff</h2>
-        <div style="display:grid; gap:14px;">
+        <h2 class="text-base font-bold mb-5">Assign Academic Staff</h2>
+        <div class="grid gap-3.5">
             <div>
                 <label class="form-label">Organisation</label>
                 <select class="form-select"><option>Faculty of Engineering</option><option>Faculty of Science</option></select>
@@ -119,12 +114,12 @@ $staff = [
                 <label class="form-label">Employee</label>
                 <select class="form-select"><option>Select employee…</option><option>Dr. Linda Chow</option><option>Mr. Kevin Patel</option></select>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-                <input type="checkbox" id="is-manager" style="width:15px;height:15px;">
-                <label for="is-manager" style="font-size:13px;">Assign as Manager</label>
+            <div class="flex items-center gap-2">
+                <input type="checkbox" id="is-manager" class="w-4 h-4">
+                <label for="is-manager" class="text-sm">Assign as Manager</label>
             </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:24px;">
+        <div class="flex justify-end gap-2.5 mt-6">
             <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
             <button class="btn btn-primary">Assign</button>
         </div>
@@ -134,22 +129,22 @@ $staff = [
 {{-- Edit Modal --}}
 <div id="modal-edit" data-modal style="display:none;" class="modal">
     <div class="modal-box">
-        <h2 style="font-size:16px; font-weight:700; margin:0 0 20px;">Edit Staff Assignment</h2>
-        <div style="display:grid; gap:14px;">
+        <h2 class="text-base font-bold mb-5">Edit Staff Assignment</h2>
+        <div class="grid gap-3.5">
             <div>
                 <label class="form-label">Staff Member</label>
-                <input class="form-input" value="Dr. Sarah Mitchell" readonly style="background:#f9fafb;">
+                <input class="form-input bg-gray-50" value="Dr. Sarah Mitchell" readonly>
             </div>
-            <div style="display:flex; align-items:center; gap:8px;">
-                <input type="checkbox" id="edit-manager" checked style="width:15px;height:15px;">
-                <label for="edit-manager" style="font-size:13px;">Manager</label>
+            <div class="flex items-center gap-2">
+                <input type="checkbox" id="edit-manager" checked class="w-4 h-4">
+                <label for="edit-manager" class="text-sm">Manager</label>
             </div>
             <div>
                 <label class="form-label">Status</label>
                 <select class="form-select"><option>Active</option><option>Inactive</option></select>
             </div>
         </div>
-        <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:24px;">
+        <div class="flex justify-end gap-2.5 mt-6">
             <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
             <button class="btn btn-primary">Save</button>
         </div>

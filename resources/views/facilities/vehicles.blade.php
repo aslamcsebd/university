@@ -13,12 +13,6 @@
         </button>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div class="mb-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{{ session('error') }}</div>
-    @endif
 
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
@@ -48,7 +42,7 @@
                         <div class="flex justify-end gap-2">
                             <button onclick='openEditVehicle({{ json_encode($vehicle) }})'
                                     class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
-                            <form method="POST" action="{{ route('vehicles.destroy', $vehicle) }}" onsubmit="return confirm('Delete vehicle?')">
+                            <form method="POST" action="{{ route('vehicles.destroy', $vehicle) }}" data-confirm="Delete vehicle?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Delete</button>
                             </form>

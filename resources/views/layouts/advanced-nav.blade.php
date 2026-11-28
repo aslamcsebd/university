@@ -500,5 +500,6 @@ function toggleSidebar() {
     btn.classList.toggle('collapsed-btn');
 }
 </script>
+    <x-sweet-alert />
 </body>
 </html>

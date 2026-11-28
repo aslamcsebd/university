@@ -13,12 +13,6 @@
         </button>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div class="mb-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{{ session('error') }}</div>
-    @endif
 
     <div class="space-y-4">
         @forelse($routes as $route)
@@ -45,7 +39,7 @@
                 @foreach($route->stops as $stop)
                 <div class="flex items-center gap-1">
                     <span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs">{{ $stop->name }}{{ $stop->pickup_time ? ' (' . $stop->pickup_time . ')' : '' }}</span>
-                    <form method="POST" action="{{ route('transport-routes.stops.destroy', [$route, $stop]) }}">
+                    <form method="POST" action="{{ route('transport-routes.stops.destroy', [$route, $stop]) }}" data-confirm="Remove this transport stop?">
                         @csrf @method('DELETE')
                         <button type="submit" class="text-red-400 hover:text-red-600 text-xs">×</button>
                     </form>
@@ -61,7 +55,7 @@
                     <input type="time" name="pickup_time" class="border border-gray-300 rounded-lg px-2 py-1 text-xs focus:outline-none focus:ring-1 focus:ring-blue-500">
                     <button type="submit" class="px-3 py-1 bg-gray-700 text-white rounded-lg text-xs hover:bg-gray-800">+ Stop</button>
                 </form>
-                <form method="POST" action="{{ route('transport-routes.destroy', $route) }}" onsubmit="return confirm('Delete route?')">
+                <form method="POST" action="{{ route('transport-routes.destroy', $route) }}" data-confirm="Delete route?">
                     @csrf @method('DELETE')
                     <button type="submit" class="px-3 py-1 border border-red-200 text-red-500 rounded-lg text-xs hover:bg-red-50">Delete</button>
                 </form>

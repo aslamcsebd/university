@@ -2,7 +2,7 @@
 @section('title', 'Fees Types')
 @section('heading', 'Fees Types')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Type</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Type</a>
 @endsection
 @section('content')
 @php
@@ -15,19 +15,40 @@ $types = [
     ['id'=>6,'name'=>'Lab Fee',      'description'=>'Laboratory usage charges',     'amount'=>'$100', 'frequency'=>'Per Semester','status'=>'Inactive'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>#</th><th>Name</th><th>Description</th><th>Amount</th><th>Frequency</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-100">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">#</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Description</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Amount</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Frequency</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($types as $t)
-        <tr>
-            <td style="color:#64748b;">{{$t['id']}}</td>
-            <td style="font-weight:700;color:#1e293b;">{{$t['name']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$t['description']}}</td>
-            <td style="font-weight:700;">{{$t['amount']}}</td>
-            <td style="color:#64748b;">{{$t['frequency']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$t['status']==='Active'?'#d1fae5':'#fee2e2'}};color:{{$t['status']==='Active'?'#065f46':'#991b1b'}};">{{$t['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 text-sm text-gray-500">{{$t['id']}}</td>
+            <td class="px-4 py-3 text-sm font-bold text-gray-900">{{$t['name']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$t['description']}}</td>
+            <td class="px-4 py-3 text-sm font-bold text-gray-900">{{$t['amount']}}</td>
+            <td class="px-4 py-3 text-sm text-gray-500">{{$t['frequency']}}</td>
+            <td class="px-4 py-3">
+                @if($t['status'] === 'Active')
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">{{$t['status']}}</span>
+                @else
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">{{$t['status']}}</span>
+                @endif
+            </td>
+            <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <a href="#" class="text-xs font-semibold text-blue-600 hover:text-blue-800">Edit</a>
+                    <a href="#" class="text-xs font-semibold text-red-500 hover:text-red-700">Delete</a>
+                </div>
+            </td>
         </tr>
         @endforeach
         </tbody>

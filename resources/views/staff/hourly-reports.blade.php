@@ -2,7 +2,7 @@
 @section('title', 'Hourly Reports')
 @section('heading', 'Hourly Reports')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">⬇ Export</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">⬇ Export</a>
 @endsection
 @section('content')
 @php
@@ -14,27 +14,27 @@ $staff = [
     ['id'=>'STF-005','name'=>'Mr. Hargreaves','assigned'=>12,'conducted'=>9, 'missed'=>3,'pct'=>75],
 ];
 @endphp
-<div style="display:flex;gap:10px;margin-bottom:16px;">
-    <input type="month" class="form-input" style="width:180px;" value="2025-07">
-    <select class="form-select" style="width:200px;"><option>All Departments</option></select>
+<div class="flex gap-2.5 mb-4">
+    <input type="month" class="form-input w-44" value="2025-07">
+    <select class="form-select w-48"><option>All Departments</option></select>
     <button class="btn btn-primary">Filter</button>
 </div>
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Staff Name</th><th>Assigned Classes</th><th>Conducted</th><th>Missed</th><th>Completion %</th></tr></thead>
         <tbody>
         @foreach($staff as $s)
-        @php $c=$s['pct']>=90?'#10b981':($s['pct']>=75?'#f59e0b':'#ef4444'); @endphp
+        @php $barColor=$s['pct']>=90?'bg-green-500':($s['pct']>=75?'bg-amber-400':'bg-red-500'); $textColor=$s['pct']>=90?'text-green-600':($s['pct']>=75?'text-amber-500':'text-red-500'); @endphp
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$s['id']}}</td>
-            <td style="font-weight:600;">{{$s['name']}}</td>
-            <td style="text-align:center;">{{$s['assigned']}}</td>
-            <td style="text-align:center;font-weight:700;color:#10b981;">{{$s['conducted']}}</td>
-            <td style="text-align:center;font-weight:700;color:#ef4444;">{{$s['missed']}}</td>
+            <td class="font-bold text-blue-600">{{$s['id']}}</td>
+            <td class="font-semibold">{{$s['name']}}</td>
+            <td class="text-center">{{$s['assigned']}}</td>
+            <td class="text-center font-bold text-green-600">{{$s['conducted']}}</td>
+            <td class="text-center font-bold text-red-500">{{$s['missed']}}</td>
             <td>
-                <div style="display:flex;align-items:center;gap:8px;">
-                    <div style="flex:1;height:6px;background:#f1f5f9;border-radius:9999px;overflow:hidden;"><div style="height:100%;width:{{$s['pct']}}%;background:{{$c}};border-radius:9999px;"></div></div>
-                    <span style="font-size:12px;font-weight:700;color:{{$c}};">{{$s['pct']}}%</span>
+                <div class="flex items-center gap-2">
+                    <div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full {{$barColor}} rounded-full" style="width:{{$s['pct']}}%"></div></div>
+                    <span class="text-xs font-bold {{$textColor}}">{{$s['pct']}}%</span>
                 </div>
             </td>
         </tr>

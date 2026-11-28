@@ -11,19 +11,19 @@ $records = [
     ['id'=>'STF-014','name'=>'Ms. Patel',  'dept'=>'Arts',   'total_leaves'=>15,'used'=>12,'remaining'=>3,'this_month'=>3],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Total Leaves</th><th>Used</th><th>Remaining</th><th>This Month</th></tr></thead>
         <tbody>
         @foreach($records as $r)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$r['id']}}</td>
-            <td style="font-weight:600;">{{$r['name']}}</td>
-            <td style="color:#64748b;">{{$r['dept']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$r['total_leaves']}}</td>
-            <td style="text-align:center;font-weight:700;color:#f59e0b;">{{$r['used']}}</td>
-            <td style="text-align:center;font-weight:700;color:#10b981;">{{$r['remaining']}}</td>
-            <td style="text-align:center;font-weight:700;color:#6366f1;">{{$r['this_month']}}</td>
+            <td class="font-bold text-blue-600">{{$r['id']}}</td>
+            <td class="font-semibold">{{$r['name']}}</td>
+            <td class="text-gray-500">{{$r['dept']}}</td>
+            <td class="text-center font-bold">{{$r['total_leaves']}}</td>
+            <td class="text-center font-bold text-amber-500">{{$r['used']}}</td>
+            <td class="text-center font-bold text-green-600">{{$r['remaining']}}</td>
+            <td class="text-center font-bold text-blue-600">{{$r['this_month']}}</td>
         </tr>
         @endforeach
         </tbody>

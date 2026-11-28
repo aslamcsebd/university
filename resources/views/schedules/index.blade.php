@@ -37,7 +37,7 @@
                         <td class="px-5 py-2"><x-record-status-switch :record="$sch" /></td>
                         <td class="px-5 py-2 text-right">
                             @access('schedules.destroy')
-                            <form method="POST" action="{{ route('schedules.destroy', $sch) }}" onsubmit="return confirm('Remove?')">@csrf @method('DELETE')
+                            <form method="POST" action="{{ route('schedules.destroy', $sch) }}" data-confirm="Remove?">@csrf @method('DELETE')
                                 <button type="submit" class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs hover:bg-red-200">Remove</button>
                             </form>
                             @endaccess

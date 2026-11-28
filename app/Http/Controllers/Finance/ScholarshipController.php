@@ -7,7 +7,9 @@ use App\Models\Scholarship;
 use App\Models\ScholarshipApplication;
 use App\Models\Student;
 use App\Models\Semester;
+use App\Support\PermissionCatalog;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class ScholarshipController extends Controller
 {
@@ -41,19 +43,25 @@ class ScholarshipController extends Controller
         if ($request->filled('scholarship')) { $query->where('scholarship_id', $request->scholarship); }
         $applications = $query->paginate(20)->withQueryString();
         $scholarships = Scholarship::where('is_active', true)->get();
-        return view('finance.scholarship-applications', compact('applications', 'scholarships'));
+        $studentOptions = $semesters = collect();
+        if (PermissionCatalog::canVisit($request->user(), 'scholarships.apply')) {
+            $studentOptions = Student::active()->where('is_active', true)->orderBy('first_name')->get()
+                ->map(fn (Student $student) => ['id' => $student->id, 'label' => $student->full_name, 'code' => $student->student_id]);
+            $semesters = Semester::with('academicSession')->where('status', 'active')->latest()->get();
+        }
+        return view('finance.scholarship-applications', compact('applications', 'scholarships', 'studentOptions', 'semesters'));
     }
 
     public function apply(Request $request)
     {
         $validated = $request->validate([
-            'scholarship_id' => 'required|exists:scholarships,id',
-            'student_id'     => 'required|exists:students,id',
-            'semester_id'    => 'nullable|exists:semesters,id',
+            'scholarship_id' => ['required', Rule::exists('scholarships', 'id')->withoutTrashed()->where('is_active', true)],
+            'student_id'     => ['required', Rule::exists('students', 'id')->withoutTrashed()->where('status', 'active')->where('is_active', true)],
+            'semester_id'    => ['nullable', Rule::exists('semesters', 'id')->withoutTrashed()->where('status', 'active')],
             'notes'          => 'nullable|string',
         ]);
         ScholarshipApplication::firstOrCreate(
-            ['scholarship_id' => $validated['scholarship_id'], 'student_id' => $validated['student_id'], 'semester_id' => $validated['semester_id']],
+            ['scholarship_id' => $validated['scholarship_id'], 'student_id' => $validated['student_id'], 'semester_id' => $validated['semester_id'] ?? null],
             $validated
         );
         return back()->with('success', 'Application submitted.');

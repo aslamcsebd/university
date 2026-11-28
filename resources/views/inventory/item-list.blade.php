@@ -13,9 +13,6 @@
         </button>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
 
     <form method="GET" class="flex gap-3 mb-4">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name or code..."
@@ -72,7 +69,7 @@
                         <div class="flex justify-end gap-2">
                             <button onclick='openEditItem({{ json_encode($item) }})'
                                     class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
-                            <form method="POST" action="{{ route('items.destroy', $item) }}" onsubmit="return confirm('Delete item?')">
+                            <form method="POST" action="{{ route('items.destroy', $item) }}" data-confirm="Delete item?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Delete</button>
                             </form>

@@ -2,31 +2,16 @@
 @section('title', 'Call To Action')
 @section('heading', 'Call To Action — Web Content')
 @section('content')
-<div class="card" style="max-width:600px;">
-    <form style="display:flex;flex-direction:column;gap:16px;">
-        <div>
-            <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Heading</label>
-            <input type="text" value="Start Your Journey Today" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;">
+<div class="max-w-lg bg-white rounded-xl border border-gray-200 p-6">
+    <form class="flex flex-col gap-4">
+        <div><label class="form-label">Heading</label><input type="text" class="form-input" value="Start Your Journey Today"></div>
+        <div><label class="form-label">Sub Text</label><input type="text" class="form-input" value="Join thousands of students building their future at Grand University"></div>
+        <div class="grid grid-cols-2 gap-3">
+            <div><label class="form-label">Button Text</label><input type="text" class="form-input" value="Apply Now"></div>
+            <div><label class="form-label">Button URL</label><input type="url" class="form-input" value="/apply"></div>
         </div>
-        <div>
-            <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Sub Text</label>
-            <input type="text" value="Join thousands of students building their future at Grand University" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;">
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-            <div>
-                <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Button Text</label>
-                <input type="text" value="Apply Now" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;">
-            </div>
-            <div>
-                <label style="font-size:13px;font-weight:600;color:#374151;display:block;margin-bottom:6px;">Button URL</label>
-                <input type="url" value="/apply" style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;">
-            </div>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-            <input type="checkbox" id="cta_active" checked style="width:16px;height:16px;">
-            <label for="cta_active" style="font-size:13px;font-weight:600;color:#374151;">Show on Website</label>
-        </div>
-        <button type="submit" style="padding:10px 24px;background:#4f46e5;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;align-self:flex-start;">Save Content</button>
+        <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" id="cta_active" checked> <span class="font-semibold text-gray-700">Show on Website</span></label>
+        <div><button type="submit" class="btn btn-primary">Save Content</button></div>
     </form>
 </div>
 @endsection

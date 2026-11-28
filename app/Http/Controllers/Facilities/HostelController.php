@@ -8,8 +8,13 @@ use App\Models\HostelRoom;
 use App\Models\HostelRoomType;
 use App\Models\HostelAllocation;
 use App\Models\Campus;
+use App\Models\Staff;
 use App\Models\Student;
+use App\Support\PermissionCatalog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class HostelController extends Controller
 {
@@ -23,13 +28,37 @@ class HostelController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name'      => 'required|string|max:255|unique:hostels,name',
-            'campus_id' => 'nullable|exists:campuses,id',
-            'type'      => 'required|in:male,female,mixed',
-        ]);
-        Hostel::create($validated);
+        Hostel::create($this->hostelData($request));
         return back()->with('success', 'Hostel created.');
+    }
+
+    public function update(Request $request, Hostel $hostel)
+    {
+        $hostel->update($this->hostelData($request, $hostel));
+        return back()->with('success', 'Hostel updated.');
+    }
+
+    public function destroy(Hostel $hostel)
+    {
+        DB::transaction(function () use ($hostel) {
+            $hostel = Hostel::lockForUpdate()->findOrFail($hostel->id);
+            if ($hostel->rooms()->withTrashed()->exists()) {
+                throw ValidationException::withMessages(['hostel' => 'This hostel has room records. Set it inactive to close it.']);
+            }
+            $hostel->delete();
+        }, 3);
+
+        return back()->with('success', 'Hostel deleted.');
+    }
+
+    private function hostelData(Request $request, ?Hostel $hostel = null): array
+    {
+        $name = Rule::unique('hostels', 'name');
+        return $request->validate([
+            'name' => ['required', 'string', 'max:255', $hostel ? $name->ignore($hostel) : $name],
+            'campus_id' => ['nullable', Rule::exists('campuses', 'id')->withoutTrashed()],
+            'type' => 'required|in:male,female,mixed',
+        ]);
     }
 
     public function roomsIndex(Hostel $hostel)
@@ -41,64 +70,165 @@ class HostelController extends Controller
 
     public function storeRoom(Request $request, Hostel $hostel)
     {
-        $validated = $request->validate([
-            'room_number' => 'required|string|max:50',
-            'room_type_id'=> 'nullable|exists:hostel_room_types,id',
-            'floor'       => 'nullable|integer|min:0',
-            'capacity'    => 'required|integer|min:1',
-        ]);
-        $validated['hostel_id'] = $hostel->id;
-        HostelRoom::create($validated);
+        DB::transaction(function () use ($request, $hostel) {
+            $hostel = Hostel::lockForUpdate()->findOrFail($hostel->id);
+            $data = $this->roomData($request, $hostel);
+            $data['floor'] ??= 1;
+            $hostel->rooms()->create($data);
+        }, 3);
         return back()->with('success', 'Room added.');
     }
 
-    public function allocationsIndex()
+    public function updateRoom(Request $request, Hostel $hostel, HostelRoom $room)
     {
-        $allocations = HostelAllocation::with('room.hostel')->latest()->paginate(20);
-        $rooms       = HostelRoom::where('is_available',true)->with('hostel')->get();
-        $students    = Student::active()->orderBy('first_name')->get();
-        return view('facilities.hostel-allocations', compact('allocations','rooms','students'));
+        DB::transaction(function () use ($request, $hostel, $room) {
+            $hostel = Hostel::lockForUpdate()->findOrFail($hostel->id);
+            $room = $hostel->rooms()->lockForUpdate()->findOrFail($room->id);
+            $data = $this->roomData($request, $hostel, $room);
+            if ($data['capacity'] < $room->current_occupants) {
+                throw ValidationException::withMessages(['capacity' => 'Capacity cannot be less than the number of occupants.']);
+            }
+            if ($room->is_available || $room->current_occupants >= $room->capacity) {
+                $data['is_available'] = $room->current_occupants < $data['capacity'];
+            }
+            $data['floor'] ??= $room->floor;
+            $room->update($data);
+        }, 3);
+        return back()->with('success', 'Room updated.');
+    }
+
+    public function destroyRoom(Hostel $hostel, HostelRoom $room)
+    {
+        DB::transaction(function () use ($hostel, $room) {
+            $room = $hostel->rooms()->lockForUpdate()->findOrFail($room->id);
+            if ($room->current_occupants > 0 || $room->allocations()->withTrashed()->exists()) {
+                throw ValidationException::withMessages(['room' => 'This room has occupancy records. Set it inactive to stop new allocations.']);
+            }
+            $room->delete();
+        }, 3);
+        return back()->with('success', 'Room deleted.');
+    }
+
+    private function roomData(Request $request, Hostel $hostel, ?HostelRoom $room = null): array
+    {
+        $number = Rule::unique('hostel_rooms', 'room_number')->where('hostel_id', $hostel->id)->withoutTrashed();
+        $data = $request->validate([
+            'room_number' => ['required', 'string', 'max:50', $room ? $number->ignore($room) : $number],
+            'room_type_id' => 'nullable|uuid',
+            'floor' => 'nullable|integer|min:0',
+            'capacity' => 'required|integer|min:1',
+        ]);
+        if (! empty($data['room_type_id']) && ! HostelRoomType::lockForUpdate()->find($data['room_type_id'])) {
+            throw ValidationException::withMessages(['room_type_id' => 'Choose an available room type.']);
+        }
+        return $data;
+    }
+
+    public function allocationsIndex(Request $request)
+    {
+        $allocations = HostelAllocation::with('room.hostel', 'student:id,first_name,last_name')
+            ->latest()->paginate(20);
+        $rooms = collect();
+        $students = collect();
+
+        if (PermissionCatalog::canVisit($request->user(), 'hostel.allocate')) {
+            $rooms = HostelRoom::availableForAllocation()->with('hostel')->orderBy('room_number')->get();
+            $students = Student::active()->where('is_active', true)
+                ->orderBy('first_name')->orderBy('last_name')->get(['id', 'student_id', 'first_name', 'last_name']);
+        }
+
+        return view('facilities.hostel-allocations', compact('allocations', 'rooms', 'students'));
     }
 
     public function allocate(Request $request)
     {
         $validated = $request->validate([
-            'room_id'      => 'required|exists:hostel_rooms,id',
-            'person_id'    => 'required|string',
-            'person_type'  => 'required|in:student,staff',
+            'room_id' => 'required|uuid',
+            'person_id' => 'required|uuid',
+            'person_type' => 'required|in:student,staff',
             'move_in_date' => 'required|date',
         ]);
 
-        $room = HostelRoom::findOrFail($validated['room_id']);
-        if ($room->current_occupants >= $room->capacity) {
-            return back()->with('error', 'Room is full.');
-        }
+        DB::transaction(function () use ($validated) {
+            $personQuery = $validated['person_type'] === 'student'
+                ? Student::active()->where('is_active', true)
+                : Staff::active();
 
-        // Check not already allocated
-        if (HostelAllocation::where('person_id',$validated['person_id'])->where('status','active')->exists()) {
-            return back()->with('error', 'Person already has an active allocation.');
-        }
+            // Lock the person before checking for duplicates across different rooms.
+            $person = $personQuery->lockForUpdate()->find($validated['person_id']);
+            if (! $person) {
+                throw ValidationException::withMessages(['person_id' => 'Choose an active student or staff member.']);
+            }
 
-        HostelAllocation::create($validated);
-        $room->increment('current_occupants');
-        if ($room->current_occupants >= $room->capacity) $room->update(['is_available'=>false]);
+            $room = HostelRoom::availableForAllocation()->lockForUpdate()->find($validated['room_id']);
+            if (! $room) {
+                throw ValidationException::withMessages(['room_id' => 'This room is unavailable. Choose a room with a free bed.']);
+            }
 
-        return back()->with('success', 'Hostel allocated.');
+            $alreadyAllocated = HostelAllocation::where('person_id', $person->id)
+                ->where('person_type', $validated['person_type'])->where('status', 'active')->exists();
+            if ($alreadyAllocated) {
+                throw ValidationException::withMessages(['person_id' => 'This person already has an active hostel allocation.']);
+            }
+
+            $room->allocations()->create($validated);
+            $room->current_occupants++;
+            $room->is_available = $room->current_occupants < $room->capacity;
+            $room->save();
+        }, 3);
+
+        return to_route('hostel.allocations')->with('success', 'Hostel allocated.');
     }
 
     public function vacate(HostelAllocation $allocation)
     {
-        $allocation->update(['status'=>'vacated','move_out_date'=>now()]);
-        $room = $allocation->room;
-        $room->decrement('current_occupants');
-        $room->update(['is_available'=>true]);
+        DB::transaction(function () use ($allocation) {
+            $room = $allocation->room()->lockForUpdate()->firstOrFail();
+            $allocation = HostelAllocation::lockForUpdate()->findOrFail($allocation->id);
+            if ($allocation->status !== 'active') {
+                return;
+            }
+
+            $allocation->update(['status' => 'vacated', 'move_out_date' => now()]);
+            $room->current_occupants = max(0, $room->current_occupants - 1);
+            $room->is_available = $room->current_occupants < $room->capacity;
+            $room->save();
+        }, 3);
+
         return back()->with('success', 'Hostel vacated.');
     }
 
     public function storeRoomType(Request $request)
     {
-        $request->validate(['name'=>'required|string|max:100|unique:hostel_room_types,name','capacity'=>'required|integer|min:1']);
-        HostelRoomType::create($request->only('name','capacity','description'));
+        HostelRoomType::create($this->roomTypeData($request));
         return back()->with('success', 'Room type added.');
+    }
+
+    public function updateRoomType(Request $request, HostelRoomType $roomType)
+    {
+        $roomType->update($this->roomTypeData($request, $roomType));
+        return back()->with('success', 'Room type updated.');
+    }
+
+    public function destroyRoomType(HostelRoomType $roomType)
+    {
+        DB::transaction(function () use ($roomType) {
+            $roomType = HostelRoomType::lockForUpdate()->findOrFail($roomType->id);
+            if (HostelRoom::withTrashed()->where('room_type_id', $roomType->id)->exists()) {
+                throw ValidationException::withMessages(['room_type' => 'This type is assigned to room records.']);
+            }
+            $roomType->delete();
+        }, 3);
+        return back()->with('success', 'Room type deleted.');
+    }
+
+    private function roomTypeData(Request $request, ?HostelRoomType $roomType = null): array
+    {
+        $name = Rule::unique('hostel_room_types', 'name');
+        return $request->validate([
+            'name' => ['required', 'string', 'max:100', $roomType ? $name->ignore($roomType) : $name],
+            'capacity' => 'required|integer|min:1',
+            'description' => 'nullable|string|max:500',
+        ]);
     }
 }

@@ -1,7 +1,6 @@
 @extends('layouts.academic')
 @section('title', 'Class Schedules')
 @section('heading', 'Class Schedules')
-
 @section('content')
 @php
 $days = ['Monday','Tuesday','Wednesday','Thursday','Friday'];
@@ -14,36 +13,36 @@ $schedule = [
     'Friday'    => ['09:00-10:00'=>['CS301','Database Systems','Dr. Yusuf','Room 102','#f59e0b']],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <div style="padding:14px 20px;border-bottom:1px solid #f1f5f9;display:flex;gap:10px;align-items:center;">
-        <select class="form-select" style="width:180px;"><option>B.Sc CS — Sem 3</option></select>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div class="px-5 py-3 border-b border-gray-200 flex gap-3">
+        <select class="form-select" style="width:200px;"><option>B.Sc CS — Sem 3</option></select>
         <select class="form-select" style="width:160px;"><option>Section A</option></select>
     </div>
-    <div style="overflow-x:auto;padding:16px;">
+    <div class="overflow-x-auto p-4">
         <table style="border-collapse:separate;border-spacing:4px;min-width:700px;">
             <thead>
                 <tr>
-                    <th style="background:#f8fafc;color:#64748b;font-size:11px;padding:8px 12px;border-radius:6px;border:none;width:100px;">Time</th>
+                    <th class="bg-gray-50 text-gray-500 text-xs px-3 py-2 rounded-lg font-semibold w-24 text-center">Time</th>
                     @foreach($days as $d)
-                    <th style="background:#1e1b4b;color:#e0e7ff;font-size:12px;padding:8px 12px;border-radius:6px;border:none;">{{$d}}</th>
+                    <th class="bg-gray-800 text-gray-100 text-xs px-3 py-2 rounded-lg font-semibold">{{$d}}</th>
                     @endforeach
                 </tr>
             </thead>
             <tbody>
             @foreach($slots as $slot)
             <tr>
-                <td style="font-size:11px;font-weight:600;color:#64748b;padding:6px 10px;background:#f8fafc;border-radius:6px;text-align:center;border:none;">{{$slot}}</td>
+                <td class="text-xs font-semibold text-gray-500 px-2 py-1.5 bg-gray-50 rounded-lg text-center">{{$slot}}</td>
                 @foreach($days as $d)
-                <td style="padding:3px;border:none;">
+                <td class="p-0.5">
                     @if(isset($schedule[$d][$slot]))
                     @php $cls=$schedule[$d][$slot]; @endphp
-                    <div style="background:{{$cls[4]}}18;border-left:3px solid {{$cls[4]}};border-radius:6px;padding:8px 10px;min-height:56px;">
-                        <div style="font-size:11px;font-weight:700;color:{{$cls[4]}};">{{$cls[0]}}</div>
-                        <div style="font-size:11px;font-weight:600;color:#1e293b;margin-top:1px;">{{$cls[1]}}</div>
-                        <div style="font-size:10px;color:#94a3b8;margin-top:2px;">{{$cls[2]}} · {{$cls[3]}}</div>
+                    <div class="rounded-lg p-2 min-h-[56px] border-l-2" style="background:{{$cls[4]}}18;border-left-color:{{$cls[4]}}">
+                        <div class="text-xs font-bold" style="color:{{$cls[4]}}">{{$cls[0]}}</div>
+                        <div class="text-xs font-semibold text-gray-800 mt-0.5">{{$cls[1]}}</div>
+                        <div class="text-xs text-gray-400 mt-0.5">{{$cls[2]}} · {{$cls[3]}}</div>
                     </div>
                     @else
-                    <div style="min-height:56px;background:#f8fafc;border-radius:6px;border:1px dashed #e2e8f0;"></div>
+                    <div class="min-h-[56px] bg-gray-50 rounded-lg border border-dashed border-gray-200"></div>
                     @endif
                 </td>
                 @endforeach

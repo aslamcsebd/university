@@ -13,12 +13,6 @@
         </button>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
-    @if(session('error'))
-        <div class="mb-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{{ session('error') }}</div>
-    @endif
 
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
         @forelse($hostels as $hostel)
@@ -48,7 +42,7 @@
             <div class="flex gap-2">
                 <button onclick='openEditHostel({{ json_encode($hostel) }})'
                         class="flex-1 px-3 py-1.5 border border-gray-300 rounded-lg text-xs text-gray-600 hover:bg-gray-50">Edit</button>
-                <form method="POST" action="{{ route('hostels.destroy', $hostel) }}" onsubmit="return confirm('Delete hostel?')">
+                <form method="POST" action="{{ route('hostels.destroy', $hostel) }}" data-confirm="Delete hostel?">
                     @csrf @method('DELETE')
                     <button type="submit" class="px-3 py-1.5 border border-red-200 text-red-500 rounded-lg text-xs hover:bg-red-50">Delete</button>
                 </form>

@@ -17,7 +17,7 @@
                         <td class="px-5 py-3 text-gray-500">{{ $n->published_at?->format('d M Y') ?? '—' }}</td>
                         <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $n->is_published?'bg-green-100 text-green-700':'bg-yellow-100 text-yellow-700' }}">{{ $n->is_published?'Published':'Draft' }}</span></td>
                         <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$n" /></td><td class="px-5 py-3 text-right">@access('frontweb.news.destroy')
-<form method="POST" action="{{ route('frontweb.news.destroy', $n) }}" onsubmit="return confirm('Delete?')">@csrf @method('DELETE')<button type="submit" class="p-1 text-gray-400 hover:text-red-600 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></form>
+<form method="POST" action="{{ route('frontweb.news.destroy', $n) }}" data-confirm="Delete?">@csrf @method('DELETE')<button type="submit" class="p-1 text-gray-400 hover:text-red-600 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></form>
 @endaccess</td>
                     </tr>
                     @empty

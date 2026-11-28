@@ -32,19 +32,8 @@
     @endphp
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;">
         @foreach($stats as $s)
-        <a href="{{ $s['url'] }}" style="background:{{ $s['grad'] }};border-radius:16px;padding:22px 24px;color:#fff;box-shadow:0 6px 24px {{ $s['shadow'] }};display:flex;align-items:flex-start;justify-content:space-between;text-decoration:none;transition:transform .15s,box-shadow .15s;" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 10px 32px {{ $s['shadow'] }}'" onmouseout="this.style.transform='';this.style.boxShadow='0 6px 24px {{ $s['shadow'] }}'">
-            <div>
-                <div style="font-size:30px;font-weight:800;line-height:1;letter-spacing:-.5px;">{{ $s['value'] }}</div>
-                <div style="font-size:12px;opacity:.85;margin-top:5px;font-weight:500;">{{ $s['label'] }}</div>
-                <div style="margin-top:10px;font-size:11px;font-weight:600;opacity:.9;background:rgba(255,255,255,.2);display:inline-block;padding:2px 8px;border-radius:20px;">
-                    @if($s['up'] === true) ↑ {{ $s['trend'] }} this month
-                    @elseif($s['up'] === false) ↓ {{ $s['trend'] }} this month
-                    @else — no change
-                    @endif
-                </div>
-            </div>
-            <div style="font-size:36px;opacity:.35;margin-top:2px;">{{ $s['icon'] }}</div>
-        </a>
+        <x-stat-card :value="$s['value']" :label="$s['label']" :symbol="$s['icon']" :accent="$s['grad']" :href="$s['url']"
+                     :subtext="$s['up'] === true ? '↑ '.$s['trend'].' this month' : ($s['up'] === false ? '↓ '.$s['trend'].' this month' : '— no change')" />
         @endforeach
     </div>
 

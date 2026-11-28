@@ -11,20 +11,20 @@ $records = [
     ['id'=>'STF-014','name'=>'Ms. Patel',  'dept'=>'Arts',    'designation'=>'Lecturer',   'salary'=>'$3,000','paid'=>'$3,000','month'=>'January 2024','status'=>'Paid'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Salary</th><th>Paid</th><th>Month</th><th>Status</th></tr></thead>
         <tbody>
         @foreach($records as $r)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$r['id']}}</td>
-            <td style="font-weight:600;">{{$r['name']}}</td>
-            <td style="color:#64748b;">{{$r['dept']}}</td>
-            <td style="color:#64748b;">{{$r['designation']}}</td>
-            <td style="font-weight:700;">{{$r['salary']}}</td>
-            <td style="font-weight:700;color:#10b981;">{{$r['paid']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$r['month']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$r['status']==='Paid'?'#d1fae5':'#fef3c7'}};color:{{$r['status']==='Paid'?'#065f46':'#92400e'}};">{{$r['status']}}</span></td>
+            <td class="font-bold text-blue-600">{{$r['id']}}</td>
+            <td class="font-semibold">{{$r['name']}}</td>
+            <td class="text-gray-500">{{$r['dept']}}</td>
+            <td class="text-gray-500">{{$r['designation']}}</td>
+            <td class="font-bold">{{$r['salary']}}</td>
+            <td class="font-bold text-green-600">{{$r['paid']}}</td>
+            <td class="text-gray-500 text-xs">{{$r['month']}}</td>
+            <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $r['status']==='Paid' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800' }}">{{$r['status']}}</span></td>
         </tr>
         @endforeach
         </tbody>

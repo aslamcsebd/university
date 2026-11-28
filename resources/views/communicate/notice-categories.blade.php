@@ -2,7 +2,7 @@
 @section('title', 'Notice Categories')
 @section('heading', 'Notice Categories')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Category</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Category</a>
 @endsection
 @section('content')
 @php
@@ -15,18 +15,18 @@ $cats = [
     ['id'=>6,'name'=>'Holiday', 'description'=>'Holiday announcements',     'count'=>4, 'status'=>'Active'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>#</th><th>Name</th><th>Description</th><th>Notices</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>
         @foreach($cats as $c)
         <tr>
-            <td style="color:#64748b;">{{$c['id']}}</td>
-            <td style="font-weight:700;color:#1e293b;">{{$c['name']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$c['description']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$c['count']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#d1fae5;color:#065f46;">{{$c['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+            <td class="text-gray-400">{{$c['id']}}</td>
+            <td class="font-bold text-gray-900">{{$c['name']}}</td>
+            <td class="text-gray-500 text-xs">{{$c['description']}}</td>
+            <td class="text-center font-bold text-gray-900">{{$c['count']}}</td>
+            <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">{{$c['status']}}</span></td>
+            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
         </tr>
         @endforeach
         </tbody>

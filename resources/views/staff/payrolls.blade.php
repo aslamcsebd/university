@@ -2,7 +2,7 @@
 @section('title', 'Payrolls')
 @section('heading', 'Payrolls')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Generate Payroll</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Generate Payroll</a>
 @endsection
 @section('content')
 @php
@@ -14,29 +14,27 @@ $payrolls = [
     ['id'=>'PAY-005','name'=>'Mr. Hargreaves','designation'=>'Lecturer',      'basic'=>3500,'allowance'=>500,'deduction'=>200,'net'=>3800,'month'=>'July 2025','status'=>'Pending'],
 ];
 @endphp
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;">
-    @foreach([['Total Payroll','$22,150','💰','linear-gradient(135deg,#6366f1,#818cf8)'],['Paid','3','✅','linear-gradient(135deg,#10b981,#34d399)'],['Pending','2','⏳','linear-gradient(135deg,#f59e0b,#fbbf24)'],['Month','July 2025','📅','linear-gradient(135deg,#8b5cf6,#a78bfa)']] as $s)
-    <div style="background:{{$s[3]}};border-radius:14px;padding:18px 20px;color:#fff;display:flex;align-items:center;justify-content:space-between;">
-        <div><div style="font-size:20px;font-weight:800;">{{$s[1]}}</div><div style="font-size:12px;opacity:.9;margin-top:2px;">{{$s[0]}}</div></div>
-        <div style="font-size:28px;opacity:.5;">{{$s[2]}}</div>
-    </div>
-    @endforeach
+<div class="grid grid-cols-4 gap-4 mb-6">
+    <x-stat-card value="$22,150" label="Total Payroll" symbol="💰" accent="text-gray-900" />
+    <x-stat-card value="3" label="Paid" symbol="✅" accent="text-gray-900" />
+    <x-stat-card value="2" label="Pending" symbol="⏳" accent="text-gray-900" />
+    <x-stat-card value="July 2025" label="Month" symbol="📅" accent="text-gray-900" />
 </div>
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Name</th><th>Designation</th><th>Basic</th><th>Allowance</th><th>Deduction</th><th>Net Pay</th><th>Status</th><th>Action</th></tr></thead>
         <tbody>
         @foreach($payrolls as $p)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$p['id']}}</td>
-            <td style="font-weight:600;">{{$p['name']}}</td>
-            <td style="color:#64748b;">{{$p['designation']}}</td>
-            <td style="color:#64748b;">${{number_format($p['basic'])}}</td>
-            <td style="color:#10b981;font-weight:600;">+${{number_format($p['allowance'])}}</td>
-            <td style="color:#ef4444;font-weight:600;">-${{number_format($p['deduction'])}}</td>
-            <td style="font-weight:800;color:#1e293b;">${{number_format($p['net'])}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$p['status']==='Paid'?'#d1fae5':'#fef3c7'}};color:{{$p['status']==='Paid'?'#065f46':'#92400e'}};">{{$p['status']}}</span></td>
-            <td><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">🖨 Slip</a></td>
+            <td class="font-bold text-blue-600">{{$p['id']}}</td>
+            <td class="font-semibold">{{$p['name']}}</td>
+            <td class="text-gray-500">{{$p['designation']}}</td>
+            <td class="text-gray-500">${{number_format($p['basic'])}}</td>
+            <td class="font-semibold text-green-600">+${{number_format($p['allowance'])}}</td>
+            <td class="font-semibold text-red-500">-${{number_format($p['deduction'])}}</td>
+            <td class="font-extrabold text-gray-900">${{number_format($p['net'])}}</td>
+            <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $p['status']==='Paid' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800' }}">{{$p['status']}}</span></td>
+            <td><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">🖨 Slip</a></td>
         </tr>
         @endforeach
         </tbody>

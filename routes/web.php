@@ -169,7 +169,10 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::patch('/enrollments/{enrollment}/withdraw', [Students\EnrollmentController::class, 'withdraw'])->name('enrollments.withdraw');
 
     // Leave (student)
-    Route::get('/leave', ComingSoonController::class)->name('leave.index');
+    Route::get('/leave', [HR\LeaveController::class, 'index'])->name('leave.index');
+    Route::post('/leave', [HR\LeaveController::class, 'store'])->name('leave.store');
+    Route::post('/leave/{application}/approve', [HR\LeaveController::class, 'approve'])->name('leave.approve');
+    Route::post('/leave/{application}/reject', [HR\LeaveController::class, 'reject'])->name('leave.reject');
 
     // Alumni
     Route::get('/alumni', [Students\StudentController::class, 'alumniIndex'])->name('alumni.index');
@@ -260,6 +263,7 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
 
     // Leave Management
     Route::get('/staff-leave', [HR\LeaveController::class, 'index'])->name('staff-leave.index');
+    Route::post('/staff-leave', [HR\LeaveController::class, 'store'])->name('staff-leave.store');
     Route::post('/staff-leave/{application}/approve', [HR\LeaveController::class, 'approve'])->name('staff-leave.approve');
     Route::post('/staff-leave/{application}/reject', [HR\LeaveController::class, 'reject'])->name('staff-leave.reject');
 
@@ -334,18 +338,30 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     // Hostel
     Route::get('/hostel', [Facilities\HostelController::class, 'index'])->name('hostel.index');
     Route::post('/hostel', [Facilities\HostelController::class, 'store'])->name('hostel.store');
+    Route::put('/hostel/{hostel}', [Facilities\HostelController::class, 'update'])->name('hostel.update');
+    Route::delete('/hostel/{hostel}', [Facilities\HostelController::class, 'destroy'])->name('hostel.destroy');
     Route::get('/hostel/{hostel}/rooms', [Facilities\HostelController::class, 'roomsIndex'])->name('hostel.rooms');
     Route::post('/hostel/{hostel}/rooms', [Facilities\HostelController::class, 'storeRoom'])->name('hostel.rooms.store');
+    Route::put('/hostel/{hostel}/rooms/{room}', [Facilities\HostelController::class, 'updateRoom'])->scopeBindings()->name('hostel.rooms.update');
+    Route::delete('/hostel/{hostel}/rooms/{room}', [Facilities\HostelController::class, 'destroyRoom'])->scopeBindings()->name('hostel.rooms.destroy');
     Route::get('/hostel/allocations', [Facilities\HostelController::class, 'allocationsIndex'])->name('hostel.allocations');
     Route::post('/hostel/allocations', [Facilities\HostelController::class, 'allocate'])->name('hostel.allocate');
     Route::patch('/hostel/allocations/{allocation}/vacate', [Facilities\HostelController::class, 'vacate'])->name('hostel.vacate');
     Route::post('/hostel/room-types', [Facilities\HostelController::class, 'storeRoomType'])->name('hostel.room-types.store');
+    Route::put('/hostel/room-types/{roomType}', [Facilities\HostelController::class, 'updateRoomType'])->name('hostel.room-types.update');
+    Route::delete('/hostel/room-types/{roomType}', [Facilities\HostelController::class, 'destroyRoomType'])->name('hostel.room-types.destroy');
 
     // Transport
     Route::get('/transport', [Facilities\TransportController::class, 'index'])->name('transport.index');
     Route::post('/transport/vehicles', [Facilities\TransportController::class, 'storeVehicle'])->name('transport.vehicles.store');
+    Route::put('/transport/vehicles/{vehicle}', [Facilities\TransportController::class, 'updateVehicle'])->name('transport.vehicles.update');
+    Route::delete('/transport/vehicles/{vehicle}', [Facilities\TransportController::class, 'destroyVehicle'])->name('transport.vehicles.destroy');
     Route::post('/transport/routes', [Facilities\TransportController::class, 'storeRoute'])->name('transport.routes.store');
+    Route::put('/transport/routes/{route}', [Facilities\TransportController::class, 'updateRoute'])->name('transport.routes.update');
+    Route::delete('/transport/routes/{route}', [Facilities\TransportController::class, 'destroyRoute'])->name('transport.routes.destroy');
     Route::post('/transport/routes/{route}/stops', [Facilities\TransportController::class, 'storeStop'])->name('transport.stops.store');
+    Route::put('/transport/routes/{route}/stops/{stop}', [Facilities\TransportController::class, 'updateStop'])->scopeBindings()->name('transport.stops.update');
+    Route::delete('/transport/routes/{route}/stops/{stop}', [Facilities\TransportController::class, 'destroyStop'])->scopeBindings()->name('transport.stops.destroy');
     Route::get('/transport/allocations', [Facilities\TransportController::class, 'allocationsIndex'])->name('transport.allocations');
     Route::post('/transport/allocations', [Facilities\TransportController::class, 'allocate'])->name('transport.allocate');
     Route::patch('/transport/allocations/{allocation}/remove', [Facilities\TransportController::class, 'deallocate'])->name('transport.deallocate');

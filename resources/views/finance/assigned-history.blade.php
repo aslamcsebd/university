@@ -11,19 +11,29 @@ $history = [
     ['id'=>'ASN-005','group'=>'B.Sc CS — Sem 1','type'=>'Transport',  'amount'=>'$480', 'students'=>15,'assigned_by'=>'Admin','date'=>'2024-01-15'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>ID</th><th>Group</th><th>Fees Type</th><th>Amount</th><th>Students</th><th>Assigned By</th><th>Date</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-100">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">ID</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Group</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Fees Type</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Amount</th>
+                <th class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide">Students</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Assigned By</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($history as $h)
-        <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$h['id']}}</td>
-            <td style="font-weight:600;">{{$h['group']}}</td>
-            <td style="color:#64748b;">{{$h['type']}}</td>
-            <td style="font-weight:700;">{{$h['amount']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$h['students']}}</td>
-            <td style="color:#64748b;">{{$h['assigned_by']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$h['date']}}</td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 text-sm font-bold text-blue-600">{{$h['id']}}</td>
+            <td class="px-4 py-3 text-sm font-semibold text-gray-900">{{$h['group']}}</td>
+            <td class="px-4 py-3 text-sm text-gray-500">{{$h['type']}}</td>
+            <td class="px-4 py-3 text-sm font-bold text-gray-900">{{$h['amount']}}</td>
+            <td class="px-4 py-3 text-sm font-bold text-center">{{$h['students']}}</td>
+            <td class="px-4 py-3 text-sm text-gray-500">{{$h['assigned_by']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$h['date']}}</td>
         </tr>
         @endforeach
         </tbody>

@@ -12,15 +12,15 @@ $events = [
     ['date'=>'Apr 05','title'=>'Results Published',   'type'=>'Academic', 'color'=>'#10b981'],
 ];
 @endphp
-<div class="card" style="padding:20px;">
-    <div style="font-weight:700;font-size:16px;color:#1e293b;margin-bottom:16px;">Upcoming Events</div>
-    <div style="display:flex;flex-direction:column;gap:10px;">
+<div class="bg-white rounded-xl border border-gray-200 p-6">
+    <p class="font-bold text-gray-900 mb-4">Upcoming Events</p>
+    <div class="flex flex-col gap-3">
         @foreach($events as $e)
-        <div style="display:flex;align-items:center;gap:14px;padding:12px 16px;background:#f8fafc;border-radius:10px;border-left:4px solid {{$e['color']}};">
-            <div style="min-width:60px;font-weight:700;font-size:13px;color:{{$e['color']}};">{{$e['date']}}</div>
-            <div style="flex:1;">
-                <div style="font-weight:600;font-size:13px;color:#1e293b;">{{$e['title']}}</div>
-                <div style="font-size:11px;color:#94a3b8;margin-top:2px;">{{$e['type']}}</div>
+        <div class="flex items-center gap-4 px-4 py-3 bg-gray-50 rounded-lg border-l-4" style="border-left-color:{{$e['color']}}">
+            <div class="min-w-[60px] font-bold text-sm" style="color:{{$e['color']}}">{{$e['date']}}</div>
+            <div>
+                <div class="font-semibold text-sm text-gray-900">{{$e['title']}}</div>
+                <div class="text-xs text-gray-400 mt-0.5">{{$e['type']}}</div>
             </div>
         </div>
         @endforeach

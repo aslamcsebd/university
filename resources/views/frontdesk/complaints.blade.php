@@ -54,4 +54,5 @@
         </div>
         @endaccess
     </div>
+    <div class="mt-5"><x-name-records title="Complaint Types" :records="$types" store-route="complaints.types.store" /></div>
 </x-app-layout>

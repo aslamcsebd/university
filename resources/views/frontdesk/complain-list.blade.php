@@ -2,7 +2,7 @@
 @section('title', 'Complain List')
 @section('heading', 'Complain List')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Complain</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Complain</a>
 @endsection
 @section('content')
 @php
@@ -13,22 +13,46 @@ $complains = [
     ['id'=>'CMP-004','name'=>'<name>','type'=>'Behavioral',  'source'=>'Student','subject'=>'Bullying incident',      'date'=>'2024-01-21','status'=>'Open'],
     ['id'=>'CMP-005','name'=>'<name>','type'=>'Academic',    'source'=>'Student','subject'=>'Teacher absence',        'date'=>'2024-01-22','status'=>'In Progress'],
 ];
-$colors = ['Open'=>['#fee2e2','#991b1b'],'In Progress'=>['#fef3c7','#92400e'],'Resolved'=>['#d1fae5','#065f46']];
+$statusClasses = [
+    'Open'        => 'bg-red-100 text-red-800',
+    'In Progress' => 'bg-amber-100 text-amber-800',
+    'Resolved'    => 'bg-green-100 text-green-700',
+];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Type</th><th>Source</th><th>Subject</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">ID</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Type</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Source</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Subject</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($complains as $c)
-        <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$c['id']}}</td>
-            <td style="font-weight:600;">{{$c['name']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#eef2ff;color:#6366f1;">{{$c['type']}}</span></td>
-            <td style="color:#64748b;">{{$c['source']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$c['subject']}}</td>
-            <td style="color:#64748b;font-size:12px;">{{$c['date']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$colors[$c['status']][0]}};color:{{$colors[$c['status']][1]}};">{{$c['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">View</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Close</a></td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 font-bold text-indigo-600">{{$c['id']}}</td>
+            <td class="px-4 py-3 font-semibold text-gray-900">{{$c['name']}}</td>
+            <td class="px-4 py-3">
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-50 text-indigo-600">{{$c['type']}}</span>
+            </td>
+            <td class="px-4 py-3 text-gray-500">{{$c['source']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$c['subject']}}</td>
+            <td class="px-4 py-3 text-xs text-gray-500">{{$c['date']}}</td>
+            <td class="px-4 py-3">
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $statusClasses[$c['status']] }}">{{$c['status']}}</span>
+            </td>
+            <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <a href="#" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">View</a>
+                    <a href="#" class="text-xs font-semibold text-red-500 hover:text-red-700">Close</a>
+                </div>
+            </td>
         </tr>
         @endforeach
         </tbody>

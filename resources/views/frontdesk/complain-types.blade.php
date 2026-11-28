@@ -2,7 +2,7 @@
 @section('title', 'Complain Types')
 @section('heading', 'Complain Types')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Type</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Type</a>
 @endsection
 @section('content')
 @php
@@ -15,17 +15,32 @@ $items = [
     ['id'=>6,'name'=>'Other',      'count'=>1, 'status'=>'Active'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>#</th><th>Name</th><th>Complains</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="w-full text-sm">
+        <thead class="bg-gray-50 border-b border-gray-200">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">#</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
+                <th class="px-4 py-3 text-center text-xs font-semibold text-gray-500 uppercase tracking-wide">Complains</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($items as $i)
-        <tr>
-            <td style="color:#64748b;">{{$i['id']}}</td>
-            <td style="font-weight:700;color:#1e293b;">{{$i['name']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$i['count']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#d1fae5;color:#065f46;">{{$i['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 text-gray-500">{{$i['id']}}</td>
+            <td class="px-4 py-3 font-bold text-gray-900">{{$i['name']}}</td>
+            <td class="px-4 py-3 text-center font-bold text-gray-900">{{$i['count']}}</td>
+            <td class="px-4 py-3">
+                <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-700">{{$i['status']}}</span>
+            </td>
+            <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <a href="#" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Edit</a>
+                    <a href="#" class="text-xs font-semibold text-red-500 hover:text-red-700">Delete</a>
+                </div>
+            </td>
         </tr>
         @endforeach
         </tbody>

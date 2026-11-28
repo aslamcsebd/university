@@ -57,8 +57,8 @@
                             <a href="{{ route('payments.create', ['assignment' => $a->id]) }}" class="px-2 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">Collect</a>
                             @endaccess
                             @access('fee-assignments.waive')
-                            <form method="POST" action="{{ route('fee-assignments.waive', $a) }}">@csrf
-                                <button type="submit" onclick="return confirm('Waive this fee?')" class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs hover:bg-gray-200">Waive</button>
+                            <form data-confirm="Waive this fee?" method="POST" action="{{ route('fee-assignments.waive', $a) }}">@csrf
+                                <button type="submit" class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs hover:bg-gray-200">Waive</button>
                             </form>
                             @endaccess
                         </div>

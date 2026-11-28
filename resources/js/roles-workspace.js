@@ -1,6 +1,13 @@
 const uniqueKeys = (keys) => [...new Set((Array.isArray(keys) ? keys : []).map(String))];
 const normalizedName = (name) => String(name ?? '').trim().replace(/\s+/g, ' ');
 const comparisonName = (name) => normalizedName(name).normalize('NFKC').toLocaleLowerCase();
+const freezeCatalog = (value) => {
+    if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+        Object.values(value).forEach(freezeCatalog);
+        Object.freeze(value);
+    }
+    return value;
+};
 const compactPermissionLabel = (module, permission, page = module) => {
     const label = normalizedName(permission.label || permission.action || permission.key);
     const action = normalizedName(permission.action);
@@ -24,14 +31,49 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
             }));
         return { ...module, pages, permissions: pages.flatMap(page => page.permissions) };
     });
-    const allKeys = uniqueKeys(moduleList.flatMap((module) => module.permissions.map((permission) => permission.key)));
+    const allKeys = Object.freeze(uniqueKeys(moduleList.flatMap((module) => module.permissions.map((permission) => permission.key))));
+    const allKeySet = new Set(allKeys);
+    const pagesById = new Map(moduleList.flatMap(module => module.pages.map(page => [String(page.id), page])));
+    const fullModuleKeys = new Map(moduleList.map(module => [String(module.id), Object.freeze(uniqueKeys(module.permissions.map(permission => permission.key)))]));
+    const fullPageKeys = new Map([...pagesById].map(([id, page]) => [id, Object.freeze(uniqueKeys(page.permissions.map(permission => permission.key)))]));
+    // Immutable catalog data must not become thousands of Alpine dependencies.
+    freezeCatalog(moduleList);
+    let allowedSource;
+    let allowedSet;
+    let assignableKeys;
+    let moduleKeys;
+    let pageKeys;
+    const grantable = (keys) => {
+        if (allowedSource !== keys) {
+            allowedSource = keys;
+            allowedSet = new Set(keys);
+            assignableKeys = Object.freeze(allKeys.filter(key => allowedSet.has(key)));
+            moduleKeys = new Map([...fullModuleKeys].map(([id, keys]) => [id, Object.freeze(keys.filter(key => allowedSet.has(key)))]));
+            pageKeys = new Map([...fullPageKeys].map(([id, keys]) => [id, Object.freeze(keys.filter(key => allowedSet.has(key)))]));
+        }
+        return allowedSet;
+    };
+    let visibleCache;
+    let visibleQuery;
+    let visibleKeys;
+    let enabledSource;
+    let enabledSet = new Set();
+    const enabled = (keys) => {
+        if (enabledSource !== keys) {
+            enabledSource = keys;
+            enabledSet = new Set(keys);
+        }
+        return enabledSet;
+    };
     const ownId = 'my-permissions';
+    const ownRole = Object.freeze({ id: ownId, label: 'My permissions', permissions: allKeys, editable: false, is_self: true });
     const originalSelections = Object.fromEntries(roleList.map((role) => [
         role.id,
         role.is_super ? [...allKeys] : [...role.permissions],
     ]));
     originalSelections[ownId] = [...allKeys];
     const firstRole = roleList.find((role) => role.id === String(initialRoleId)) ?? roleList[0] ?? null;
+    const initialSelection = firstRole ? [...originalSelections[firstRole.id]] : [...allKeys];
 
     return {
         roles: roleList,
@@ -45,7 +87,8 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
         newRoleName: '',
         createError: '',
         selectedId: firstRole?.id ?? ownId,
-        selectedPermissions: firstRole ? [...originalSelections[firstRole.id]] : [...allKeys],
+        selectedPermissions: initialSelection,
+        _selectedFlags: Object.fromEntries(initialSelection.map(key => [key, true])),
         endpoints,
         isCreating: false,
         isSaving: false,
@@ -58,13 +101,14 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
 
         get selectedRole() {
             if (this.selectedId === this._ownId) {
-                return { id: this._ownId, label: 'My permissions', permissions: [...this._allKeys], editable: false, is_self: true };
+                return ownRole;
             }
             return this.roles.find((role) => role.id === String(this.selectedId)) ?? null;
         },
 
         get displayedPermissionKeys() {
-            return this.selectedRole?.is_self ? this._allKeys : this._allKeys.filter(key => this.allowedKeys.includes(key));
+            grantable(this.allowedKeys);
+            return this.selectedId === ownId ? allKeys : assignableKeys;
         },
 
         get filteredRoles() {
@@ -74,8 +118,12 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
 
         get visibleModules() {
             const query = comparisonName(this.permissionSearch);
-            const displayed = new Set(this.displayedPermissionKeys);
-            return this.modules.map((module) => {
+            const keys = this.displayedPermissionKeys;
+            if (visibleCache && visibleQuery === query && visibleKeys === keys) return visibleCache;
+            const displayed = new Set(keys);
+            visibleQuery = query;
+            visibleKeys = keys;
+            visibleCache = freezeCatalog(moduleList.map((module) => {
                 const moduleMatches = comparisonName(`${module.label} ${module.key}`).includes(query);
                 const pages = module.pages.map(page => {
                     const pageMatches = comparisonName(`${page.label} ${page.key}`).includes(query);
@@ -84,7 +132,8 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
                             || comparisonName(`${permission.label} ${permission.key} ${permission.action}`).includes(query))) };
                 }).filter(page => page.permissions.length > 0);
                 return { ...module, pages, permissions: pages.flatMap(page => page.permissions) };
-            }).filter((module) => module.permissions.length > 0);
+            }).filter((module) => module.permissions.length > 0));
+            return visibleCache;
         },
 
         get totalPermissions() {
@@ -131,7 +180,14 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
         },
 
         _setSelection(keys) {
-            this.selectedPermissions = uniqueKeys(keys);
+            const next = uniqueKeys(keys);
+            const selected = new Set(next);
+            // Change only affected keys so unrelated checkbox effects stay idle.
+            for (const key of new Set([...this.selectedPermissions, ...next])) {
+                const checked = selected.has(key);
+                if (Boolean(this._selectedFlags[key]) !== checked) this._selectedFlags[key] = checked;
+            }
+            this.selectedPermissions = next;
             this._storeSelection();
         },
 
@@ -142,7 +198,7 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
             if (!role) return;
             this._storeSelection();
             this.selectedId = roleId;
-            this.selectedPermissions = role.is_super ? [...this._allKeys] : [...(this._draftSelections[roleId] ?? role.permissions)];
+            this._setSelection(role.is_super ? [...this._allKeys] : [...(this._draftSelections[roleId] ?? role.permissions)]);
             this.permissionSearch = '';
             this.isEditing = false;
             this.createError = '';
@@ -153,7 +209,7 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
             if (this.isBusy) return;
             this._storeSelection();
             this.selectedId = this._ownId;
-            this.selectedPermissions = [...this._allKeys];
+            this._setSelection([...this._allKeys]);
             this.permissionSearch = '';
             this.isEditing = false;
             this.feedback = '';
@@ -187,7 +243,7 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
         },
 
         isEnabled(key) {
-            return (this._originalSelections[this.selectedId] ?? []).includes(key);
+            return enabled(this._originalSelections[this.selectedId]).has(key);
         },
 
         async startNewRole() {
@@ -227,10 +283,11 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
                 this._applyServerResult(response.data);
                 this.roleSearch = '';
                 this.permissionSearch = '';
-                    this.isEditing = false;
+                this.isEditing = false;
                 this.createModalOpen = false;
                 this.newRoleName = '';
                 this.feedback = '';
+                window.AppAlert.success(response.data.message || 'Role created successfully.');
                 return true;
             } catch (error) {
                 this.createError = this._errorMessage(error, 'Unable to create the role. Please try again.');
@@ -259,10 +316,12 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
                 this._applyServerResult(response.data);
                 this.isEditing = false;
                 this.feedback = '';
+                window.AppAlert.success(response.data.message || 'Permissions saved successfully.');
                 return true;
             } catch (error) {
                 this.feedback = this._errorMessage(error, 'Unable to save permissions. Your changes are still here.');
                 this.feedbackType = 'error';
+                window.AppAlert.error(this.feedback);
                 return false;
             } finally {
                 this.isSaving = false;
@@ -281,7 +340,7 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
             this._originalSelections[role.id] = [...savedKeys];
             this._draftSelections[role.id] = [...savedKeys];
             this.selectedId = role.id;
-            this.selectedPermissions = [...savedKeys];
+            this._setSelection([...savedKeys]);
             if (Array.isArray(result.allowed_keys)) this.allowedKeys = uniqueKeys(result.allowed_keys);
             if (typeof result.can_create === 'boolean') this.canCreate = result.can_create;
         },
@@ -308,16 +367,20 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
         },
 
         rolePermissionCount(role) {
-            const keys = this._allKeys.filter(key => this.allowedKeys.includes(key));
-            return role.is_super ? keys.length : role.permissions.filter(key => keys.includes(key)).length;
+            const allowed = grantable(this.allowedKeys);
+            return role.is_super ? assignableKeys.length : role.permissions.filter(key => allowed.has(key) && allKeySet.has(key)).length;
         },
 
         isSelected(key) {
-            return this.selectedPermissions.includes(key);
+            return Boolean(this._selectedFlags[key]);
         },
 
         canToggle(key) {
-            return this.isEditing && !this.isBusy && !this.isReadOnly && this.allowedKeys.includes(key) && this._allKeys.includes(key);
+            return this.isEditing && !this.isBusy && !this.isReadOnly && this.isGrantable(key);
+        },
+
+        isGrantable(key) {
+            return grantable(this.allowedKeys).has(key) && allKeySet.has(key);
         },
 
         togglePermission(key) {
@@ -328,9 +391,10 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
         },
 
         modulePermissionKeys(module) {
-            const category = this.modules.find((item) => String(item.id) === String(module.id)) ?? module;
-            const displayed = new Set(this.displayedPermissionKeys);
-            return uniqueKeys(category.permissions.map((permission) => permission.key)).filter(key => displayed.has(key));
+            grantable(this.allowedKeys);
+            return this.selectedId === ownId
+                ? fullModuleKeys.get(String(module.id)) ?? []
+                : moduleKeys.get(String(module.id)) ?? [];
         },
 
         modulePermissionCount(module) {
@@ -338,12 +402,19 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
         },
 
         moduleSelectedCount(module) {
-            return this.modulePermissionKeys(module).filter((key) => this.isEditing ? this.isSelected(key) : this.isEnabled(key)).length;
+            const keys = this.modulePermissionKeys(module);
+            if (!this.isEditing) {
+                const original = enabled(this._originalSelections[this.selectedId]);
+                return keys.filter(key => original.has(key)).length;
+            }
+            const selected = this._selectedFlags;
+            return keys.filter(key => selected[key]).length;
         },
 
         moduleAllSelected(module) {
             const keys = this.modulePermissionKeys(module);
-            return keys.length > 0 && this.moduleSelectedCount(module) === keys.length;
+            const selected = this._selectedFlags;
+            return keys.length > 0 && keys.every(key => selected[key]);
         },
 
         toggleModule(module) {
@@ -356,19 +427,26 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
         },
 
         pagePermissionKeys(module, page) {
-            const category = this.modules.find(item => String(item.id) === String(module.id));
-            const fullPage = category?.pages.find(item => String(item.id) === String(page.id)) ?? page;
-            const displayed = new Set(this.displayedPermissionKeys);
-            return uniqueKeys(fullPage.permissions.map(permission => permission.key)).filter(key => displayed.has(key));
+            grantable(this.allowedKeys);
+            return this.selectedId === ownId
+                ? fullPageKeys.get(String(page.id)) ?? []
+                : pageKeys.get(String(page.id)) ?? [];
         },
 
         pageSelectedCount(module, page) {
-            return this.pagePermissionKeys(module, page).filter(key => this.isEditing ? this.isSelected(key) : this.isEnabled(key)).length;
+            const keys = this.pagePermissionKeys(module, page);
+            if (!this.isEditing) {
+                const original = enabled(this._originalSelections[this.selectedId]);
+                return keys.filter(key => original.has(key)).length;
+            }
+            const selected = this._selectedFlags;
+            return keys.filter(key => selected[key]).length;
         },
 
         pageAllSelected(module, page) {
             const keys = this.pagePermissionKeys(module, page);
-            return keys.length > 0 && this.pageSelectedCount(module, page) === keys.length;
+            const selected = this._selectedFlags;
+            return keys.length > 0 && keys.every(key => selected[key]);
         },
 
         togglePage(module, page, checked) {

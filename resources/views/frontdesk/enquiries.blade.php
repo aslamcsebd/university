@@ -72,4 +72,5 @@
         </div>
         @endaccess
     </div>
+    <div class="mt-5"><x-name-records title="Enquiry Sources" :records="$sources" store-route="enquiries.sources.store" /></div>
 </x-app-layout>

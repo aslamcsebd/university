@@ -1,13 +1,12 @@
 @extends('layouts.academic')
 @section('title', 'Exam Schedule Setting')
 @section('heading', 'Exam Schedule Setting')
-
 @section('content')
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
-<div class="card" style="padding:24px;">
-    <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:18px;">⚙️ Exam Schedule Configuration</div>
-    <div style="display:flex;flex-direction:column;gap:14px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+<div class="grid grid-cols-2 gap-5">
+<div class="bg-white rounded-xl border border-gray-200 p-6">
+    <div class="text-sm font-bold text-gray-900 mb-5">⚙ Exam Schedule Configuration</div>
+    <div class="flex flex-col gap-4">
+        <div class="grid grid-cols-2 gap-3">
             <div><label class="form-label">Exam Start Time (Morning)</label><input type="time" class="form-input" value="09:00"></div>
             <div><label class="form-label">Exam Start Time (Afternoon)</label><input type="time" class="form-input" value="14:00"></div>
         </div>
@@ -16,22 +15,23 @@
         <div><label class="form-label">Seating Arrangement</label><select class="form-select"><option>Roll Number Order</option><option>Random</option><option>Alphabetical</option></select></div>
         <div>
             <label class="form-label">Allowed Items in Exam Hall</label>
-            <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+            <div class="flex flex-col gap-2 mt-2">
                 @foreach(['Pen/Pencil','Calculator (Non-programmable)','Ruler','Eraser','Water Bottle'] as $item)
-                <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;"><input type="checkbox" checked> {{$item}}</label>
+                <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" checked> {{$item}}</label>
                 @endforeach
             </div>
         </div>
         <button class="btn btn-primary">Save Settings</button>
     </div>
 </div>
-<div class="card" style="padding:24px;">
-    <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:18px;">📋 Exam Slots</div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-        @foreach([['Morning Slot','09:00 AM – 12:00 PM','3 hours','#6366f1','#eef2ff'],['Afternoon Slot','02:00 PM – 05:00 PM','3 hours','#10b981','#d1fae5'],['Short Slot','09:00 AM – 11:00 AM','2 hours','#f59e0b','#fef3c7']] as $slot)
-        <div style="padding:14px 16px;background:{{$slot[4]}};border-radius:10px;border-left:4px solid {{$slot[3]}};">
-            <div style="font-size:13px;font-weight:700;color:{{$slot[3]}};">{{$slot[0]}}</div>
-            <div style="font-size:12px;color:#475569;margin-top:3px;">{{$slot[1]}} · {{$slot[2]}}</div>
+<div class="bg-white rounded-xl border border-gray-200 p-6">
+    <div class="text-sm font-bold text-gray-900 mb-5">📋 Exam Slots</div>
+    <div class="flex flex-col gap-3">
+        @foreach([['Morning Slot','09:00 AM – 12:00 PM','3 hours','blue'],['Afternoon Slot','02:00 PM – 05:00 PM','3 hours','green'],['Short Slot','09:00 AM – 11:00 AM','2 hours','amber']] as $slot)
+        @php $colors=['blue'=>'border-l-blue-500 bg-blue-50 text-blue-700','green'=>'border-l-green-500 bg-green-50 text-green-700','amber'=>'border-l-amber-500 bg-amber-50 text-amber-700']; @endphp
+        <div class="px-4 py-3 rounded-lg border-l-4 {{ $colors[$slot[3]] }}">
+            <div class="text-sm font-bold">{{$slot[0]}}</div>
+            <div class="text-xs text-gray-500 mt-1">{{$slot[1]}} · {{$slot[2]}}</div>
         </div>
         @endforeach
     </div>

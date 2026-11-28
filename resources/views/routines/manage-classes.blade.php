@@ -1,24 +1,22 @@
 @extends('layouts.academic')
 @section('title', 'Manage Classes')
 @section('heading', 'Manage Classes')
-
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Class</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Class</a>
 @endsection
-
 @section('content')
 @php
 $classes = [
-    ['id'=>'CLS-001','subject'=>'Data Structures','code'=>'CS201','staff'=>'Dr. Mitchell','room'=>'Room 101','day'=>'Monday',   'time'=>'09:00-11:00','section'=>'Sec A','status'=>'Active'],
-    ['id'=>'CLS-002','subject'=>'Calculus II',    'code'=>'MATH202','staff'=>'Prof. Okafor','room'=>'Hall B', 'day'=>'Tuesday',  'time'=>'11:00-12:00','section'=>'Sec A','status'=>'Active'],
-    ['id'=>'CLS-003','subject'=>'Physics Lab',    'code'=>'PHY101', 'staff'=>'Dr. Nair',   'room'=>'Lab 1',  'day'=>'Wednesday','time'=>'14:00-16:00','section'=>'Sec B','status'=>'Active'],
-    ['id'=>'CLS-004','subject'=>'Database Systems','code'=>'CS301', 'staff'=>'Dr. Yusuf',  'room'=>'Room 102','day'=>'Thursday', 'time'=>'10:00-11:00','section'=>'Sec A','status'=>'Cancelled'],
+    ['id'=>'CLS-001','subject'=>'Data Structures','code'=>'CS201',  'staff'=>'Dr. Mitchell',  'room'=>'Room 101','day'=>'Monday',   'time'=>'09:00-11:00','section'=>'Sec A','status'=>'Active'],
+    ['id'=>'CLS-002','subject'=>'Calculus II',    'code'=>'MATH202','staff'=>'Prof. Okafor',  'room'=>'Hall B',  'day'=>'Tuesday',  'time'=>'11:00-12:00','section'=>'Sec A','status'=>'Active'],
+    ['id'=>'CLS-003','subject'=>'Physics Lab',    'code'=>'PHY101', 'staff'=>'Dr. Nair',      'room'=>'Lab 1',   'day'=>'Wednesday','time'=>'14:00-16:00','section'=>'Sec B','status'=>'Active'],
+    ['id'=>'CLS-004','subject'=>'Database Systems','code'=>'CS301', 'staff'=>'Dr. Yusuf',     'room'=>'Room 102','day'=>'Thursday', 'time'=>'10:00-11:00','section'=>'Sec A','status'=>'Cancelled'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <div style="padding:14px 20px;border-bottom:1px solid #f1f5f9;display:flex;gap:10px;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div class="px-5 py-3 border-b border-gray-200 flex gap-3">
         <select class="form-select" style="width:160px;"><option>All Days</option></select>
-        <select class="form-select" style="width:180px;"><option>All Sections</option></select>
+        <select class="form-select" style="width:160px;"><option>All Sections</option></select>
         <input placeholder="Search..." class="form-input" style="max-width:200px;">
     </div>
     <table>
@@ -26,15 +24,15 @@ $classes = [
         <tbody>
         @foreach($classes as $c)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$c['id']}}</td>
-            <td><div style="font-weight:600;">{{$c['subject']}}</div><div style="font-size:11px;color:#94a3b8;">{{$c['code']}}</div></td>
-            <td style="color:#64748b;font-size:12px;">{{$c['staff']}}</td>
-            <td style="color:#64748b;">{{$c['room']}}</td>
-            <td style="color:#64748b;">{{$c['day']}}</td>
-            <td style="font-weight:600;color:#1e293b;">{{$c['time']}}</td>
-            <td style="color:#64748b;">{{$c['section']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$c['status']==='Active'?'#d1fae5':'#fee2e2'}};color:{{$c['status']==='Active'?'#065f46':'#991b1b'}};">{{$c['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+            <td class="font-bold text-blue-600">{{$c['id']}}</td>
+            <td><div class="font-semibold text-gray-900">{{$c['subject']}}</div><div class="text-xs text-gray-400">{{$c['code']}}</div></td>
+            <td class="text-gray-500 text-xs">{{$c['staff']}}</td>
+            <td class="text-gray-500">{{$c['room']}}</td>
+            <td class="text-gray-500">{{$c['day']}}</td>
+            <td class="font-semibold text-gray-900">{{$c['time']}}</td>
+            <td class="text-gray-500">{{$c['section']}}</td>
+            <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $c['status']==='Active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{$c['status']}}</span></td>
+            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
         </tr>
         @endforeach
         </tbody>

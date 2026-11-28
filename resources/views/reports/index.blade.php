@@ -1,13 +1,13 @@
 <x-app-layout>
     <x-slot name="title">Reports & Analytics</x-slot>
     <div class="mb-6"><h1 class="text-2xl font-bold text-gray-900">Reports & Analytics</h1><p class="text-sm text-gray-500 mt-1">System-wide reports and statistics</p></div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
-        <div class="bg-white rounded-xl border border-gray-200 p-4 text-center"><p class="text-2xl font-bold text-blue-600">{{ $stats['total_students'] }}</p><p class="text-xs text-gray-500 mt-1">Active Students</p></div>
-        <div class="bg-white rounded-xl border border-gray-200 p-4 text-center"><p class="text-2xl font-bold text-green-600">{{ $stats['total_staff'] }}</p><p class="text-xs text-gray-500 mt-1">Active Staff</p></div>
-        <div class="bg-white rounded-xl border border-gray-200 p-4 text-center"><p class="text-2xl font-bold text-purple-600">{{ number_format($stats['fees_this_month']) }}</p><p class="text-xs text-gray-500 mt-1">Fees This Month</p></div>
-        <div class="bg-white rounded-xl border border-gray-200 p-4 text-center"><p class="text-2xl font-bold text-red-600">{{ number_format($stats['expenses_month']) }}</p><p class="text-xs text-gray-500 mt-1">Expenses This Month</p></div>
-        <div class="bg-white rounded-xl border border-gray-200 p-4 text-center"><p class="text-2xl font-bold text-orange-600">{{ $stats['overdue_books'] }}</p><p class="text-xs text-gray-500 mt-1">Overdue Books</p></div>
-        <div class="bg-white rounded-xl border border-gray-200 p-4 text-center"><p class="text-2xl font-bold text-yellow-600">{{ $stats['pending_leaves'] }}</p><p class="text-xs text-gray-500 mt-1">Pending Leaves</p></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mb-6">
+        <x-stat-card :value="$stats['total_students']" label="Active Students" accent="text-blue-600" />
+        <x-stat-card :value="$stats['total_staff']" label="Active Staff" accent="text-green-600" />
+        <x-stat-card :value="number_format($stats['fees_this_month'])" label="Fees This Month" accent="text-purple-600" />
+        <x-stat-card :value="number_format($stats['expenses_month'])" label="Expenses This Month" accent="text-red-600" />
+        <x-stat-card :value="$stats['overdue_books']" label="Overdue Books" accent="text-orange-600" />
+        <x-stat-card :value="$stats['pending_leaves']" label="Pending Leaves" accent="text-yellow-600" />
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         @access('reports.students')

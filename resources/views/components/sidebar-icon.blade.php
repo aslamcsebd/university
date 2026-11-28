@@ -57,6 +57,6 @@ $icons = [
 $path = $icons[$name] ?? $icons['dot'];
 @endphp
 
-<svg {{ $attributes->merge(['class' => 'w-5 h-5']) }} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<svg {{ $attributes->merge(['class' => 'w-4 h-4']) }} fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
     {!! $path !!}
 </svg>

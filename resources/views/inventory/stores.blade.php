@@ -10,9 +10,6 @@
         </button>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
 
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
@@ -36,7 +33,7 @@
                         <div class="flex justify-end gap-2">
                             <button onclick='openEditStore({{ json_encode($store) }})'
                                     class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
-                            <form method="POST" action="{{ route('stores.destroy', $store) }}" onsubmit="return confirm('Delete store?')">
+                            <form method="POST" action="{{ route('stores.destroy', $store) }}" data-confirm="Delete store?">
                                 @csrf @method('DELETE')
                                 <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Delete</button>
                             </form>

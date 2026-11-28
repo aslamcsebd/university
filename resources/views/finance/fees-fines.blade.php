@@ -2,7 +2,7 @@
 @section('title', 'Fees Fines')
 @section('heading', 'Fees Fines')
 @section('header-actions')
-    <a href="#" style="font-size:13px;font-weight:600;padding:7px 16px;background:#4f46e5;color:#fff;border-radius:7px;text-decoration:none;">+ Add Fine</a>
+    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">+ Add Fine</a>
 @endsection
 @section('content')
 @php
@@ -14,19 +14,42 @@ $fines = [
     ['id'=>5,'name'=>'Exam Absentee',      'type'=>'Fixed',     'value'=>'$50',     'applicable'=>'Exam Fee',   'status'=>'Inactive'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <table>
-        <thead><tr><th>#</th><th>Name</th><th>Type</th><th>Value</th><th>Applicable On</th><th>Status</th><th>Action</th></tr></thead>
-        <tbody>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-100">
+        <thead class="bg-gray-50">
+            <tr>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">#</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Name</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Type</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Value</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Applicable On</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
+                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
         @foreach($fines as $f)
-        <tr>
-            <td style="color:#64748b;">{{$f['id']}}</td>
-            <td style="font-weight:700;color:#1e293b;">{{$f['name']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;">{{$f['type']}}</span></td>
-            <td style="font-weight:700;color:#ef4444;">{{$f['value']}}</td>
-            <td style="color:#64748b;">{{$f['applicable']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$f['status']==='Active'?'#d1fae5':'#fee2e2'}};color:{{$f['status']==='Active'?'#065f46':'#991b1b'}};">{{$f['status']}}</span></td>
-            <td style="display:flex;gap:8px;"><a href="#" style="font-size:12px;color:#6366f1;font-weight:600;text-decoration:none;">Edit</a><a href="#" style="font-size:12px;color:#ef4444;font-weight:600;text-decoration:none;">Delete</a></td>
+        <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3 text-sm text-gray-500">{{$f['id']}}</td>
+            <td class="px-4 py-3 text-sm font-bold text-gray-900">{{$f['name']}}</td>
+            <td class="px-4 py-3">
+                <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">{{$f['type']}}</span>
+            </td>
+            <td class="px-4 py-3 text-sm font-bold text-red-500">{{$f['value']}}</td>
+            <td class="px-4 py-3 text-sm text-gray-500">{{$f['applicable']}}</td>
+            <td class="px-4 py-3">
+                @if($f['status'] === 'Active')
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">{{$f['status']}}</span>
+                @else
+                    <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-800">{{$f['status']}}</span>
+                @endif
+            </td>
+            <td class="px-4 py-3">
+                <div class="flex items-center gap-3">
+                    <a href="#" class="text-xs font-semibold text-blue-600 hover:text-blue-800">Edit</a>
+                    <a href="#" class="text-xs font-semibold text-red-500 hover:text-red-700">Delete</a>
+                </div>
+            </td>
         </tr>
         @endforeach
         </tbody>

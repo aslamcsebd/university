@@ -13,9 +13,6 @@
         </button>
     </div>
 
-    @if(session('success'))
-        <div class="mb-4 px-4 py-3 bg-green-50 border border-green-200 text-green-700 rounded-lg text-sm">{{ session('success') }}</div>
-    @endif
 
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
@@ -40,7 +37,7 @@
                     </td>
                     <td class="px-4 py-3 text-center"><x-record-status-switch :record="$member" /></td>
                     <td class="px-4 py-3 text-right">
-                        <form method="POST" action="{{ route('library.members.destroy', $member) }}" onsubmit="return confirm('Remove member?')">
+                        <form method="POST" action="{{ route('library.members.destroy', $member) }}" data-confirm="Remove member?">
                             @csrf @method('DELETE')
                             <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Remove</button>
                         </form>

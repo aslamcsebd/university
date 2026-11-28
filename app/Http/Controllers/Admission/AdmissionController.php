@@ -8,33 +8,68 @@ use App\Models\AdmissionStatus;
 use App\Models\AdmissionStatusHistory;
 use App\Models\AcademicSession;
 use App\Models\Program;
+use App\Models\Student;
+use App\Models\StudentStatusHistory;
 use App\Services\AccessManagement;
+use App\Support\PermissionCatalog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class AdmissionController extends Controller
 {
     public function transferIndex(Request $request)
     {
-        $students = \App\Models\Student::with('program')
-            ->where('status', 'transferred')
-            ->latest()
-            ->paginate(20);
+        $transfers = StudentStatusHistory::with('student.program')
+            ->where(fn ($query) => $query->where('new_status', 'transferred')->orWhere('old_status', 'transferred'))
+            ->orderByDesc('created_at')->paginate(20);
+        $studentOptions = collect();
+        if (PermissionCatalog::canVisit($request->user(), 'admissions.transfer.store')) {
+            $studentOptions = Student::whereIn('status', ['active', 'transferred'])->orderBy('first_name')->get()
+                ->map(fn (Student $student) => [
+                    'id' => $student->id, 'label' => $student->full_name.' · '.ucfirst($student->status), 'code' => $student->student_id,
+                ]);
+        }
 
-        return view('admission.transfer-in', compact('students'));
+        return view('admission.transfer-in', compact('transfers', 'studentOptions'));
     }
 
     public function storeTransfer(Request $request)
     {
-        // Placeholder: transfer logic can be extended here
+        $data = $request->validate([
+            'student_id' => 'required|uuid',
+            'direction' => 'required|in:in,out',
+            'reason' => 'nullable|string|max:1000',
+        ]);
+        DB::transaction(function () use ($data, $request) {
+            $student = Student::lockForUpdate()->find($data['student_id']);
+            $returning = $data['direction'] === 'in';
+            $from = $returning ? 'transferred' : 'active';
+            $to = $returning ? 'active' : 'transferred';
+            if ($student?->status !== $from) {
+                throw ValidationException::withMessages(['student_id' => $returning
+                    ? 'Choose a student who has transferred out.' : 'Choose a student with an active enrollment status.']);
+            }
+            $student->update(['status' => $to]);
+            $student->statusHistory()->create([
+                'old_status' => $from, 'new_status' => $to, 'reason' => $data['reason'] ?? null,
+                'changed_by' => $request->user()->id, 'created_at' => now(),
+            ]);
+        }, 3);
+
         return back()->with('success', 'Transfer recorded.');
     }
 
     public function idCardsIndex(Request $request)
     {
-        $students = \App\Models\Student::with('program')->active()
-            ->latest()
-            ->paginate(50);
+        $data = $request->validate(['print_students' => 'sometimes|array|max:50', 'print_students.*' => 'uuid|distinct']);
+        $query = Student::with(['program', 'batch'])->active()->where('is_active', true)->orderBy('first_name')->orderBy('last_name');
+        if (! empty($data['print_students'])) {
+            $students = $query->whereKey($data['print_students'])->get();
+            abort_if($students->isEmpty(), 404);
+            return view('students.print-cards', ['students' => $students, 'title' => 'Student ID Cards']);
+        }
+        $students = $query->paginate(50);
 
         return view('admission.id-cards', compact('students'));
     }

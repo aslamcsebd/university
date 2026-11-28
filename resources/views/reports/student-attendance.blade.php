@@ -10,22 +10,22 @@ $students = [
     ['id'=>'STU-104','name'=>'David Brown',  'course'=>'MBA',    'total'=>60,'present'=>39,'absent'=>21,'pct'=>'65%','status'=>'Critical'],
     ['id'=>'STU-105','name'=>'Eva Green',    'course'=>'B.A Eng','total'=>60,'present'=>51,'absent'=>9, 'pct'=>'85%','status'=>'Good'],
 ];
-$sc = ['Good'=>['#d1fae5','#065f46'],'Warning'=>['#fef3c7','#92400e'],'Critical'=>['#fee2e2','#991b1b']];
+$sc = ['Good'=>'bg-green-100 text-green-800','Warning'=>'bg-amber-100 text-amber-800','Critical'=>'bg-red-100 text-red-800'];
 @endphp
-<div class="card" style="overflow:hidden;">
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Total Days</th><th>Present</th><th>Absent</th><th>Percentage</th><th>Status</th></tr></thead>
         <tbody>
         @foreach($students as $s)
         <tr>
-            <td style="font-weight:700;color:#6366f1;">{{$s['id']}}</td>
-            <td style="font-weight:600;">{{$s['name']}}</td>
-            <td style="color:#64748b;">{{$s['course']}}</td>
-            <td style="text-align:center;font-weight:700;">{{$s['total']}}</td>
-            <td style="text-align:center;font-weight:700;color:#10b981;">{{$s['present']}}</td>
-            <td style="text-align:center;font-weight:700;color:#ef4444;">{{$s['absent']}}</td>
-            <td style="font-weight:700;color:#6366f1;">{{$s['pct']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:{{$sc[$s['status']][0]}};color:{{$sc[$s['status']][1]}};">{{$s['status']}}</span></td>
+            <td class="font-bold text-blue-600">{{$s['id']}}</td>
+            <td class="font-semibold">{{$s['name']}}</td>
+            <td class="text-gray-500">{{$s['course']}}</td>
+            <td class="text-center font-bold">{{$s['total']}}</td>
+            <td class="text-center font-bold text-green-600">{{$s['present']}}</td>
+            <td class="text-center font-bold text-red-500">{{$s['absent']}}</td>
+            <td class="font-bold text-blue-600">{{$s['pct']}}</td>
+            <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{$sc[$s['status']]}}">{{$s['status']}}</span></td>
         </tr>
         @endforeach
         </tbody>

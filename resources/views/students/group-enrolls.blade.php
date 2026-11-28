@@ -3,9 +3,9 @@
 @section('heading', 'Group Enrolls')
 
 @section('content')
-<div class="card" style="padding:24px;max-width:720px;margin-bottom:20px;">
-    <div style="font-size:14px;font-weight:700;color:#1e1b4b;margin-bottom:16px;">👥 Group Enrollment Filter</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:16px;">
+<div class="bg-white rounded-xl border border-gray-200 p-6 max-w-2xl mb-5">
+    <div class="text-sm font-bold text-slate-800 mb-4">👥 Group Enrollment Filter</div>
+    <div class="grid grid-cols-3 gap-4 mb-4">
         <div><label class="form-label">Course</label><select class="form-select"><option>B.Sc Computer Science</option></select></div>
         <div><label class="form-label">Semester</label><select class="form-select"><option>Semester 1</option></select></div>
         <div><label class="form-label">Batch</label><input class="form-input" value="2025-2028"></div>
@@ -21,9 +21,9 @@ $students = [
     ['id'=>'STU-014','name'=>'Leo Martin',  'email'=>'leo@example.com'],
 ];
 @endphp
-<div class="card" style="overflow:hidden;">
-    <div style="padding:14px 20px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between;">
-        <div style="font-size:13px;font-weight:700;color:#1e1b4b;">5 students found</div>
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+    <div class="px-5 py-3.5 border-b border-gray-100 flex items-center justify-between">
+        <div class="text-sm font-bold text-slate-800">5 students found</div>
         <button class="btn btn-primary btn-sm">✅ Enroll All Selected</button>
     </div>
     <table>
@@ -31,11 +31,11 @@ $students = [
         <tbody>
         @foreach($students as $s)
         <tr>
-            <td><input type="checkbox" checked></td>
-            <td style="font-weight:700;color:#6366f1;">{{$s['id']}}</td>
-            <td style="font-weight:600;">{{$s['name']}}</td>
-            <td style="color:#64748b;">{{$s['email']}}</td>
-            <td><span style="padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;background:#fef3c7;color:#92400e;">Not Enrolled</span></td>
+            <td class="px-5 py-3"><input type="checkbox" checked></td>
+            <td class="px-5 py-3 font-bold text-blue-600">{{$s['id']}}</td>
+            <td class="px-5 py-3 font-semibold">{{$s['name']}}</td>
+            <td class="px-5 py-3 text-gray-500 text-sm">{{$s['email']}}</td>
+            <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">Not Enrolled</span></td>
         </tr>
         @endforeach
         </tbody>
