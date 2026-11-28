@@ -36,7 +36,7 @@
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Net</th><th class="text-left px-5 py-3 font-medium text-gray-600">Paid</th><th class="text-left px-5 py-3 font-medium text-gray-600">Due</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
+            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Net</th><th class="text-left px-5 py-3 font-medium text-gray-600">Paid</th><th class="text-left px-5 py-3 font-medium text-gray-600">Due</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($assignments as $a)
                 <tr class="hover:bg-gray-50">
@@ -46,19 +46,15 @@
                     <td class="px-5 py-3 font-medium text-gray-900">{{ number_format($a->net_amount,2) }}</td>
                     <td class="px-5 py-3 text-green-700">{{ number_format($a->paid_amount,2) }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $a->due_date?->format('d M Y') ?? '—' }}</td>
-                    <td class="px-5 py-3">
-                        @php $sc=['pending'=>'bg-yellow-100 text-yellow-700','partial'=>'bg-blue-100 text-blue-700','paid'=>'bg-green-100 text-green-700','waived'=>'bg-gray-100 text-gray-600']; @endphp
-                        <span class="px-2 py-0.5 rounded-full text-xs {{ $sc[$a->status]??'bg-gray-100 text-gray-600' }}">{{ ucfirst($a->status) }}</span>
-                    </td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$a" /></td><td class="px-5 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$a" hide-label /></td><td class="row-action-cell px-5 py-3 text-right">
                         @if(in_array($a->status,['pending','partial']))
-                        <div class="flex items-center justify-end gap-1">
+                        <div class="row-actions">
                             @access('payments.create')
-                            <a href="{{ route('payments.create', ['assignment' => $a->id]) }}" class="px-2 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">Collect</a>
+                            <x-row-action icon="payment" label="Collect" show-label href="{{ route('payments.create', ['assignment' => $a->id]) }}" />
                             @endaccess
                             @access('fee-assignments.waive')
                             <form data-confirm="Waive this fee?" method="POST" action="{{ route('fee-assignments.waive', $a) }}">@csrf
-                                <button type="submit" class="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs hover:bg-gray-200">Waive</button>
+                                <x-row-action icon="payment" label="Waive" show-label type="submit" />
                             </form>
                             @endaccess
                         </div>
@@ -66,7 +62,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="9" class="px-5 py-12 text-center text-gray-400">No fee assignments. @access('fee-assignments.create')
+                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No fee assignments. @access('fee-assignments.create')
 <a href="{{ route('fee-assignments.create') }}" class="text-blue-600">Assign one →</a>
 @endaccess</td></tr>
                 @endforelse

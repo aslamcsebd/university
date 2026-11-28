@@ -14,7 +14,7 @@ class StudyContentController extends Controller
     {
         $contents = StudyContent::with(['contentType', 'sessionCourse', 'uploader'])
             ->when($request->type, fn($q) => $q->where('content_type_id', $request->type))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $types   = ContentType::orderBy('name')->get();
         $courses = SessionCourse::with(['course', 'semester'])->latest()->get();
         return view('study.content-list', compact('contents', 'types', 'courses'));
@@ -53,7 +53,7 @@ class StudyContentController extends Controller
     {
         $contents = StudyContent::with(['contentType', 'sessionCourse'])
             ->where('is_published', true)
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('study.downloads', compact('contents'));
     }
 }

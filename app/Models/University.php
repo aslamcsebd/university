@@ -29,8 +29,8 @@ class University extends ApplicationModel
         return asset('images/default-logo.png');
     }
 
-    public static function current(): ?self
+    public static function current(array $columns = ['*']): ?self
     {
-        return static::first();
+        return static::first($columns);
     }
 }

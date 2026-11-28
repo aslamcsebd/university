@@ -36,18 +36,15 @@
                     <input type="number" name="max_students" value="{{ old('max_students', $batch->max_students) }}" min="0" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
             </div>
-            <div class="flex items-center gap-2">
-                <input type="checkbox" name="is_active" value="1" {{ old('is_active', $batch->is_active) ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600">
-                <label class="text-sm text-gray-700">Active</label>
-            </div>
+            <input type="hidden" name="is_active" value="{{ old('is_active', $batch->is_active) ? 1 : 0 }}">
             <div class="flex gap-3 pt-2 border-t border-gray-100">
-                <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Update Batch</button>
                 @access('batches.index')
                 <a href="{{ route('batches.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
                 @endaccess
+                <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Update Batch</button>
             </div>
         </form>
-                @endaccess
+        @endaccess
 
         {{-- Sections --}}
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -64,10 +61,10 @@
                     <tr class="hover:bg-gray-50">
                         <td class="px-5 py-2 font-medium text-gray-900">Section {{ $section->name }}</td>
                         <td class="px-5 py-2 text-gray-500">{{ $section->capacity ?? 'Unlimited' }}</td>
-                        <td class="px-5 py-2 text-right">
+                        <td class="row-action-cell px-5 py-2 text-right">
                             @access('batches.sections.destroy')
                             <form method="POST" action="{{ route('batches.sections.destroy', [$batch, $section]) }}" data-confirm="Remove this section?">@csrf @method('DELETE')
-                                <button type="submit" class="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                                <x-row-action icon="delete" label="Delete" type="submit" />
                             </form>
                             @endaccess
                         </td>

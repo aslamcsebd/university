@@ -21,7 +21,7 @@ class PayrollController extends Controller
 
         if ($request->filled('status')) { $query->where('status', $request->status); }
 
-        $payrolls = $query->paginate(20)->withQueryString();
+        $payrolls = $query->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $months   = range(1, 12);
         $years    = range(now()->year - 2, now()->year + 1);
 

@@ -13,7 +13,7 @@ $marksheets = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Student ID</th><th>Name</th><th>Course</th><th>Semester</th><th>GPA</th><th>Grade</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Student ID</th><th>Name</th><th>Course</th><th>Semester</th><th>GPA</th><th>Grade</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($marksheets as $m)
         <tr>
@@ -24,7 +24,7 @@ $marksheets = [
             <td class="font-bold text-blue-600">{{$m['gpa']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">{{$m['grade']}}</span></td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $m['status']==='Published' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700' }}">{{$m['status']}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold">Print</a></td>
+            <td class="row-action-cell"><x-row-action icon="print" label="Print" show-label href="#" /></td>
         </tr>
         @endforeach
         </tbody>

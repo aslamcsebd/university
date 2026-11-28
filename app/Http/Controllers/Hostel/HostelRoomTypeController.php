@@ -10,7 +10,7 @@ class HostelRoomTypeController extends Controller
 {
     public function index()
     {
-        $types = HostelRoomType::withCount('rooms')->orderBy('name')->paginate(20)->withQueryString();
+        $types = HostelRoomType::withCount('rooms')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('facilities.room-types', compact('types'));
     }
 

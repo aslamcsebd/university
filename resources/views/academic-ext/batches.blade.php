@@ -16,7 +16,7 @@ $batches = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>#</th><th>Batch Name</th><th>Program</th><th>Start</th><th>End</th><th>Students</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Batch Code</th><th>Batch Name</th><th>Program</th><th>Start</th><th>End</th><th>Students</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($batches as $b)
         @php $colors=['Active'=>'bg-green-100 text-green-700','Upcoming'=>'bg-blue-100 text-blue-700','Graduating'=>'bg-amber-100 text-amber-700']; @endphp
@@ -28,7 +28,7 @@ $batches = [
             <td class="text-gray-500">{{$b['end']}}</td>
             <td class="text-center font-bold text-gray-900">{{$b['students']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $colors[$b['status']] ?? 'bg-gray-100 text-gray-600' }}">{{$b['status']}}</span></td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

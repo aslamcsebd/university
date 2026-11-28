@@ -19,8 +19,8 @@ class ExamScheduleController extends Controller
 
         $schedules = ExamSchedule::with(['sessionCourse.course', 'sessionCourse.section', 'room'])
             ->whereHas('sessionCourse', fn($q) => $semester ? $q->where('semester_id', $semester->id) : $q)
-            ->orderBy('date')->orderBy('start_time')
-            ->paginate(20)->withQueryString();
+            ->orderByDesc('date')->orderByDesc('start_time')->orderByDesc('id')
+            ->paginate($this->adminRowsPerPage())->withQueryString();
 
         $semesters = Semester::with('academicSession')->orderByDesc('created_at')->get();
         return view('schedules.exams', compact('schedules', 'semesters', 'semester'));

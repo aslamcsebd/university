@@ -15,7 +15,7 @@ class FeeController extends Controller
     // Fee Types
     public function typesIndex()
     {
-        $feeTypes = FeeType::withCount('assignments')->latest()->orderBy('name')->paginate(20)->withQueryString();
+        $feeTypes = FeeType::withCount('assignments')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('finance.fee-types', compact('feeTypes'));
     }
 
@@ -52,7 +52,7 @@ class FeeController extends Controller
     // Fee Assignments
     public function assignmentsIndex(Request $request)
     {
-        $query = FeeAssignment::with(['student', 'feeType', 'semester'])->latest();
+        $query = FeeAssignment::with(['student', 'feeType', 'semester'])->latest()->orderByDesc('id');
         if ($request->filled('status'))   { $query->where('status', $request->status); }
         if ($request->filled('fee_type')) { $query->where('fee_type_id', $request->fee_type); }
         if ($request->filled('search'))   {
@@ -60,7 +60,7 @@ class FeeController extends Controller
                 ->orWhere('last_name','like','%'.$request->search.'%')
                 ->orWhere('student_id','like','%'.$request->search.'%'));
         }
-        $assignments = $query->paginate(20)->withQueryString();
+        $assignments = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $feeTypes    = FeeType::where('is_active', true)->get();
         return view('finance.assignments', compact('assignments', 'feeTypes'));
     }
@@ -121,8 +121,8 @@ class FeeController extends Controller
         $assignments = FeeAssignment::with(['student', 'feeType'])
             ->whereIn('status', ['pending', 'partial'])
             ->where('due_date', '<', now())
-            ->orderBy('due_date')
-            ->paginate(20)->withQueryString();
+            ->orderByDesc('due_date')->orderByDesc('id')
+            ->paginate($this->adminRowsPerPage())->withQueryString();
         return view('finance.due', compact('assignments'));
     }
 }

@@ -29,7 +29,7 @@ class LeaveController extends Controller
             return PersonOptions::search($request, $people, $prefix.'.store');
         }
         $query = LeaveApplication::with(['applicant', 'leaveType'])
-            ->where('applicant_type', $studentLeave ? 'student' : 'staff')->latest();
+            ->where('applicant_type', $studentLeave ? 'student' : 'staff')->latest()->orderByDesc('id');
 
         if ($request->filled('status')) {
             $query->where('status', $request->status);
@@ -38,7 +38,7 @@ class LeaveController extends Controller
             $query->where('leave_type_id', $request->leave_type);
         }
 
-        $applications = $query->paginate(20)->withQueryString();
+        $applications = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $leaveTypes = LeaveType::where('is_active', true)->orderBy('name')->get();
         $applicantOptions = collect();
         if (PermissionCatalog::canVisit($request->user(), $prefix.'.store')) {

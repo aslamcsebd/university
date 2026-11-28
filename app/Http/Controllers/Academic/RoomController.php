@@ -12,10 +12,10 @@ class RoomController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Room::with(['building.campus', 'roomType'])->latest();
+        $query = Room::with(['building.campus', 'roomType'])->latest()->orderByDesc('id');
         if ($request->filled('search'))   { $query->where('name', 'like', '%'.$request->search.'%'); }
         if ($request->filled('building')) { $query->where('building_id', $request->building); }
-        $rooms     = $query->paginate(20)->withQueryString();
+        $rooms     = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $buildings = Building::with('campus')->where('is_active', true)->orderBy('name')->get();
         $roomTypes = RoomType::orderBy('name')->get();
         return view('academic.rooms.index', compact('rooms', 'buildings', 'roomTypes'));

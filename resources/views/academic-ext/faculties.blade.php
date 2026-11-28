@@ -36,8 +36,8 @@ $faculties = [
     </div>
     <div class="text-sm text-gray-500">Dean: <span class="font-semibold text-gray-900">{{$f['dean']}}</span></div>
     <div class="flex gap-4 mt-3">
-        <a href="#" class="text-xs text-blue-600 font-semibold">Edit</a>
-        <a href="#" class="text-xs text-red-500 font-semibold">Delete</a>
+        <x-row-action icon="edit" label="Edit" href="#" />
+        <x-row-action icon="delete" label="Delete" href="#" />
     </div>
 </div>
 @endforeach

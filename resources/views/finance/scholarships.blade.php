@@ -18,10 +18,10 @@
                         <td class="px-5 py-2"><span class="px-2 py-0.5 bg-purple-100 text-purple-700 rounded-full text-xs">{{ ucfirst(str_replace('_',' ',$s->type)) }}</span></td>
                         <td class="px-5 py-2 text-gray-700">{{ $s->value_type=='percentage' ? $s->value.'%' : number_format($s->value,2) }}</td>
                         <td class="px-5 py-2 text-gray-500">{{ $s->applications_count }}</td>
-                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$s" /></td><td class="px-5 py-2 text-right">
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$s" /></td><td class="row-action-cell px-5 py-2 text-right">
                             @access('scholarships.destroy')
                             <form method="POST" action="{{ route('scholarships.destroy', $s) }}" data-confirm="Delete?">@csrf @method('DELETE')
-                                <button type="submit" class="p-1.5 text-gray-400 hover:text-red-600 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                                <x-row-action icon="delete" label="Delete" type="submit" />
                             </form>
                             @endaccess
                         </td>
@@ -62,7 +62,6 @@
                     <div><label class="block text-xs font-medium text-gray-700 mb-1">Start Date</label><input type="date" name="application_start" class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                     <div><label class="block text-xs font-medium text-gray-700 mb-1">End Date</label><input type="date" name="application_end" class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                 </div>
-                <div class="flex items-center gap-2"><input type="checkbox" name="is_active" value="1" checked class="rounded border-gray-300 text-blue-600"><label class="text-sm text-gray-700">Active</label></div>
                 <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Create Scholarship</button>
             </form>
         </div>

@@ -19,7 +19,7 @@ class UserController extends Controller
 {
     public function index(Request $request)
     {
-        $query = User::visibleTo($request->user())->with(['roles' => fn ($query) => $query->visibleTo($request->user())])->latest();
+        $query = User::visibleTo($request->user())->with(['roles' => fn ($query) => $query->visibleTo($request->user())])->latest()->orderByDesc('id');
         if ($request->filled('search')) {
             $query->where(fn ($query) => $query->where('name', 'like', '%'.$request->search.'%')->orWhere('email', 'like', '%'.$request->search.'%'));
         }
@@ -29,7 +29,7 @@ class UserController extends Controller
         if ($request->filled('status')) {
             $query->where('is_active', $request->status === 'active');
         }
-        $users = $query->paginate(20)->withQueryString();
+        $users = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $roles = Role::visibleTo($request->user())->orderBy('name')->get();
 
         return view('users.index', compact('users', 'roles'));
@@ -72,7 +72,7 @@ class UserController extends Controller
         $effectivePermissions = $user->isSuperAdmin() ? Permission::with('category')->orderBy('name')->get() : $user->getAllPermissions();
         $grantablePermissions = Permission::with('category')->orderBy('name')->get()
             ->filter(fn ($permission) => app(AccessManagement::class)->canGrant($request->user(), [$permission->name]));
-        $loginAudits = $user->loginAudits()->latest()->take(10)->get();
+        $loginAudits = $user->loginAudits()->latest()->orderByDesc('id')->take(10)->get();
 
         return view('users.show', compact('user', 'loginAudits', 'effectivePermissions', 'grantablePermissions'));
     }

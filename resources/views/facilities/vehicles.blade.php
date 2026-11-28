@@ -24,7 +24,7 @@
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Capacity</th>
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Driver</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                    <th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                    <th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -38,13 +38,12 @@
                     <td class="px-4 py-3 text-center font-bold text-gray-700">{{ $vehicle->capacity }}</td>
                     <td class="px-4 py-3 text-gray-600">{{ $vehicle->driver ? $vehicle->driver->first_name . ' ' . $vehicle->driver->last_name : '—' }}</td>
                     <td class="px-4 py-3 text-center"><x-record-status-switch :record="$vehicle" /></td>
-                    <td class="px-4 py-3 text-right">
-                        <div class="flex justify-end gap-2">
-                            <button onclick='openEditVehicle({{ json_encode($vehicle) }})'
-                                    class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
+                    <td class="row-action-cell px-4 py-3 text-right">
+                        <div class="row-actions">
+                            <x-row-action icon="edit" label="Edit" onclick='openEditVehicle({{ json_encode($vehicle) }})' />
                             <form method="POST" action="{{ route('vehicles.destroy', $vehicle) }}" data-confirm="Delete vehicle?">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Delete</button>
+                                <x-row-action icon="delete" label="Delete" type="submit" />
                             </form>
                         </div>
                     </td>

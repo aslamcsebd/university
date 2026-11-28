@@ -6,7 +6,7 @@
         @endaccess
         <h1 class="text-2xl font-bold text-gray-900">Staff Profile</h1>
         @access('staff.edit')
-        <a href="{{ route('staff.edit', $staff) }}" class="ml-auto px-4 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">Edit</a>
+        <x-row-action icon="edit" label="Edit staff member" show-label class="ml-auto" href="{{ route('staff.edit', $staff) }}" />
         @endaccess
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">

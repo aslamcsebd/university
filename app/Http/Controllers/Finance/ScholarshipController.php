@@ -16,7 +16,7 @@ class ScholarshipController extends Controller
 {
     public function index()
     {
-        $scholarships = Scholarship::withCount('applications')->orderBy('name')->paginate(20)->withQueryString();
+        $scholarships = Scholarship::withCount('applications')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('finance.scholarships', compact('scholarships'));
     }
 
@@ -43,10 +43,10 @@ class ScholarshipController extends Controller
         if ($request->has('person_options')) {
             return PersonOptions::search($request, $activeStudents, 'scholarships.apply');
         }
-        $query = ScholarshipApplication::with(['scholarship', 'student', 'semester'])->latest();
+        $query = ScholarshipApplication::with(['scholarship', 'student', 'semester'])->latest()->orderByDesc('id');
         if ($request->filled('status'))      { $query->where('status', $request->status); }
         if ($request->filled('scholarship')) { $query->where('scholarship_id', $request->scholarship); }
-        $applications = $query->paginate(20)->withQueryString();
+        $applications = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $scholarships = Scholarship::where('is_active', true)->get();
         $studentOptions = $semesters = collect();
         if (PermissionCatalog::canVisit($request->user(), 'scholarships.apply')) {

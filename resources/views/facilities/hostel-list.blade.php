@@ -39,12 +39,11 @@
                     <div class="text-xs text-gray-500">Warden</div>
                 </div>
             </div>
-            <div class="flex gap-2">
-                <button onclick='openEditHostel({{ json_encode($hostel) }})'
-                        class="flex-1 px-3 py-1.5 border border-gray-300 rounded-lg text-xs text-gray-600 hover:bg-gray-50">Edit</button>
+            <div class="row-actions">
+                <x-row-action icon="edit" label="Edit hostel" onclick='openEditHostel({{ json_encode($hostel) }})' />
                 <form method="POST" action="{{ route('hostels.destroy', $hostel) }}" data-confirm="Delete hostel?">
                     @csrf @method('DELETE')
-                    <button type="submit" class="px-3 py-1.5 border border-red-200 text-red-500 rounded-lg text-xs hover:bg-red-50">Delete</button>
+                    <x-row-action icon="delete" label="Delete hostel" type="submit" />
                 </form>
             </div>
         </div>

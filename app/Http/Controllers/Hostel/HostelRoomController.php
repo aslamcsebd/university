@@ -16,7 +16,7 @@ class HostelRoomController extends Controller
         if ($request->filled('hostel')) {
             $query->where('hostel_id', $request->hostel);
         }
-        $rooms    = $query->orderBy('room_number')->paginate(20)->withQueryString();
+        $rooms    = $query->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $hostels  = Hostel::where('is_active', true)->orderBy('name')->get();
         $types    = HostelRoomType::orderBy('name')->get();
         return view('facilities.hostel-rooms', compact('rooms', 'hostels', 'types'));

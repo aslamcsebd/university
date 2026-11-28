@@ -14,7 +14,7 @@ class TranscriptController extends Controller
 {
     public function index()
     {
-        $documents = DocumentGeneration::with(['student', 'semester'])->latest('generated_at')->paginate(20)->withQueryString();
+        $documents = DocumentGeneration::with(['student', 'semester'])->latest('generated_at')->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $students  = Student::active()->orderBy('first_name')->get();
         $semesters = Semester::with('academicSession')->orderByDesc('created_at')->get();
         return view('transcripts.index', compact('documents', 'students', 'semesters'));

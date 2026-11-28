@@ -19,7 +19,7 @@
                     <x-record-status-switch :record="$slider" />
                     @access('frontweb.sliders.destroy')
                     <form method="POST" action="{{ route('frontweb.sliders.destroy', $slider) }}" data-confirm="Delete?">@csrf @method('DELETE')
-                        <button type="submit" class="p-1 text-gray-400 hover:text-red-600 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                        <x-row-action icon="delete" label="Delete slider" type="submit" />
                     </form>
                     @endaccess
                 </div>
@@ -40,7 +40,6 @@
                     <div><label class="block text-xs font-medium text-gray-700 mb-1">Button Text</label><input type="text" name="cta_text" placeholder="Learn More" class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                     <div><label class="block text-xs font-medium text-gray-700 mb-1">Button Link</label><input type="text" name="cta_link" placeholder="/apply" class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                 </div>
-                <div class="flex items-center gap-2"><input type="checkbox" name="is_active" value="1" checked class="rounded border-gray-300 text-blue-600"><label class="text-sm text-gray-700">Active</label></div>
                 <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Add Slider</button>
             </form>
         </div>

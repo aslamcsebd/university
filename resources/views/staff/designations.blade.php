@@ -8,18 +8,17 @@
 <div class="grid grid-cols-3 gap-5" style="grid-template-columns:2fr 1fr">
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>#</th><th>Designation</th><th>Department</th><th>Level</th><th>Staff Count</th><th>Action</th></tr></thead>
+        <thead><tr><th>Designation</th><th>Department</th><th>Level</th><th>Staff Count</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach([['1','Professor','Academic','Senior',6],['2','Associate Professor','Academic','Mid',5],['3','Lecturer','Academic','Junior',8],['4','Lab Instructor','Academic','Junior',3],['5','Admin Officer','Administration','Mid',2]] as $d)
         <tr>
-            <td class="text-gray-400">{{$d[0]}}</td>
             <td class="font-semibold">{{$d[1]}}</td>
             <td class="text-gray-500">{{$d[2]}}</td>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $d[3]==='Senior' ? 'bg-blue-50 text-blue-600' : ($d[3]==='Mid' ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800') }}">{{$d[3]}}</span></td>
             <td class="text-center font-bold">{{$d[4]}}</td>
-            <td class="flex gap-2">
-                <a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Edit</a>
-                <a href="#" class="text-xs text-red-500 font-semibold hover:underline">Delete</a>
+            <td class="row-action-cell flex gap-2">
+                <x-row-action icon="edit" label="Edit" href="#" />
+                <x-row-action icon="delete" label="Delete" href="#" />
             </td>
         </tr>
         @endforeach

@@ -10,7 +10,7 @@ class ContentTypeController extends Controller
 {
     public function index()
     {
-        $types = ContentType::withCount('contents')->orderBy('name')->get();
+        $types = ContentType::withCount('contents')->latest()->orderByDesc('id')->get();
         return view('study.content-types', compact('types'));
     }
 

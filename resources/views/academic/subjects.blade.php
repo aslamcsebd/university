@@ -30,18 +30,17 @@ $typeClasses=['Lecture'=>'bg-blue-100 text-blue-700','Lab'=>'bg-amber-100 text-a
         </div>
     </div>
     <table>
-        <thead><tr><th>#</th><th>Course</th><th>Code</th><th>Subject Name</th><th>Type</th><th>Credits</th><th>Status</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Course</th><th>Code</th><th>Subject Name</th><th>Type</th><th>Credits</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($subjects as $s)
         <tr>
-            <td class="text-gray-400 text-xs">{{$s['id']}}</td>
             <td class="text-gray-500 text-xs">{{$s['course']}}</td>
             <td class="font-mono text-xs font-bold text-blue-600">{{$s['code']}}</td>
             <td class="font-semibold text-gray-900 text-sm">{{$s['name']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $typeClasses[$s['type']] ?? 'bg-gray-100 text-gray-600' }}">{{$s['type']}}</span></td>
             <td class="text-center font-bold text-gray-900">{{$s['credits']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $s['status']==='Active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500' }}">{{$s['status']}}</span></td>
-            <td><div class="flex gap-2"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-edit')">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" onclick="openModal('modal-edit')" /><x-row-action icon="delete" label="Delete" type="submit" /></div></td>
         </tr>
         @endforeach
         </tbody>

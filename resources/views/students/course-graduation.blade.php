@@ -21,7 +21,7 @@ $students = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th><input type="checkbox"></th><th>ID</th><th>Name</th><th>Course</th><th>Batch</th><th>CGPA</th><th>Credits</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th><input type="checkbox"></th><th>ID</th><th>Name</th><th>Course</th><th>Batch</th><th>CGPA</th><th>Credits</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($students as $s)
         <tr>
@@ -39,7 +39,7 @@ $students = [
                     <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-700">{{$s['status']}}</span>
                 @endif
             </td>
-            <td class="px-5 py-3"><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Process</a></td>
+            <td class="row-action-cell px-5 py-3"><x-row-action icon="approve" label="Process" show-label href="#" /></td>
         </tr>
         @endforeach
         </tbody>

@@ -16,7 +16,7 @@ $assignments = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Title</th><th>Subject</th><th>Due Date</th><th>Submissions</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Title</th><th>Subject</th><th>Due Date</th><th>Submissions</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($assignments as $a)
         @php $pct = round($a['submitted']/$a['total']*100); @endphp
@@ -32,7 +32,7 @@ $assignments = [
                 <div class="h-1.5 bg-gray-100 rounded-full w-24 overflow-hidden"><div class="h-full bg-blue-500 rounded-full" style="width:{{$pct}}%"></div></div>
             </td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $a['status']==='Active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">{{$a['status']}}</span></td>
-            <td><div class="flex gap-2"><a href="#" class="btn btn-secondary btn-sm">View</a><a href="#" class="btn btn-primary btn-sm">Edit</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="view" label="View" href="#" /><x-row-action icon="edit" label="Edit" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

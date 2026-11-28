@@ -31,7 +31,7 @@ $files = [
         </div>
         <div class="text-xs text-gray-400 mt-0.5">{{$f['date']}}</div>
     </div>
-    <a href="#" class="text-xs font-bold text-blue-600 whitespace-nowrap">⬇ Download</a>
+    <x-row-action icon="download" label="Download" show-label href="#" />
 </div>
 @endforeach
 </div>

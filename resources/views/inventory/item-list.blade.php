@@ -43,7 +43,7 @@
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Qty</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Unit</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Type</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -65,13 +65,12 @@
                             {{ $item->is_consumable ? 'Consumable' : 'Non-consumable' }}
                         </span>
                     </td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$item" /></td><td class="px-4 py-3 text-right">
-                        <div class="flex justify-end gap-2">
-                            <button onclick='openEditItem({{ json_encode($item) }})'
-                                    class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$item" /></td><td class="row-action-cell px-4 py-3 text-right">
+                        <div class="row-actions">
+                            <x-row-action icon="edit" label="Edit" onclick='openEditItem({{ json_encode($item) }})' />
                             <form method="POST" action="{{ route('items.destroy', $item) }}" data-confirm="Delete item?">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Delete</button>
+                                <x-row-action icon="delete" label="Delete" type="submit" />
                             </form>
                         </div>
                     </td>

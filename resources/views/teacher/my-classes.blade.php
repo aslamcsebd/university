@@ -12,7 +12,7 @@ $classes = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Subject</th><th>Batch</th><th>Section</th><th>Students</th><th>Schedule</th><th>Room</th><th>Avg Attendance</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Subject</th><th>Batch</th><th>Section</th><th>Students</th><th>Schedule</th><th>Room</th><th>Avg Attendance</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($classes as $c)
         @php $attColor=$c['att']>=85?'text-green-600':($c['att']>=75?'text-amber-500':'text-red-500'); @endphp
@@ -32,10 +32,10 @@ $classes = [
             <td class="text-gray-500 text-xs">{{$c['schedule']}}</td>
             <td class="text-gray-500 text-xs">{{$c['room']}}</td>
             <td class="font-bold {{ $attColor }}">{{$c['att']}}%</td>
-            <td>
-                <div class="flex gap-2">
-                    <a href="/teacher/attendance" class="btn btn-primary btn-sm">Attendance</a>
-                    <a href="/teacher/mark-entry" class="btn btn-secondary btn-sm">Marks</a>
+            <td class="row-action-cell">
+                <div class="row-actions">
+                    <x-row-action icon="view" label="Attendance" show-label href="/teacher/attendance" />
+                    <x-row-action icon="view" label="Marks" show-label href="/teacher/mark-entry" />
                 </div>
             </td>
         </tr>

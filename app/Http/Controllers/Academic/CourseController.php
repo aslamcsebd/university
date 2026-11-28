@@ -12,11 +12,11 @@ class CourseController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Course::with('department')->withCount('subjects')->latest();
+        $query = Course::with('department')->withCount('subjects')->latest()->orderByDesc('id');
         if ($request->filled('search'))     { $query->where(function($q) use ($request) { $q->where('name', 'like', '%'.$request->search.'%')->orWhere('code', 'like', '%'.$request->search.'%'); }); }
         if ($request->filled('department')) { $query->where('department_id', $request->department); }
         if ($request->filled('type'))       { $query->where('type', $request->type); }
-        $courses     = $query->paginate(20)->withQueryString();
+        $courses     = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $departments = Department::where('is_active', true)->orderBy('name')->get();
         $types       = ['core', 'elective', 'lab', 'thesis', 'other'];
         return view('academic.courses.index', compact('courses', 'departments', 'types'));
@@ -47,7 +47,7 @@ class CourseController extends Controller
 
     public function show(Course $course)
     {
-        $course->load(['department', 'subjects', 'prerequisites']);
+        $course->load(['department', 'subjects' => fn ($subjects) => $subjects->latest()->orderByDesc('id'), 'prerequisites']);
         return view('academic.courses.show', compact('course'));
     }
 

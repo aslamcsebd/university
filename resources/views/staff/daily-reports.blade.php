@@ -21,7 +21,7 @@ $days = [
         <button class="btn btn-primary">Filter</button>
     </div>
     <table>
-        <thead><tr><th>Date</th><th class="text-center">Total</th><th class="text-center">Present</th><th class="text-center">Absent</th><th class="text-center">Late</th><th class="text-center">Leave</th><th>Attendance %</th><th>Action</th></tr></thead>
+        <thead><tr><th>Date</th><th class="text-center">Total</th><th class="text-center">Present</th><th class="text-center">Absent</th><th class="text-center">Late</th><th class="text-center">Leave</th><th>Attendance %</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($days as $d)
         @php $pct=round($d['present']/$d['total']*100); @endphp
@@ -38,7 +38,7 @@ $days = [
                     <span class="text-xs font-bold text-green-600">{{$pct}}%</span>
                 </div>
             </td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">View</a></td>
+            <td class="row-action-cell"><x-row-action icon="view" label="View" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

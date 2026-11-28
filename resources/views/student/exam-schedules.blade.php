@@ -55,12 +55,11 @@ $exams = [
     <div class="px-5 py-3 border-b border-gray-200"><span class="font-semibold text-gray-900 text-sm">📋 Full Exam Schedule</span></div>
     <div class="overflow-x-auto">
         <table>
-            <thead><tr><th>#</th><th>Subject</th><th>Type</th><th>Date</th><th>Day</th><th>Time</th><th>Duration</th><th>Room</th><th>Seat</th><th>Status</th></tr></thead>
+            <thead><tr><th>Subject</th><th>Type</th><th>Date</th><th>Day</th><th>Time</th><th>Duration</th><th>Room</th><th>Seat</th><th>Status</th></tr></thead>
             <tbody>
-            @foreach($exams as $i => $exam)
+            @foreach(array_reverse($exams) as $exam)
             @php $statusColors=['Upcoming'=>'bg-blue-100 text-blue-700','Scheduled'=>'bg-gray-100 text-gray-600','Completed'=>'bg-green-100 text-green-700']; @endphp
             <tr>
-                <td class="text-gray-400 text-xs">{{$i+1}}</td>
                 <td>
                     <div class="flex items-center gap-2">
                         <div class="w-7 h-7 rounded-lg bg-indigo-50 flex items-center justify-center text-xs font-bold text-indigo-600">{{substr($exam['code'],0,2)}}</div>

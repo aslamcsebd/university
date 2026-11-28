@@ -11,33 +11,30 @@
             <table class="w-full text-sm">
                 <thead class="bg-gray-50 border-b border-gray-200">
                     <tr>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">#</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Name</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Description</th>
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Items</th>
-                        <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                        <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($categories as $cat)
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-3 text-gray-400">{{ $loop->iteration }}</td>
                         <td class="px-4 py-3 font-semibold text-gray-900">{{ $cat->name }}</td>
                         <td class="px-4 py-3 text-gray-500 text-xs">{{ $cat->description ?? '—' }}</td>
                         <td class="px-4 py-3 text-center font-bold text-indigo-600">{{ $cat->items_count }}</td>
-                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$cat" /></td><td class="px-4 py-3 text-right">
-                            <div class="flex justify-end gap-2">
-                                <button onclick="openEdit({{ $cat->id }}, '{{ addslashes($cat->name) }}', '{{ addslashes($cat->description) }}')"
-                                        class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$cat" /></td><td class="row-action-cell px-4 py-3 text-right">
+                            <div class="row-actions">
+                                <x-row-action icon="edit" label="Edit" onclick="openEdit({{ $cat->id }}, '{{ addslashes($cat->name) }}', '{{ addslashes($cat->description) }}')" />
                                 <form method="POST" action="{{ route('item-categories.destroy', $cat) }}" data-confirm="Delete?">
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Delete</button>
+                                    <x-row-action icon="delete" label="Delete" type="submit" />
                                 </form>
                             </div>
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No categories yet.</td></tr>
+                    <tr><td colspan="5" class="px-4 py-8 text-center text-gray-400">No categories yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

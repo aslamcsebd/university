@@ -3,7 +3,7 @@
 
     @push('styles')
         <style>
-            .rw-page { --rw-blue: #2563eb; --rw-border: #e5e7eb; --rw-muted: #64748b; color: #0f172a; }
+            .rw-page { --rw-blue: var(--admin-accent); --rw-border: var(--admin-border); --rw-muted: var(--admin-muted); color: var(--admin-ink); }
             .rw-page [x-cloak] { display: none !important; }
             .rw-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
             .rw-eyebrow { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; color: var(--rw-muted); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
@@ -27,7 +27,7 @@
             .rw-input::placeholder { color: #94a3b8; }
             .rw-input:focus { outline: none; border-color: #93b4ff; box-shadow: 0 0 0 3px #2563eb12; }
             .rw-create-button { display: flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; border: 0; border-radius: 5px; background: var(--rw-blue); padding: 0 11px; color: white; font-size: 12px; font-weight: 600; }
-            .rw-create-button:hover { background: #1d4ed8; }
+            .rw-create-button:hover { background: var(--admin-accent-hover); }
             .rw-error { margin: 8px 0 0; font-size: 11px; color: #dc2626; }
             .rw-search-wrap { position: relative; }
             .rw-search-wrap > svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #94a3b8; pointer-events: none; }

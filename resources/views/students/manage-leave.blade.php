@@ -22,7 +22,7 @@ $leaves = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Student</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Student</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($leaves as $l)
         <tr>
@@ -41,7 +41,7 @@ $leaves = [
                     <span class="px-2 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-700">{{$l['status']}}</span>
                 @endif
             </td>
-            <td class="px-5 py-3"><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">View</a></td>
+            <td class="row-action-cell px-5 py-3"><x-row-action icon="view" label="View" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

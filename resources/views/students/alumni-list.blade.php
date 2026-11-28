@@ -14,7 +14,7 @@
     <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white">
         <table class="w-full text-left text-sm text-gray-700">
             <thead class="bg-gray-50">
-                <tr><th class="px-4 py-3">Student ID</th><th class="px-4 py-3">Name</th><th class="px-4 py-3">Program</th><th class="px-4 py-3">Batch</th><th class="px-4 py-3">Enrollment status</th><th class="px-4 py-3">Active</th></tr>
+                <tr><th class="px-4 py-3">Student ID</th><th class="px-4 py-3">Name</th><th class="px-4 py-3">Program</th><th class="px-4 py-3">Batch</th><th class="px-4 py-3">Status</th></tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($students as $student)
@@ -29,11 +29,10 @@
                         </td>
                         <td class="px-4 py-3">{{ $student->program?->name ?? '—' }}</td>
                         <td class="px-4 py-3">{{ $student->batch?->name ?? '—' }}</td>
-                        <td class="px-4 py-3">{{ ucfirst($student->status) }}</td>
-                        <td class="px-4 py-3"><x-record-status-switch :record="$student" /></td>
+                        <td class="px-4 py-3"><x-record-status-switch :record="$student" hide-label /></td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="px-4 py-8 text-center text-gray-500">No alumni found.</td></tr>
+                    <tr><td colspan="5" class="px-4 py-8 text-center text-gray-500">No alumni found.</td></tr>
                 @endforelse
             </tbody>
         </table>

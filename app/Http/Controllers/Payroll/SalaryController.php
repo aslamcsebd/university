@@ -22,7 +22,7 @@ class SalaryController extends Controller
             });
         }
 
-        $staff = $query->paginate(20)->withQueryString();
+        $staff = $query->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('payroll.salary.index', compact('staff'));
     }
 

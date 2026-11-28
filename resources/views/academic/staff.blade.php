@@ -65,7 +65,7 @@ $staff = [
                 <th>Organisation</th>
                 <th>Manager</th>
                 <th>Status</th>
-                <th>Actions</th>
+                <th class="row-action-heading">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -87,10 +87,10 @@ $staff = [
                 <td>
                     <span class="badge {{ $s['status']==='Active' ? 'badge-green' : 'badge-red' }}">{{ $s['status'] }}</span>
                 </td>
-                <td>
-                    <div class="flex gap-1.5">
-                        <button class="btn btn-secondary btn-sm" onclick="openModal('modal-edit')">Edit</button>
-                        <button class="btn btn-danger btn-sm">Remove</button>
+                <td class="row-action-cell">
+                    <div class="row-actions">
+                        <x-row-action icon="edit" label="Edit" onclick="openModal('modal-edit')" />
+                        <x-row-action icon="delete" label="Remove" type="submit" />
                     </div>
                 </td>
             </tr>

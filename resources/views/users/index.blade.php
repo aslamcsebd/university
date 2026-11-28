@@ -57,7 +57,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Last Login</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Joined</th>
-                    <th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
+                    <th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -86,18 +86,14 @@
                         {{ $user->last_login_at ? $user->last_login_at->diffForHumans() : 'Never' }}
                     </td>
                     <td class="px-5 py-3 text-gray-500">{{ $user->created_at->format('d M Y') }}</td>
-                    <td class="px-5 py-3">
-                        <div class="flex items-center justify-end gap-1">
+                    <td class="row-action-cell px-5 py-3">
+                        <div class="row-actions">
                             @access('users.show')
-                            <a href="{{ route('users.show', $user) }}" class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                            </a>
+                            <x-row-action icon="view" label="View" href="{{ route('users.show', $user) }}" />
                             @endaccess
                             @can('update', $user)
                             @access('users.edit')
-                            <a href="{{ route('users.edit', $user) }}" class="p-1.5 text-gray-400 hover:text-green-600 hover:bg-green-50 rounded transition-colors">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                            </a>
+                            <x-row-action icon="edit" label="Edit" href="{{ route('users.edit', $user) }}" />
                             @endaccess
                             @endcan
                             @can('delete', $user)
@@ -105,9 +101,7 @@
                             @access('users.destroy')
                             <form method="POST" action="{{ route('users.destroy', $user) }}" data-confirm="Delete this user?">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded transition-colors">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                </button>
+                                <x-row-action icon="delete" label="Delete" type="submit" />
                             </form>
                             @endaccess
                             @endif
@@ -173,10 +167,10 @@
                         @error('roles')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                 </div>
-                <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+                <div class="flex justify-between gap-3 px-6 py-4 border-t border-gray-100">
                     <button type="button" onclick="document.getElementById('createUserModal').classList.add('hidden')"
                             class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
-                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Create User</button>
+                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Create User</button>
                 </div>
             </form>
             @endaccess

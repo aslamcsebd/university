@@ -28,8 +28,8 @@ $depts = [
     <div class="flex items-center justify-between">
         <span class="text-sm font-bold {{$d['color']}}">{{$d['staff']}} Staff</span>
         <div class="flex gap-2">
-            <a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Edit</a>
-            <a href="#" class="text-xs text-red-500 font-semibold hover:underline">Delete</a>
+            <x-row-action icon="edit" label="Edit" href="#" />
+            <x-row-action icon="delete" label="Delete" href="#" />
         </div>
     </div>
 </div>

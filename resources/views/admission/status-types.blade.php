@@ -16,16 +16,15 @@ $statuses = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>#</th><th>Status Name</th><th>Description</th><th>Students</th><th>Color</th><th>Action</th></tr></thead>
+        <thead><tr><th>Status Name</th><th>Description</th><th>Students</th><th>Color</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($statuses as $s)
         <tr>
-            <td class="text-gray-400">{{$s['id']}}</td>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold" style="background:{{$s['color']}}22;color:{{$s['color']}}">{{$s['name']}}</span></td>
             <td class="text-gray-500 text-xs">{{$s['desc']}}</td>
             <td class="font-bold text-gray-900 text-center">{{$s['students']}}</td>
             <td><div class="w-6 h-6 rounded-md" style="background:{{$s['color']}}"></div></td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

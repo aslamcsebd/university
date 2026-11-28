@@ -23,7 +23,7 @@ class AcademicController extends Controller
             'sessions'    => AcademicSession::count(),
         ];
 
-        $faculties       = Faculty::withCount(['departments', 'programs'])->where('is_active', true)->get();
+        $faculties       = Faculty::withCount(['departments', 'programs'])->where('is_active', true)->latest()->orderByDesc('id')->get();
         $currentSession  = AcademicSession::current();
 
         return view('academic.index', compact('stats', 'faculties', 'currentSession'));

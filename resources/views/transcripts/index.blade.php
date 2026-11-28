@@ -13,8 +13,8 @@
                         <td class="px-5 py-2"><span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs">{{ ucfirst($doc->document_type) }}</span>@if($doc->is_duplicate)<span class="ml-1 px-2 py-0.5 bg-orange-100 text-orange-700 rounded-full text-xs">Duplicate</span>@endif</td>
                         <td class="px-5 py-2 font-mono text-xs text-gray-600">{{ $doc->certificate_no }}</td>
                         <td class="px-5 py-2 text-gray-500">{{ $doc->generated_at->format('d M Y') }}</td>
-                        <td class="px-5 py-2 text-right">@access('transcripts.show')
-<a href="{{ route('transcripts.show', $doc) }}" class="px-2 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">View</a>
+                        <td class="row-action-cell px-5 py-2 text-right">@access('transcripts.show')
+<x-row-action icon="view" label="View" href="{{ route('transcripts.show', $doc) }}" />
 @endaccess</td>
                     <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$doc" /></td></tr>
                     @empty

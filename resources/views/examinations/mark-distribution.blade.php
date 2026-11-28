@@ -15,7 +15,7 @@ $distributions = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden mb-5">
     <table>
-        <thead><tr><th>Program</th><th>Semester</th><th class="text-center">Mid-Term %</th><th class="text-center">Final %</th><th class="text-center">Assignment %</th><th class="text-center">Quiz %</th><th class="text-center">Total</th><th>Action</th></tr></thead>
+        <thead><tr><th>Program</th><th>Semester</th><th class="text-center">Mid-Term %</th><th class="text-center">Final %</th><th class="text-center">Assignment %</th><th class="text-center">Quiz %</th><th class="text-center">Total</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($distributions as $d)
         <tr>
@@ -26,7 +26,7 @@ $distributions = [
             <td class="text-center"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">{{$d['assignment']}}%</span></td>
             <td class="text-center"><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-100 text-purple-700">{{$d['quiz']}}%</span></td>
             <td class="text-center font-bold text-gray-900">{{$d['total']}}%</td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a></td>
+            <td class="row-action-cell"><x-row-action icon="edit" label="Edit" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

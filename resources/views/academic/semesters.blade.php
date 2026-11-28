@@ -52,7 +52,7 @@ $semesters = [
                 </div>
             </div>
             <table>
-                <thead><tr><th>Semester</th><th>Department</th><th>Course</th><th>Period</th><th>Subjects</th><th>Status</th><th>Actions</th></tr></thead>
+                <thead><tr><th>Semester</th><th>Department</th><th>Course</th><th>Period</th><th>Subjects</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
                 <tbody>
                 @foreach($semesters as $s)
                 @php
@@ -84,7 +84,7 @@ $semesters = [
                             {{ $s['status'] }}
                         </span>
                     </td>
-                    <td><div class="flex gap-1.5"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-edit')">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td>
+                    <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" onclick="openModal('modal-edit')" /><x-row-action icon="delete" label="Delete" type="submit" /></div></td>
                 </tr>
                 @endforeach
                 </tbody>

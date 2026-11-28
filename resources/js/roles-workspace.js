@@ -332,10 +332,8 @@ export default function rolesWorkspace(roles = [], modules = [], allowedKeys = [
             const role = { ...result.role, id: String(result.role.id), permissions: uniqueKeys(result.role.permissions) };
             this._storeSelection();
             const existing = this.roles.findIndex((item) => item.id === role.id);
-            if (existing === -1) this.roles.push(role);
+            if (existing === -1) this.roles.unshift(role);
             else this.roles.splice(existing, 1, role);
-            const priority = (item) => item.is_super ? 0 : item.key === 'admin' ? 1 : 2;
-            this.roles.sort((a, b) => priority(a) - priority(b) || a.label.localeCompare(b.label));
             const savedKeys = role.is_super ? [...this._allKeys] : [...role.permissions];
             this._originalSelections[role.id] = [...savedKeys];
             this._draftSelections[role.id] = [...savedKeys];

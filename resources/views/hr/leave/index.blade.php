@@ -57,7 +57,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">To</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Days</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
+                    <th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -68,21 +68,17 @@
                     <td class="px-5 py-3 text-gray-500">{{ $app->from_date->format('d M Y') }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $app->to_date->format('d M Y') }}</td>
                     <td class="px-5 py-3 text-gray-700">{{ $app->days_count }}</td>
-                    <td class="px-5 py-3">
-                        @php $sc=['pending'=>'bg-yellow-100 text-yellow-700','approved'=>'bg-green-100 text-green-700','rejected'=>'bg-red-100 text-red-700']; @endphp
-                        <span class="px-2 py-0.5 rounded-full text-xs {{ $sc[$app->status] ?? 'bg-gray-100 text-gray-600' }}">{{ ucfirst($app->status) }}</span>
-                    </td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$app" /></td><td class="px-5 py-3 text-right">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$app" hide-label /></td><td class="row-action-cell px-5 py-3 text-right">
                         @if($app->status === 'pending')
-                        <div class="flex items-center justify-end gap-1">
+                        <div class="row-actions">
                             @access($prefix.'.approve')
                             <form method="POST" action="{{ route($prefix.'.approve', $app) }}">@csrf
-                                <button type="submit" class="px-3 py-1 bg-green-600 text-white rounded-lg text-xs hover:bg-green-700">Approve</button>
+                                <x-row-action icon="approve" label="Approve" show-label type="submit" />
                             </form>
                             @endaccess
                             @access($prefix.'.reject')
                             <form method="POST" action="{{ route($prefix.'.reject', $app) }}">@csrf
-                                <button type="submit" class="px-3 py-1 bg-red-600 text-white rounded-lg text-xs hover:bg-red-700">Reject</button>
+                                <x-row-action icon="reject" label="Reject" show-label type="submit" />
                             </form>
                             @endaccess
                         </div>
@@ -92,7 +88,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No leave applications found.</td></tr>
+                <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No leave applications found.</td></tr>
                 @endforelse
             </tbody>
         </table>

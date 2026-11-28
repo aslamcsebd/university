@@ -21,7 +21,7 @@ $leaves = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Staff</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Staff</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($leaves as $l)
         @php $colors=['Approved'=>'bg-green-100 text-green-800','Pending'=>'bg-amber-100 text-amber-800','Rejected'=>'bg-red-100 text-red-800']; $c=$colors[$l['status']]; @endphp
@@ -33,12 +33,12 @@ $leaves = [
             <td class="text-gray-500">{{$l['to']}}</td>
             <td class="text-center font-bold">{{$l['days']}}</td>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{$c}}">{{$l['status']}}</span></td>
-            <td class="flex gap-1.5">
+            <td class="row-action-cell flex gap-1.5">
                 @if($l['status']==='Pending')
-                <a href="#" class="text-xs text-green-600 font-bold hover:underline">✅ Approve</a>
-                <a href="#" class="text-xs text-red-500 font-bold hover:underline">❌ Reject</a>
+                <x-row-action icon="approve" label="Approve" show-label href="#" />
+                <x-row-action icon="reject" label="Reject" show-label href="#" />
                 @else
-                <a href="#" class="text-xs text-blue-600 font-semibold hover:underline">View</a>
+                <x-row-action icon="view" label="View" href="#" />
                 @endif
             </td>
         </tr>

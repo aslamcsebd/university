@@ -15,7 +15,7 @@
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Capacity</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Description</th>
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Rooms</th>
-                        <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                        <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -25,13 +25,15 @@
                         <td class="px-4 py-3 text-center font-bold text-indigo-600">{{ $type->capacity }}</td>
                         <td class="px-4 py-3 text-gray-500 text-xs">{{ $type->description ?? '—' }}</td>
                         <td class="px-4 py-3 text-center font-bold text-gray-700">{{ $type->rooms_count }}</td>
-                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$type" /></td><td class="px-4 py-3 text-right">
-                            <div class="flex justify-end gap-2">
-                                <button onclick="openEdit({{ $type->id }}, '{{ addslashes($type->name) }}', {{ $type->capacity }}, '{{ addslashes($type->description) }}')"
-                                        class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$type" /></td><td class="row-action-cell px-4 py-3 text-right">
+                            <div class="row-actions">
+                                <x-row-action icon="edit" label="Edit room type"
+                                    data-record-id="{{ $type->id }}" data-record-name="{{ $type->name }}"
+                                    data-record-capacity="{{ $type->capacity }}" data-record-description="{{ $type->description }}"
+                                    onclick="openEdit(this.dataset.recordId, this.dataset.recordName, this.dataset.recordCapacity, this.dataset.recordDescription)" />
                                 <form method="POST" action="{{ route('hostel-room-types.destroy', $type) }}" data-confirm="Delete?">
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Delete</button>
+                                    <x-row-action icon="delete" label="Delete" type="submit" />
                                 </form>
                             </div>
                         </td>

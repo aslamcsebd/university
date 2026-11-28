@@ -24,7 +24,7 @@ $expenses = [
                 <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Amount</th>
                 <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
                 <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Note</th>
-                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+                <th class="row-action-heading px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
@@ -38,10 +38,10 @@ $expenses = [
             <td class="px-4 py-3 text-sm font-bold text-red-500">{{$e['amount']}}</td>
             <td class="px-4 py-3 text-xs text-gray-500">{{$e['date']}}</td>
             <td class="px-4 py-3 text-xs text-gray-500">{{$e['note']}}</td>
-            <td class="px-4 py-3">
-                <div class="flex items-center gap-3">
-                    <a href="#" class="text-xs font-semibold text-blue-600 hover:text-blue-800">Edit</a>
-                    <a href="#" class="text-xs font-semibold text-red-500 hover:text-red-700">Delete</a>
+            <td class="row-action-cell px-4 py-3">
+                <div class="row-actions">
+                    <x-row-action icon="edit" label="Edit" href="#" />
+                    <x-row-action icon="delete" label="Delete" href="#" />
                 </div>
             </td>
         </tr>

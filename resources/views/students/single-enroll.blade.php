@@ -30,8 +30,8 @@
             <div><label class="form-label">Batch</label><input class="form-input" value="2025-2028"></div>
         </div>
         <div class="flex gap-3 mt-1">
-            <button class="btn btn-primary">Enroll Student</button>
             <button class="btn btn-secondary">Cancel</button>
+            <button class="btn btn-primary ml-auto">Enroll Student</button>
         </div>
     </div>
 </div>

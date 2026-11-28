@@ -20,7 +20,7 @@ class ItemController extends Controller
         if ($request->filled('category')) $query->where('category_id', $request->category);
         if ($request->filled('store'))    $query->where('store_id', $request->store);
 
-        $items      = $query->latest()->paginate(20)->withQueryString();
+        $items      = $query->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $categories = ItemCategory::orderBy('name')->get();
         $stores     = Store::orderBy('name')->get();
         return view('inventory.item-list', compact('items', 'categories', 'stores'));

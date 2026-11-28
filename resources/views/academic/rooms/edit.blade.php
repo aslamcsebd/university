@@ -39,16 +39,15 @@
                 <div class="flex flex-col gap-2 justify-end">
                     <div class="flex items-center gap-2"><input type="checkbox" name="has_projector" value="1" {{ old('has_projector', $room->has_projector) ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600"><label class="text-sm text-gray-700">Has Projector</label></div>
                     <div class="flex items-center gap-2"><input type="checkbox" name="has_ac" value="1" {{ old('has_ac', $room->has_ac) ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600"><label class="text-sm text-gray-700">Has AC</label></div>
-                    <div class="flex items-center gap-2"><input type="checkbox" name="is_active" value="1" {{ old('is_active', $room->is_active) ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600"><label class="text-sm text-gray-700">Active</label></div>
-                </div>
+                    </div>
             </div>
             <div class="flex gap-3 pt-2 border-t border-gray-100">
-                <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Update Room</button>
                 @access('rooms.index')
                 <a href="{{ route('rooms.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
                 @endaccess
+                <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Update Room</button>
             </div>
         </form>
-                @endaccess
+        @endaccess
     </div>
 </x-app-layout>

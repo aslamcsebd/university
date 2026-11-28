@@ -25,7 +25,7 @@
                     <option value="">— Select Semester —</option>
                     @foreach($semesters as $s)<option value="{{ $s->id }}" {{ $semester?->id==$s->id?'selected':'' }}>{{ $s->name }}</option>@endforeach
                 </select>
-                <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700">Publish Results</button>
+                <x-row-action icon="publish" label="Publish Results" show-label type="submit" />
             </form>
             @endaccess
         </div>

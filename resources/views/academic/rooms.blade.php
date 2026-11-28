@@ -57,7 +57,7 @@ $statusCls=['Available'=>'bg-green-100 text-green-800 dot-green','Maintenance'=>
                 </div>
             </div>
             <table>
-                <thead><tr><th>Building</th><th>Room Name</th><th>Label / Floor</th><th>Type</th><th>Capacity</th><th>Status</th><th>Actions</th></tr></thead>
+                <thead><tr><th>Building</th><th>Room Name</th><th>Label / Floor</th><th>Type</th><th>Capacity</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
                 <tbody>
                 @foreach($rooms as $r)
                 @php $tc=$typeCls[$r['type']]??'bg-gray-100 text-gray-600'; @endphp
@@ -88,7 +88,7 @@ $statusCls=['Available'=>'bg-green-100 text-green-800 dot-green','Maintenance'=>
                             {{ $r['status'] }}
                         </span>
                     </td>
-                    <td><div class="flex gap-1.5"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-edit')">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td>
+                    <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" onclick="openModal('modal-edit')" /><x-row-action icon="delete" label="Delete" type="submit" /></div></td>
                 </tr>
                 @endforeach
                 </tbody>

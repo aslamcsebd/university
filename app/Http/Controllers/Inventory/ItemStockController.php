@@ -14,7 +14,7 @@ class ItemStockController extends Controller
     {
         $stocks    = ItemStock::with(['item', 'supplier', 'receiver'])
             ->when($request->item, fn($q) => $q->where('item_id', $request->item))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $items     = Item::orderBy('name')->get();
         $suppliers = Supplier::orderBy('name')->get();
         return view('inventory.item-stocks', compact('stocks', 'items', 'suppliers'));

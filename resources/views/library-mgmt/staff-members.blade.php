@@ -24,7 +24,7 @@
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Valid Until</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Max Books</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                    <th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                    <th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -38,10 +38,10 @@
                     </td>
                     <td class="px-4 py-3 text-center font-bold text-gray-700">{{ $member->max_books }}</td>
                     <td class="px-4 py-3 text-center"><x-record-status-switch :record="$member" /></td>
-                    <td class="px-4 py-3 text-right">
+                    <td class="row-action-cell px-4 py-3 text-right">
                         <form method="POST" action="{{ route('library.members.destroy', $member) }}" data-confirm="Remove member?">
                             @csrf @method('DELETE')
-                            <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Remove</button>
+                            <x-row-action icon="delete" label="Remove" type="submit" />
                         </form>
                     </td>
                 </tr>

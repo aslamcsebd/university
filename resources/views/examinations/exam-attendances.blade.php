@@ -27,7 +27,7 @@ $rows = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Roll No</th><th>Name</th><th>Seat</th><th>Status</th><th>Time In</th><th>Action</th></tr></thead>
+        <thead><tr><th>Roll No</th><th>Name</th><th>Seat</th><th>Status</th><th>Time In</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($rows as $r)
         <tr>
@@ -36,7 +36,7 @@ $rows = [
             <td class="text-gray-500">{{$r['seat']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $r['status']==='Present' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{$r['status']}}</span></td>
             <td class="text-gray-500">{{$r['time']}}</td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a></td>
+            <td class="row-action-cell"><x-row-action icon="edit" label="Edit" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

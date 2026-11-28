@@ -9,7 +9,7 @@
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <div class="px-5 py-3 border-b border-gray-200 font-semibold text-gray-900 text-sm">📊 Grading Scale</div>
     <table>
-        <thead><tr><th>Grade</th><th>Marks Range</th><th>GPA Points</th><th>Remark</th><th>Action</th></tr></thead>
+        <thead><tr><th>Grade</th><th>Marks Range</th><th>GPA Points</th><th>Remark</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach([['A+','90-100','4.0','Outstanding','bg-green-100 text-green-700'],['A','80-89','3.7','Excellent','bg-indigo-100 text-indigo-700'],['B+','70-79','3.3','Very Good','bg-sky-100 text-sky-700'],['B','60-69','3.0','Good','bg-amber-100 text-amber-700'],['C','50-59','2.0','Average','bg-purple-100 text-purple-700'],['F','0-49','0.0','Fail','bg-red-100 text-red-700']] as $g)
         <tr>
@@ -17,7 +17,7 @@
             <td class="font-semibold text-gray-900">{{$g[1]}}</td>
             <td class="font-bold text-blue-600">{{$g[2]}}</td>
             <td class="text-gray-500">{{$g[3]}}</td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

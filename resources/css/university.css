@@ -1,16 +1,4 @@
-@font-face {
-    font-family: 'DM Sans';
-    src: url('../fonts/dm-sans.woff2') format('woff2');
-    font-weight: 400 800;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: 'Playfair Display';
-    src: url('../fonts/playfair-display.woff2') format('woff2');
-    font-weight: 500 700;
-    font-display: swap;
-}
+@import './university-fonts.css';
 
 :root {
     color-scheme: light;

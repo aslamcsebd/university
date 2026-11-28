@@ -21,7 +21,7 @@ $rooms = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Room</th><th>Building</th><th>Type</th><th>Capacity</th><th>Features</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Room</th><th>Building</th><th>Type</th><th>Capacity</th><th>Features</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($rooms as $r)
         @php $colors=['Available'=>'bg-green-100 text-green-700','Occupied'=>'bg-red-100 text-red-700','Maintenance'=>'bg-amber-100 text-amber-700']; @endphp
@@ -33,7 +33,7 @@ $rooms = [
             <td class="text-center font-bold text-gray-900">{{$r['capacity']}}</td>
             <td><div class="flex gap-1 flex-wrap">@foreach($r['features'] as $f)<span class="px-1.5 py-0.5 bg-gray-100 rounded text-xs text-gray-600">{{$f}}</span>@endforeach</div></td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $colors[$r['status']] ?? 'bg-gray-100 text-gray-600' }}">{{$r['status']}}</span></td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

@@ -15,17 +15,16 @@ $testimonials = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>#</th><th>Name</th><th>Role</th><th>Rating</th><th>Quote</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Name</th><th>Role</th><th>Rating</th><th>Quote</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($testimonials as $t)
         <tr>
-            <td class="text-gray-400">{{$t['id']}}</td>
             <td class="font-bold text-gray-900">{{$t['name']}}</td>
             <td class="text-gray-500 text-xs">{{$t['role']}}</td>
             <td class="font-bold text-amber-500">{{str_repeat('★',$t['rating'])}}</td>
             <td class="text-gray-500 text-xs" style="max-width:200px;">{{$t['quote']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $t['status']==='Active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{$t['status']}}</span></td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

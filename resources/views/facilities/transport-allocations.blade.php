@@ -38,7 +38,6 @@
         <table class="w-full text-sm">
             <thead class="bg-gray-50 border-b border-gray-200">
                 <tr>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">#</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Person</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Type</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Route</th>
@@ -47,11 +46,11 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Fare</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Start Date</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
-                    <th class="text-right px-5 py-3 font-medium text-gray-600">Action</th>
+                    <th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
-                @forelse($allocations as $i => $alloc)
+                @forelse($allocations as $alloc)
                 @php
                     if ($alloc->person_type === 'student') {
                         $person = $students->get($alloc->person_id);
@@ -66,7 +65,6 @@
                     $fare = $alloc->route?->fare;
                 @endphp
                 <tr class="hover:bg-gray-50">
-                    <td class="px-5 py-3 text-gray-400">{{ $allocations->firstItem() + $i }}</td>
                     <td class="px-5 py-3">
                         <p class="font-medium text-gray-900">{{ $name }}</p>
                         @if($sub)<p class="text-xs text-gray-400 font-mono">{{ $sub }}</p>@endif
@@ -86,16 +84,13 @@
                     <td class="px-5 py-3">
                         <x-record-status-switch :record="$alloc" />
                     </td>
-                    <td class="px-5 py-3 text-right">
+                    <td class="row-action-cell px-5 py-3 text-right">
                         @if(!$alloc->end_date)
                         @access('transport.deallocate')
                         <form method="POST" action="{{ route('transport.deallocate', $alloc) }}"
                               data-confirm="End this transport allocation?">
                             @csrf @method('PATCH')
-                            <button type="submit"
-                                    class="px-3 py-1 bg-red-100 text-red-700 rounded-lg text-xs font-medium hover:bg-red-200">
-                                End Allocation
-                            </button>
+                            <x-row-action icon="end" label="End Allocation" show-label danger type="submit" />
                         </form>
                         @endaccess
                         @else
@@ -105,7 +100,7 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="10" class="px-5 py-12 text-center text-gray-400">
+                    <td colspan="9" class="px-5 py-12 text-center text-gray-400">
                         No allocations yet.
                         @access('transport.allocate')
                         <button onclick="document.getElementById('addAllocationModal').classList.remove('hidden')"

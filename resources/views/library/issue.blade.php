@@ -27,26 +27,25 @@
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h3 class="font-semibold text-gray-900">Recent Issues</h3></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b"><tr><th class="text-left px-4 py-2 font-medium text-gray-600">Book</th><th class="text-left px-4 py-2 font-medium text-gray-600">Member</th><th class="text-left px-4 py-2 font-medium text-gray-600">Due</th><th class="text-left px-4 py-2 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-4 py-2 font-medium text-gray-600">Action</th></tr></thead>
+                <thead class="bg-gray-50 border-b"><tr><th class="text-left px-4 py-2 font-medium text-gray-600">Book</th><th class="text-left px-4 py-2 font-medium text-gray-600">Member</th><th class="text-left px-4 py-2 font-medium text-gray-600">Due</th><th class="text-left px-4 py-2 font-medium text-gray-600">Status</th><th class="row-action-heading text-right px-4 py-2 font-medium text-gray-600">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($recentIssues as $issue)
                     <tr class="hover:bg-gray-50">
                         <td class="px-4 py-2 text-xs text-gray-700">{{ Str::limit($issue->book?->title,30) }}</td>
                         <td class="px-4 py-2 text-xs font-mono text-blue-600">{{ $issue->member?->member_no }}</td>
                         <td class="px-4 py-2 text-xs {{ $issue->due_date?->isPast() && $issue->status==='issued' ? 'text-red-600 font-medium' : 'text-gray-500' }}">{{ $issue->due_date?->format('d M Y') }}</td>
-                        <td class="px-4 py-2"><span class="px-1.5 py-0.5 rounded-full text-xs {{ $issue->status==='issued'?'bg-blue-100 text-blue-700':($issue->status==='returned'?'bg-green-100 text-green-700':'bg-red-100 text-red-700') }}">{{ ucfirst($issue->status) }}</span></td>
-                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$issue" /></td><td class="px-4 py-2 text-right">
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$issue" hide-label /></td><td class="row-action-cell px-4 py-2 text-right">
                             @if($issue->status==='issued')
                             @access('library.return')
                             <form method="POST" action="{{ route('library.return', $issue) }}">@csrf
-                                <button type="submit" class="px-2 py-1 bg-green-600 text-white rounded text-xs hover:bg-green-700">Return</button>
+                                <x-row-action icon="return" label="Return" show-label type="submit" />
                             </form>
                             @endaccess
                             @endif
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="6" class="px-4 py-6 text-center text-gray-400">No issues yet.</td></tr>
+                    <tr><td colspan="5" class="px-4 py-6 text-center text-gray-400">No issues yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

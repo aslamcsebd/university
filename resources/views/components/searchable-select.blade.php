@@ -1,17 +1,22 @@
 @props(['id', 'name', 'label', 'options', 'searchUrl', 'selected' => null])
 
-<div x-data="searchableSelect(@js($searchUrl))">
-    <div x-cloak class="mb-2">
-        <label for="{{ $id }}-search" class="mb-1 block text-sm font-medium text-gray-700">Find {{ strtolower($label) }}</label>
-        <input id="{{ $id }}-search" type="search" x-model="query" x-on:input="if ($event.target.value.trim()) $refs.select.value = ''" x-on:input.debounce.200ms="filter()" x-on:keydown.enter.prevent placeholder="Search by name or ID"
-               aria-controls="{{ $id }}" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
-        <p x-show="query.trim()" x-text="message" aria-live="polite" class="mt-1 text-sm text-gray-600"></p>
+<div x-data="searchableSelect(@js($searchUrl), @js($options), @js($selected))" class="relative">
+    <label for="{{ $id }}-input" class="mb-1 block text-sm font-medium text-gray-700">{{ ucfirst($label) }}</label>
+    <input type="hidden" name="{{ $name }}" x-model="selectedId" {{ $attributes->except('required') }}>
+    <div class="relative">
+        <input id="{{ $id }}-input" type="text" x-ref="input" x-model="query"
+               @focus="onFocus()" @input="onInput()" @keydown.escape="open = false"
+               :placeholder="placeholder()" autocomplete="off"
+               class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <div x-show="open" x-cloak @click.outside="open = false"
+             class="absolute z-20 mt-1 max-h-60 w-full overflow-y-auto rounded-lg border border-gray-200 bg-white shadow-lg">
+            <template x-for="option in matches" :key="option.id">
+                <button type="button" @click="choose(option)"
+                        class="block w-full px-3 py-2 text-left text-sm hover:bg-blue-50"
+                        :class="String(option.id) === String(selectedId) ? 'bg-blue-50 font-medium text-blue-700' : 'text-gray-700'"
+                        x-text="labelFor(option)"></button>
+            </template>
+            <p x-show="matches.length === 0" class="px-3 py-2 text-sm text-gray-400" x-text="message || 'No matches'"></p>
+        </div>
     </div>
-    <label for="{{ $id }}" class="mb-1 block text-sm font-medium text-gray-700">{{ ucfirst($label) }}</label>
-    <select id="{{ $id }}" name="{{ $name }}" x-ref="select" {{ $attributes->class('w-full rounded-lg border border-gray-300 px-3 py-2 text-sm') }}>
-        <option value="" x-ref="placeholder">Choose {{ strtolower($label) }}</option>
-        @foreach($options as $option)
-            <option value="{{ $option['id'] }}" data-code="{{ $option['code'] }}" @selected($selected === $option['id'])>{{ $option['label'] }} ({{ $option['code'] }})</option>
-        @endforeach
-    </select>
 </div>

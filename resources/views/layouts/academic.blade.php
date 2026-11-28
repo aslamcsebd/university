@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-@php $layoutSettings = \App\Models\Setting::getMany(['general.theme', 'general.university_name']); @endphp
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+@php
+    $layoutSettings = \App\Support\AdminDisplaySettings::layout();
+    $theme = session('theme', $layoutSettings['general.theme'] ?? 'light');
+@endphp
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => $theme === 'dark'])>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Academic') — {{ \Illuminate\Support\Arr::get($layoutSettings, 'general.university_name', 'UMS') }}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <x-deferred-stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
-    <script>(function(){ if('{{ session('theme', \Illuminate\Support\Arr::get($layoutSettings, 'general.theme', 'light')) }}' === 'dark') document.documentElement.classList.add('dark'); })()</script>
+    @include('layouts.partials.admin-theme')
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
@@ -100,7 +101,7 @@
     </style>
     @stack('styles')
 </head>
-<body class="font-sans antialiased bg-gray-100 dark:bg-gray-900" x-data="{ sidebarOpen: true, sidebarMobile: false }">
+<body class="admin-shell antialiased" x-data="{ sidebarOpen: true }">
 
 <div class="flex h-screen overflow-hidden">
 
@@ -108,15 +109,15 @@
     @include('components.sidebar')
 
     {{-- Main area --}}
-    <div class="flex flex-col flex-1 overflow-hidden">
+    <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
 
         {{-- Topbar --}}
-        @include('components.topbar')
+        @include('components.topbar', ['pageTitle' => trim($__env->yieldContent('title', 'Academic'))])
 
         {{-- Page heading bar (heading + header-actions) --}}
         @hasSection('heading')
-        <div class="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-3 flex items-center justify-between flex-shrink-0">
-            <h1 class="text-base font-semibold text-gray-800 dark:text-gray-100">@yield('heading')</h1>
+        <div class="admin-header-actions flex shrink-0 items-center justify-between">
+            <h1 class="admin-page-title text-xl">@yield('heading')</h1>
             <div class="flex items-center gap-2">
                 @yield('header-actions')
             </div>
@@ -124,7 +125,7 @@
         @endif
 
         {{-- Page content --}}
-        <main class="flex-1 overflow-y-auto bg-gray-100 dark:bg-gray-900 p-6">
+        <main class="admin-content flex-1 overflow-y-auto">
             @yield('content')
         </main>
     </div>

@@ -6,21 +6,20 @@
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">All Designations</h2></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">#</th><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Staff</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Staff</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
-                    @forelse($designations as $i => $d)
+                    @forelse($designations as $d)
                     <tr class="hover:bg-gray-50">
-                        <td class="px-5 py-2 text-gray-400">{{ $designations->firstItem() + $i }}</td>
                         <td class="px-5 py-2 font-medium text-gray-900">{{ $d->name }}</td>
                         <td class="px-5 py-2 text-gray-500">{{ $d->staff_count }}</td>
-                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$d" /></td><td class="px-5 py-2 text-right">
-                            <div class="flex items-center justify-end gap-1">
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$d" /></td><td class="row-action-cell px-5 py-2 text-right">
+                            <div class="row-actions">
                                 @access('designations.update')
-<button onclick="document.getElementById('edit-{{ $d->id }}').classList.toggle('hidden')" class="p-1.5 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg></button>
+<x-row-action icon="edit" label="Edit" onclick="document.getElementById('edit-{{ $d->id }}').classList.toggle('hidden')" />
 @endaccess
 
                                 @access('designations.destroy')
-                                <form method="POST" action="{{ route('designations.destroy', $d) }}" data-confirm="Delete?">@csrf @method('DELETE')<button type="submit" class="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button></form>
+                                <form method="POST" action="{{ route('designations.destroy', $d) }}" data-confirm="Delete?">@csrf @method('DELETE')<x-row-action icon="delete" label="Delete" type="submit" /></form>
                                 @endaccess
                             </div>
                             @access('designations.update')
@@ -33,7 +32,7 @@
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="5" class="px-5 py-8 text-center text-gray-400">No designations yet.</td></tr>
+                    <tr><td colspan="4" class="px-5 py-8 text-center text-gray-400">No designations yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

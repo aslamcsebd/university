@@ -1,0 +1,155 @@
+.student-id-card-dialog {
+    width: min(24rem, calc(100% - 2rem));
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--admin-border);
+    border-radius: .8rem;
+    background: var(--admin-surface);
+    color: var(--admin-ink);
+    box-shadow: 0 12px 40px #171a3655;
+}
+
+.student-id-card-dialog::backdrop { background: #171a3670; }
+
+.student-id-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 12.75rem;
+    overflow: hidden;
+    border: 1px solid #d6d0e7;
+    border-radius: .8rem;
+    background: #fff;
+    color: #1a1c34;
+    box-shadow: 0 2px 6px #18163312;
+}
+
+.student-id-card__header {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    padding: .65rem .85rem;
+    background: linear-gradient(110deg, #171a36, #41347e);
+    color: #fff;
+}
+
+.student-id-card__mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 2rem;
+    height: 2rem;
+    overflow: hidden;
+    border-radius: .4rem;
+    background: #f2edff;
+    color: #443582;
+}
+
+.student-id-card__mark svg { width: 1.15rem; height: 1.15rem; }
+
+.student-id-card__brand { min-width: 0; overflow-wrap: anywhere; }
+.student-id-card__brand p { margin: 0; font-size: .85rem; font-weight: 750; line-height: 1.2; }
+.student-id-card__brand span { display: block; margin-top: .2rem; color: #e4dcff; font-size: .65rem; font-weight: 650; letter-spacing: .055em; text-transform: uppercase; }
+
+.student-id-card__body {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: .75rem;
+    padding: .65rem .85rem;
+}
+
+.student-id-card__photo {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: 0 0 4rem;
+    height: 4.75rem;
+    overflow: hidden;
+    border: 1px solid #ded5f3;
+    border-radius: .45rem;
+    background: #efebf8;
+    color: #49388d;
+    font-size: 1.15rem;
+    font-weight: 750;
+}
+
+.student-id-card__mark img, .student-id-card__photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.student-id-card__mark img { background: #f2edff; object-fit: contain; }
+
+.student-id-card__details { min-width: 0; overflow-wrap: anywhere; }
+.student-id-card__name { margin: 0; font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+.student-id-card__program { margin: .3rem 0 0; color: #454662; font-size: .74rem; line-height: 1.25; }
+.student-id-card__batch { margin: .2rem 0 0; color: #545271; font-size: .68rem; line-height: 1.2; }
+
+.student-id-card__footer {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .55rem .85rem;
+    border-top: 1px solid #e4def1;
+    background: #f4f1fa;
+    color: #392b71;
+}
+
+.student-id-card__footer span { flex: none; font-size: .68rem; font-weight: 700; }
+.student-id-card__footer strong { font: 700 .875rem/1.15 ui-monospace, monospace; overflow-wrap: anywhere; text-align: right; }
+
+.student-id-print {
+    max-width: 46rem;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    background: #f7f5f1;
+    color: #1a1c34;
+    font-family: system-ui, sans-serif;
+}
+
+.student-id-print__toolbar { margin-bottom: 1.5rem; }
+.student-id-print__toolbar h1 { margin: 0; font-family: Georgia, serif; font-size: 1.7rem; }
+.student-id-print__toolbar p { margin: .45rem 0 1rem; color: #545271; font-size: .85rem; }
+.student-id-print__actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.student-id-print__actions a, .student-id-print__actions button {
+    padding: .55rem .85rem;
+    border: 1px solid #d6d0e7;
+    border-radius: .4rem;
+    background: #fff;
+    color: #392b71;
+    font: 700 .85rem system-ui, sans-serif;
+    text-decoration: none;
+}
+.student-id-print__actions button { border-color: #4d3fbd; background: #4d3fbd; color: #fff; cursor: pointer; }
+.student-id-print__sheet { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.25rem), 1fr)); gap: 1rem; }
+.student-id-print__sheet .student-id-card { max-width: 24rem; }
+
+@page { size: A4; margin: 12mm; }
+
+@media print {
+    .student-id-print { max-width: none; margin: 0; padding: 0; background: #fff; }
+    .student-id-print__toolbar { display: none; }
+    .student-id-print__sheet { grid-template-columns: repeat(2, 85.6mm); gap: 6mm; }
+    .student-id-print__sheet .student-id-card {
+        width: 85.6mm;
+        height: 53.98mm;
+        min-height: 0;
+        break-inside: avoid;
+        border-radius: 2.75mm;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+    .student-id-print__sheet :is(.student-id-card__brand p, .student-id-card__name, .student-id-card__program, .student-id-card__batch) {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+    }
+}

@@ -64,7 +64,7 @@ $buildings = [
                 <input class="form-input w-56" placeholder="Search buildings…" type="text">
             </div>
             <table>
-                <thead><tr><th>Code</th><th>Building Name</th><th>Campus</th><th>Floors</th><th>Rooms</th><th>Status</th><th>Actions</th></tr></thead>
+                <thead><tr><th>Code</th><th>Building Name</th><th>Campus</th><th>Floors</th><th>Rooms</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
                 <tbody>
                 @foreach($buildings as $b)
                 <tr>
@@ -79,7 +79,7 @@ $buildings = [
                             {{ $b['status'] }}
                         </span>
                     </td>
-                    <td><div class="flex gap-1.5"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-edit')">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td>
+                    <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" onclick="openModal('modal-edit')" /><x-row-action icon="delete" label="Delete" type="submit" /></div></td>
                 </tr>
                 @endforeach
                 </tbody>

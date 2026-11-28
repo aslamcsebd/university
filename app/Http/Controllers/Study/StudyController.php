@@ -7,17 +7,24 @@ use App\Models\StudyContent;
 use App\Models\Assignment;
 use App\Models\ContentType;
 use App\Models\SessionCourse;
+use App\Support\PermissionCatalog;
 use Illuminate\Http\Request;
 
 class StudyController extends Controller
 {
     public function index(Request $request)
     {
-        $contents    = StudyContent::with(['sessionCourse.course','contentType'])->latest()->paginate(20)->withQueryString();
-        $assignments = Assignment::with(['sessionCourse.course'])->latest()->paginate(10)->withQueryString();
-        $types       = ContentType::orderBy('name')->get();
+        $perPage = $this->adminRowsPerPage();
+        $contents    = StudyContent::with(['sessionCourse.course','contentType'])->latest()->orderByDesc('id')->paginate($perPage)->withQueryString();
+        $assignments = Assignment::with(['sessionCourse.course'])->latest()->orderByDesc('id')->paginate($perPage, pageName: 'assignments_page')->withQueryString();
+        $types = ContentType::latest()->orderByDesc('id')
+            ->simplePaginate($perPage, ['id', 'name', 'status'], 'types_page')
+            ->withQueryString()->fragment('content-types');
+        $typeOptions = PermissionCatalog::canVisit($request->user(), 'study-materials.contents.store')
+            ? ContentType::orderBy('name')->pluck('name', 'id')
+            : collect();
         $courses     = SessionCourse::with('course')->whereHas('semester', fn($q) => $q->where('is_current',true))->get();
-        return view('study.index', compact('contents','assignments','types','courses'));
+        return view('study.index', compact('contents', 'assignments', 'types', 'typeOptions', 'courses'));
     }
 
     public function storeContent(Request $request)

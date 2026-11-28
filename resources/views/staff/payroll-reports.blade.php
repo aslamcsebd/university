@@ -21,7 +21,7 @@ $months = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Month</th><th>Staff Count</th><th>Total Payroll</th><th>Paid</th><th>Pending</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Month</th><th>Staff Count</th><th>Total Payroll</th><th>Paid</th><th>Pending</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($months as $m)
         <tr>
@@ -31,7 +31,7 @@ $months = [
             <td class="font-semibold text-green-600">${{number_format($m['paid'])}}</td>
             <td class="font-semibold {{ $m['pending']>0 ? 'text-red-500' : 'text-gray-400' }}">${{number_format($m['pending'])}}</td>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $m['pending']==0 ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800' }}">{{$m['pending']==0?'Complete':'Partial'}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">View</a></td>
+            <td class="row-action-cell"><x-row-action icon="view" label="View" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

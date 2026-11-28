@@ -13,7 +13,7 @@ class BookRequestController extends Controller
     {
         $requests = BookRequest::with('member')
             ->when($request->status, fn($q) => $q->where('status', $request->status))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $members = LibraryMember::where('is_active', true)->orderBy('name')->get();
         return view('library-mgmt.book-requests', compact('requests', 'members'));
     }

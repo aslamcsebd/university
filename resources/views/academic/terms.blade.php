@@ -21,7 +21,7 @@ $statusClasses=['Active'=>'bg-green-100 text-green-700','Upcoming'=>'bg-blue-100
         <select class="form-select" style="width:140px;"><option>All Years</option><option>2025</option><option>2024</option></select>
     </div>
     <table>
-        <thead><tr><th>Year</th><th>Term Name</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead>
+        <thead><tr><th>Year</th><th>Term Name</th><th>Start Date</th><th>End Date</th><th>Duration</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($terms as $t)
         @php $weeks=round((strtotime($t['end'])-strtotime($t['start']))/604800); @endphp
@@ -32,7 +32,7 @@ $statusClasses=['Active'=>'bg-green-100 text-green-700','Upcoming'=>'bg-blue-100
             <td class="text-gray-500">{{date('d M Y',strtotime($t['end']))}}</td>
             <td class="text-gray-500">{{$weeks}} weeks</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $statusClasses[$t['status']] ?? 'bg-gray-100 text-gray-600' }}">{{$t['status']}}</span></td>
-            <td><div class="flex gap-2"><button class="btn btn-secondary btn-sm" onclick="openModal('modal-edit')">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" onclick="openModal('modal-edit')" /><x-row-action icon="delete" label="Delete" type="submit" /></div></td>
         </tr>
         @endforeach
         </tbody>

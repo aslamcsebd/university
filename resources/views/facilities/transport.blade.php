@@ -16,9 +16,10 @@
                     @forelse($vehicles as $v)
                     <tr><td class="px-5 py-2 font-mono font-medium text-gray-900">{{ $v->plate_no }}</td><td class="px-5 py-2 text-gray-500">{{ ucfirst($v->type) }}</td><td class="px-5 py-2 text-gray-700">{{ $v->capacity }}</td><td class="px-5 py-2 text-gray-500">{{ $v->routes_count }}</td><td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$v" /></td>
                         <td class="px-5 py-3 text-right">
+                            <div class="row-actions">
                             @access('transport.vehicles.update')
                                 <details @if(old('form_key') === $v->id) open @endif>
-                                    <summary class="cursor-pointer text-sm font-medium text-blue-600">Edit Vehicle</summary>
+                                    <x-row-action as="summary" icon="edit" label="Edit Vehicle" />
                                     <form method="POST" action="{{ route('transport.vehicles.update', $v) }}" class="mt-2 grid min-w-44 gap-2 text-left">
                                         @csrf @method('PUT')
                                         <input type="hidden" name="form_key" value="{{ $v->id }}">
@@ -28,6 +29,7 @@
                                 </details>
                             @endaccess
                             @include('facilities.delete-record', ['destroyRoute' => 'transport.vehicles.destroy', 'parameters' => $v, 'confirmation' => 'Delete this vehicle?'])
+                            </div>
                         </td>
                     </tr>
                     @empty
@@ -55,9 +57,10 @@
                     @forelse($routes as $r)
                     <tr><td class="px-5 py-2 font-medium text-gray-900">{{ $r->name }}</td><td class="px-5 py-2 text-gray-500">{{ $r->vehicle?->plate_no }}</td><td class="px-5 py-2 text-gray-700">{{ number_format($r->fare,2) }}</td><td class="px-5 py-2 text-gray-500">{{ $r->allocations_count }}</td><td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$r" /></td>
                         <td class="px-5 py-3 text-right">
+                            <div class="row-actions">
                             @access('transport.routes.update')
                                 <details @if(old('form_key') === $r->id) open @endif>
-                                    <summary class="cursor-pointer text-sm font-medium text-blue-600">Edit Route</summary>
+                                    <x-row-action as="summary" icon="edit" label="Edit Route" />
                                     <form method="POST" action="{{ route('transport.routes.update', $r) }}" class="mt-2 grid min-w-44 gap-2 text-left">
                                         @csrf @method('PUT')
                                         <input type="hidden" name="form_key" value="{{ $r->id }}">
@@ -67,6 +70,7 @@
                                 </details>
                             @endaccess
                             @include('facilities.delete-record', ['destroyRoute' => 'transport.routes.destroy', 'parameters' => $r, 'confirmation' => 'Delete this route?'])
+                            </div>
                         </td>
                     </tr>
                     @empty
@@ -98,7 +102,7 @@
                             <x-record-status-switch :record="$stop" />
                             @access('transport.stops.update')
                                 <details @if(old('form_key') === $stop->id) open @endif>
-                                    <summary class="cursor-pointer text-sm font-medium text-blue-600">Edit Stop</summary>
+                                    <x-row-action as="summary" icon="edit" label="Edit Stop" />
                                     <form method="POST" action="{{ route('transport.stops.update', [$route, $stop]) }}" class="mt-2 flex flex-wrap items-end gap-2">
                                         @csrf @method('PUT')
                                         <input type="hidden" name="stop_route_id" value="{{ $route->id }}">

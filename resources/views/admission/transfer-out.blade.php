@@ -19,7 +19,7 @@ $transfers = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Student Name</th><th>To Institution</th><th>Course</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Student Name</th><th>To Institution</th><th>Course</th><th>Date</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($transfers as $t)
         <tr>
@@ -29,7 +29,7 @@ $transfers = [
             <td class="text-gray-500">{{$t['course']}}</td>
             <td class="text-gray-500">{{$t['date']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $t['status']==='Approved' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700' }}">{{$t['status']}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold">View</a></td>
+            <td class="row-action-cell"><x-row-action icon="view" label="View" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

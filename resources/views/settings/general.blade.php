@@ -6,7 +6,7 @@
         <p class="text-sm text-gray-500 mt-1">University profile and application configuration</p>
     </div>
 
-    <div class="max-w-3xl">
+    <div class="w-full">
         @access('settings.general.update')
         <form method="POST" action="{{ route('settings.general.update') }}" enctype="multipart/form-data"
               class="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
@@ -34,57 +34,57 @@
                 @error('logo') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div class="sm:col-span-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+                <div class="sm:col-span-2 lg:col-span-3">
                     <label class="block text-sm font-medium text-gray-700 mb-1">University Name <span class="text-red-500">*</span></label>
                     <input type="text" name="name" value="{{ old('name', $university?->name) }}" required
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
 
-                <div>
+                <div class="lg:col-span-3">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Short Name</label>
                     <input type="text" name="short_name" value="{{ old('short_name', $university?->short_name) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <div>
+                <div class="lg:col-span-3">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Tagline</label>
                     <input type="text" name="tagline" value="{{ old('tagline', $university?->tagline) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <div>
+                <div class="lg:col-span-3">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
                     <input type="email" name="email" value="{{ old('email', $university?->email) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <div>
+                <div class="lg:col-span-3">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Phone</label>
                     <input type="text" name="phone" value="{{ old('phone', $university?->phone) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <div class="sm:col-span-2">
+                <div class="sm:col-span-2 lg:col-span-6">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Address</label>
-                    <textarea name="address" rows="2"
-                              class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('address', $university?->address) }}</textarea>
+                    <input type="text" name="address" value="{{ old('address', $university?->address) }}"
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <div>
+                <div class="lg:col-span-3">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Website</label>
                     <input type="url" name="website" value="{{ old('website', $university?->website) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <div>
+                <div class="lg:col-span-3">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Established Date</label>
                     <input type="date" name="established_at" value="{{ old('established_at', $university?->established_at?->format('Y-m-d')) }}"
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <div>
+                <div class="lg:col-span-3">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Timezone <span class="text-red-500">*</span></label>
                     <select name="timezone" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                         @foreach(timezone_identifiers_list() as $tz)
@@ -93,16 +93,30 @@
                     </select>
                 </div>
 
-                <div>
+                <div class="lg:col-span-2">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Currency <span class="text-red-500">*</span></label>
                     <input type="text" name="currency" value="{{ old('currency', $university?->currency ?? 'USD') }}" required
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
 
-                <div>
+                <div class="lg:col-span-2">
                     <label class="block text-sm font-medium text-gray-700 mb-1">Currency Symbol <span class="text-red-500">*</span></label>
                     <input type="text" name="currency_symbol" value="{{ old('currency_symbol', $university?->currency_symbol ?? '$') }}" required
                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="lg:col-span-2">
+                    @php($selectedRowsPerPage = \App\Support\AdminDisplaySettings::rowsPerPage(old('rows_per_page', $rowsPerPage)))
+                    <label for="rows_per_page" class="block text-sm font-medium text-gray-700 mb-1">Rows per page</label>
+                    <select id="rows_per_page" name="rows_per_page" aria-describedby="rows-per-page-help{{ $errors->has('rows_per_page') ? ' rows-per-page-error' : '' }}"
+                            @error('rows_per_page') aria-invalid="true" @enderror
+                            class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        @foreach($pageSizeOptions as $size)
+                            <option value="{{ $size }}" @selected($selectedRowsPerPage === $size)>{{ $size }}</option>
+                        @endforeach
+                    </select>
+                    <p id="rows-per-page-help" class="text-xs text-gray-500 mt-1">Default for paginated admin lists.</p>
+                    @error('rows_per_page') <p id="rows-per-page-error" class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                 </div>
             </div>
 

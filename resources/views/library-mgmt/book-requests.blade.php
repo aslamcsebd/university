@@ -44,7 +44,7 @@
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Member</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Date</th>
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                        <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
+                        <th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -56,31 +56,25 @@
                         </td>
                         <td class="px-4 py-3 text-gray-600">{{ $req->member->name }}</td>
                         <td class="px-4 py-3 text-gray-500">{{ $req->created_at->format('d M Y') }}</td>
-                        <td class="px-4 py-3 text-center">
-                            <span class="px-2 py-0.5 rounded-full text-xs font-medium
-                                {{ $req->status === 'pending' ? 'bg-yellow-50 text-yellow-700' : ($req->status === 'approved' ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-700') }}">
-                                {{ ucfirst($req->status) }}
-                            </span>
-                        </td>
-                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$req" /></td><td class="px-4 py-3 text-right">
+                        <td class="px-4 py-3 text-center whitespace-nowrap"><x-record-status-switch :record="$req" hide-label /></td><td class="row-action-cell px-4 py-3 text-right">
                             @if($req->status === 'pending')
-                            <div class="flex justify-end gap-1">
+                            <div class="row-actions">
                                 <form method="POST" action="{{ route('library.book-requests.status', $req) }}">
                                     @csrf @method('PATCH')
                                     <input type="hidden" name="status" value="approved">
-                                    <button type="submit" class="px-2 py-1 bg-green-600 text-white rounded text-xs hover:bg-green-700">Approve</button>
+                                    <x-row-action icon="approve" label="Approve" show-label type="submit" />
                                 </form>
                                 <form method="POST" action="{{ route('library.book-requests.status', $req) }}">
                                     @csrf @method('PATCH')
                                     <input type="hidden" name="status" value="rejected">
-                                    <button type="submit" class="px-2 py-1 bg-red-500 text-white rounded text-xs hover:bg-red-600">Reject</button>
+                                    <x-row-action icon="reject" label="Reject" show-label type="submit" />
                                 </form>
                             </div>
                             @endif
                         </td>
                     </tr>
                     @empty
-                    <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No requests yet.</td></tr>
+                    <tr><td colspan="5" class="px-4 py-8 text-center text-gray-400">No requests yet.</td></tr>
                     @endforelse
                 </tbody>
             </table>

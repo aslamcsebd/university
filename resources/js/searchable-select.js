@@ -1,21 +1,66 @@
-export default function searchableSelect(searchUrl) {
-    let initialOptions;
+export default function searchableSelect(searchUrl, initialOptions = [], selected = null) {
     let pending;
+    let timer;
+
+    const normalize = (options) => (options || []).map((option) => ({
+        id: option.id,
+        label: option.label ?? option.name ?? '',
+        code: option.code ?? '',
+    }));
 
     return {
         query: '',
+        open: false,
         message: '',
+        selectedId: selected ?? null,
+        options: normalize(initialOptions),
+        matches: normalize(initialOptions),
         init() {
-            this.$nextTick(() => { initialOptions = Array.from(this.$refs.select.options).slice(1); });
+            const chosen = this.options.find((option) => String(option.id) === String(selected));
+            if (chosen) {
+                this.selectedId = chosen.id;
+                this.query = this.labelFor(chosen);
+            }
+        },
+        labelFor(option) {
+            return option.code ? `${option.label} (${option.code})` : option.label;
+        },
+        placeholder() {
+            return this.selectedId ? this.query : 'Search by name or ID';
+        },
+        choose(option) {
+            this.selectedId = option.id;
+            this.query = this.labelFor(option);
+            this.open = false;
+            this.message = '';
+        },
+        onFocus() {
+            this.open = true;
+            if (this.selectedId) {
+                this.matches = this.options;
+            } else {
+                this.filter();
+            }
+        },
+        onInput() {
+            this.selectedId = null;
+            this.open = true;
+            clearTimeout(timer);
+            timer = setTimeout(() => this.filter(), 200);
         },
         async filter() {
             const query = this.query.trim();
             pending?.abort();
             if (!query) {
-                this.replaceOptions(initialOptions, false);
+                this.matches = this.options;
                 this.message = '';
                 return;
             }
+
+            const local = this.options.filter((option) =>
+                `${option.label} ${option.code}`.toLowerCase().includes(query.toLowerCase()),
+            );
+            this.matches = local;
 
             pending = new AbortController();
             const { signal } = pending;
@@ -27,25 +72,16 @@ export default function searchableSelect(searchUrl) {
                 if (!response.ok) throw new Error('Search failed');
                 const records = await response.json();
                 if (signal.aborted || this.query.trim() !== query) return;
-                const options = records.map(record => new Option(`${record.label} (${record.code})`, record.id));
-                const exact = records.find(record => record.code?.toLowerCase() === query.toLowerCase());
-                this.replaceOptions(options, true, exact?.id);
-                this.message = options.length === 30 ? 'Showing 30 matches. Refine your search.'
-                    : options.length ? `${options.length} matching ${options.length === 1 ? 'record' : 'records'}` : 'No matching records';
+                this.matches = normalize(records);
+                this.message = records.length === 30 ? 'Showing 30 matches. Refine your search.'
+                    : records.length ? `${records.length} matching ${records.length === 1 ? 'record' : 'records'}`
+                    : 'No matching records';
             } catch (error) {
-                if (!signal.aborted && this.query.trim() === query) this.message = 'Search unavailable. Try again.';
+                if (!signal.aborted && this.query.trim() === query) {
+                    this.matches = local;
+                    this.message = local.length ? '' : 'Search unavailable. Try again.';
+                }
             }
-        },
-        replaceOptions(options, expand, preferredValue) {
-            const select = this.$refs.select;
-            const selected = select.selectedOptions[0];
-            const matches = [...(options ?? [])];
-            if (!expand && selected?.value && !matches.some(option => option.value === selected.value)) {
-                matches.unshift(selected);
-            }
-            select.replaceChildren(this.$refs.placeholder, ...matches);
-            select.value = preferredValue || (matches.some(option => option.value === selected?.value) ? selected.value : '');
-            select.size = expand ? Math.max(2, Math.min(matches.length + 1, 6)) : 1;
         },
     };
 }

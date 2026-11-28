@@ -22,7 +22,7 @@ $results = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Rank</th><th>Student</th><th>Total (500)</th><th>Percentage</th><th>Grade</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Rank</th><th>Student</th><th>Total (500)</th><th>Percentage</th><th>Grade</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach(collect($results)->sortBy('rank') as $r)
         @php $pass=$r['status']==='Pass'; @endphp
@@ -38,7 +38,7 @@ $results = [
             </td>
             <td class="text-center"><span class="px-2 py-0.5 rounded-full text-xs font-bold {{ $pass ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{$r['grade']}}</span></td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $pass ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{$r['status']}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold">View</a></td>
+            <td class="row-action-cell"><x-row-action icon="view" label="View" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

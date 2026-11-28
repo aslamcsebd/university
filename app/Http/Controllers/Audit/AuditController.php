@@ -11,7 +11,7 @@ class AuditController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Activity::with('causer')->latest();
+        $query = Activity::with('causer')->latest()->orderByDesc('id');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
@@ -32,9 +32,9 @@ class AuditController extends Controller
             $query->whereDate('created_at', '<=', $request->date_to);
         }
 
-        $logs = $query->paginate(20)->withQueryString();
+        $logs = $query->paginate($this->adminRowsPerPage())->withQueryString();
 
-        $loginAudits = LoginAudit::with('user')->latest()->take(10)->get();
+        $loginAudits = LoginAudit::with('user')->latest()->orderByDesc('id')->take(10)->get();
 
         return view('audit.index', compact('logs', 'loginAudits'));
     }

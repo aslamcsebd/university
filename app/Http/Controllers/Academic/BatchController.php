@@ -13,10 +13,10 @@ class BatchController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Batch::with(['program.department', 'academicSession'])->withCount('sections')->latest();
+        $query = Batch::with(['program.department', 'academicSession'])->withCount('sections')->latest()->orderByDesc('id');
         if ($request->filled('search'))  { $query->where('name', 'like', '%'.$request->search.'%'); }
         if ($request->filled('program')) { $query->where('program_id', $request->program); }
-        $batches  = $query->paginate(20)->withQueryString();
+        $batches  = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $programs = Program::with('department')->where('is_active', true)->orderBy('name')->get();
         $sessions = AcademicSession::orderBy('name')->get();
         return view('academic.batches.index', compact('batches', 'programs', 'sessions'));

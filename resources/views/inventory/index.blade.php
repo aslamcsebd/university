@@ -29,9 +29,9 @@
                             <td class="px-5 py-3 text-gray-500">{{ $item->store?->name }}</td>
                             <td class="px-5 py-3 font-semibold {{ $item->isLowStock() ? 'text-red-600' : 'text-gray-900' }}">{{ $item->quantity }}</td>
                             <td class="px-5 py-3 text-gray-500">{{ $item->unit }}</td>
-                            <td class="px-5 py-3 text-right">
+                            <td class="row-action-cell px-5 py-3 text-right">
                                 @access('inventory.stock-in')
-<button onclick="document.getElementById('stockin-{{ $item->id }}').classList.toggle('hidden')" class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs hover:bg-blue-200">Stock In</button>
+<x-row-action icon="add" label="Stock In" show-label onclick="document.getElementById('stockin-{{ $item->id }}').classList.toggle('hidden')" />
 @endaccess
 
                                 @access('inventory.stock-in')

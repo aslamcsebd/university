@@ -15,7 +15,7 @@ $certs = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Student</th><th>Type</th><th>Course</th><th>Issued Date</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Student</th><th>Type</th><th>Course</th><th>Issued Date</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($certs as $c)
         <tr>
@@ -25,7 +25,7 @@ $certs = [
             <td class="text-gray-500">{{$c['course']}}</td>
             <td class="text-gray-500 text-xs">{{$c['issued']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $c['status']==='Issued' ? 'bg-green-100 text-green-700' : 'bg-amber-100 text-amber-700' }}">{{$c['status']}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold">Print</a></td>
+            <td class="row-action-cell"><x-row-action icon="print" label="Print" show-label href="#" /></td>
         </tr>
         @endforeach
         </tbody>

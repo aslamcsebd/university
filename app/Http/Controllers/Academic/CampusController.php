@@ -11,11 +11,11 @@ class CampusController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Campus::withCount('buildings')->latest();
+        $query = Campus::withCount('buildings')->latest()->orderByDesc('id');
         if ($request->filled('search')) {
             $query->where('name', 'like', '%'.$request->search.'%');
         }
-        $campuses = $query->paginate(20)->withQueryString();
+        $campuses = $query->paginate($this->adminRowsPerPage())->withQueryString();
         return view('academic.campuses.index', compact('campuses'));
     }
 

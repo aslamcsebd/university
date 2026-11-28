@@ -177,6 +177,14 @@ class OperationalWorkflowTest extends TestCase
         $alumnus = Student::create(['student_id' => 'ALUMNI-001', 'first_name' => 'Nadia', 'last_name' => 'Rahman', 'status' => 'graduated']);
         $this->actingAs($reader)->get(route('alumni.index'))->assertOk()->assertSee('ALUMNI-001')->assertDontSee('CURRENT-001');
         $this->get(route('admissions.id-cards'))->assertOk()->assertSee('CURRENT-001')->assertDontSee('ALUMNI-001');
+        $this->get(route('admissions.id-cards', ['search' => 'Arif Hasan']))
+            ->assertOk()->assertViewHas('students', fn ($students) => $students->total() === 1)
+            ->assertSee('CURRENT-001');
+        $this->get(route('admissions.id-cards', ['search' => 'CURRENT-001']))
+            ->assertOk()->assertViewHas('students', fn ($students) => $students->total() === 1);
+        $this->get(route('admissions.id-cards', ['preview_student' => $student->id]))
+            ->assertOk()->assertViewIs('admission.id-card-preview')->assertSee('CURRENT-001');
+        $this->get(route('admissions.id-cards', ['preview_student' => $alumnus->id]))->assertNotFound();
         $this->get(route('admissions.id-cards', ['print_students' => [$student->id]]))->assertOk()->assertSee('Arif Hasan')->assertSee('window.print()');
         $this->get(route('admissions.id-cards', ['print_students' => [$alumnus->id]]))->assertNotFound();
     }

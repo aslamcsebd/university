@@ -10,7 +10,9 @@ use App\Models\AcademicSession;
 use App\Models\Program;
 use App\Models\Student;
 use App\Models\StudentStatusHistory;
+use App\Models\University;
 use App\Services\AccessManagement;
+use App\Support\AdminDisplaySettings;
 use App\Support\PermissionCatalog;
 use App\Support\PersonOptions;
 use Illuminate\Http\Request;
@@ -27,7 +29,7 @@ class AdmissionController extends Controller
         }
         $transfers = StudentStatusHistory::with('student.program')
             ->where(fn ($query) => $query->where('new_status', 'transferred')->orWhere('old_status', 'transferred'))
-            ->orderByDesc('created_at')->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $studentOptions = collect();
         if (PermissionCatalog::canVisit($request->user(), 'admissions.transfer.store')) {
             $studentOptions = PersonOptions::initial($eligibleStudents, $request->old('student_id'), includeStatus: true);
@@ -64,21 +66,55 @@ class AdmissionController extends Controller
 
     public function idCardsIndex(Request $request)
     {
-        $data = $request->validate(['print_students' => 'sometimes|array|max:50', 'print_students.*' => 'uuid|distinct']);
-        $query = Student::with(['program', 'batch'])->active()->where('is_active', true)->orderBy('first_name')->orderBy('last_name');
-        if (! empty($data['print_students'])) {
+        $data = $request->validate([
+            'search' => 'nullable|string|max:255',
+            'preview_student' => 'sometimes|uuid',
+            'print_students' => 'sometimes|array|max:50',
+            'print_students.*' => 'uuid|distinct',
+        ]);
+        $query = Student::select('id', 'student_id', 'first_name', 'last_name', 'program_id', 'batch_id')
+            ->with(['program:id,name', 'batch:id,name'])
+            ->active()->where('is_active', true)->latest()->orderByDesc('id');
+
+        if (empty($data['preview_student']) && empty($data['print_students'])) {
+            $search = trim($data['search'] ?? '');
+            if ($search !== '') {
+                $words = preg_split('/\s+/u', $search, -1, PREG_SPLIT_NO_EMPTY);
+                $query->where(function ($matches) use ($search, $words) {
+                    $matches->whereLike('student_id', $search.'%')->orWhere(function ($names) use ($words) {
+                        foreach ($words as $word) {
+                            $names->where(fn ($name) => $name->whereLike('first_name', '%'.$word.'%')
+                                ->orWhereLike('last_name', '%'.$word.'%'));
+                        }
+                    });
+                });
+            }
+            $students = $query->paginate($this->adminRowsPerPage())->withQueryString();
+
+            return view('admission.id-cards', compact('students', 'search'));
+        }
+
+        $query->addSelect('photo');
+        if (isset($data['preview_student'])) {
+            $student = $query->whereKey($data['preview_student'])->firstOrFail();
+        } else {
             $students = $query->whereKey($data['print_students'])->get();
             abort_if($students->isEmpty(), 404);
-            return view('students.print-cards', ['students' => $students, 'title' => 'Student ID Cards']);
         }
-        $students = $query->paginate(50)->withQueryString();
+        $university = University::current(['name', 'logo']);
+        $universityName = $university?->name ?: (AdminDisplaySettings::layout()['general.university_name'] ?? config('app.name'));
 
-        return view('admission.id-cards', compact('students'));
+        if (isset($student)) {
+            return view('admission.id-card-preview', compact('student', 'university', 'universityName'));
+        }
+
+        return view('admission.print-id-cards', compact('students', 'university', 'universityName'));
     }
 
     public function index(Request $request)
     {
-        $query = AdmissionApplication::with(['program', 'admissionStatus', 'academicSession'])->latest();
+        $query = AdmissionApplication::with(['program:id,name', 'admissionStatus:id,name,color', 'academicSession:id,name'])
+            ->latest()->orderByDesc('id');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
@@ -90,10 +126,13 @@ class AdmissionController extends Controller
         if ($request->filled('program')) { $query->where('program_id', $request->program); }
         if ($request->filled('session')) { $query->where('academic_session_id', $request->session); }
 
-        $applications = $query->paginate(20)->withQueryString();
-        $statuses     = AdmissionStatus::orderBy('order')->get();
-        $programs     = Program::where('is_active', true)->orderBy('name')->get();
-        $sessions     = AcademicSession::orderByDesc('created_at')->get();
+        $applications = $query->paginate($this->adminRowsPerPage(), [
+            'id', 'program_id', 'academic_session_id', 'status_id', 'applicant_name', 'email', 'created_at', 'status',
+        ])->withQueryString();
+        $statuses = AdmissionStatus::select('id', 'name', 'color')->withCount('applications')
+            ->orderBy('order')->orderBy('id')->get();
+        $programs = Program::where('is_active', true)->orderBy('name')->get(['id', 'name', 'level']);
+        $sessions = AcademicSession::latest()->orderByDesc('id')->get(['id', 'name']);
 
         return view('admission.index', compact('applications', 'statuses', 'programs', 'sessions'));
     }

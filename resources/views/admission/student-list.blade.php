@@ -21,7 +21,7 @@ $students = [
         <select class="form-select" style="width:160px;"><option>All Courses</option></select>
     </div>
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Semester</th><th>Batch</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Semester</th><th>Batch</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($students as $s)
         <tr>
@@ -31,7 +31,7 @@ $students = [
             <td class="text-gray-500">{{$s['semester']}}</td>
             <td class="text-gray-500">{{$s['batch']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $s['status']==='Active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">{{$s['status']}}</span></td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">View</a><a href="#" class="text-xs text-amber-600 font-semibold">Edit</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="view" label="View" href="#" /><x-row-action icon="edit" label="Edit" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

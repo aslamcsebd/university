@@ -19,12 +19,21 @@ use Illuminate\Validation\ValidationException;
 
 class HostelController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $hostels   = Hostel::withCount('rooms')->with('campus')->latest()->paginate(20)->withQueryString();
-        $campuses  = Campus::where('is_active',true)->get();
-        $roomTypes = HostelRoomType::all();
-        return view('facilities.hostel', compact('hostels','campuses','roomTypes'));
+        $perPage = $this->adminRowsPerPage();
+        $hostels = Hostel::withCount('rooms')->with('campus:id,name')->latest()->orderByDesc('id')
+            ->paginate($perPage)->withQueryString();
+        $roomTypes = HostelRoomType::latest()->orderByDesc('id')
+            ->simplePaginate($perPage, ['id', 'name', 'capacity', 'status'], 'room_types_page')
+            ->withQueryString()->fragment('room-types');
+
+        $actor = $request->user();
+        $campuses = PermissionCatalog::canVisit($actor, 'hostel.store') || PermissionCatalog::canVisit($actor, 'hostel.update')
+            ? Campus::where('is_active', true)->orderBy('name')->get(['id', 'name'])
+            : collect();
+
+        return view('facilities.hostel', compact('hostels', 'campuses', 'roomTypes'));
     }
 
     public function store(Request $request)
@@ -64,7 +73,7 @@ class HostelController extends Controller
 
     public function roomsIndex(Hostel $hostel)
     {
-        $rooms     = $hostel->rooms()->with('roomType')->paginate(20);
+        $rooms     = $hostel->rooms()->with('roomType')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage());
         $roomTypes = HostelRoomType::all();
         return view('facilities.hostel-rooms', compact('hostel','rooms','roomTypes'));
     }
@@ -133,7 +142,7 @@ class HostelController extends Controller
         }
 
         $allocations = HostelAllocation::with('room.hostel', 'student:id,first_name,last_name')
-            ->latest()->paginate(20);
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage());
         $rooms = collect();
         $students = collect();
 

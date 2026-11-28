@@ -17,7 +17,7 @@ class StaffController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Staff::with(['department', 'designation'])->latest();
+        $query = Staff::with(['department', 'designation'])->latest()->orderByDesc('id');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
@@ -31,7 +31,7 @@ class StaffController extends Controller
         if ($request->filled('type'))        { $query->where('employment_type', $request->type); }
         if ($request->filled('status'))      { $query->where('is_active', $request->status === 'active'); }
 
-        $staff        = $query->where('is_teacher', false)->paginate(20)->withQueryString();
+        $staff        = $query->where('is_teacher', false)->paginate($this->adminRowsPerPage())->withQueryString();
         $departments  = Department::where('is_active', true)->orderBy('name')->get();
         $designations = Designation::where('is_active', true)->orderBy('name')->get();
         $workShifts   = WorkShift::where('is_active', true)->orderBy('name')->get();
@@ -108,7 +108,7 @@ class StaffController extends Controller
     public function show(Staff $staff)
     {
         $staff->load(['department', 'designation', 'workShift', 'user', 'notes.creator', 'leaveBalances.leaveType']);
-        $recentLeaves = $staff->leaveApplications()->with('leaveType')->latest()->take(5)->get();
+        $recentLeaves = $staff->leaveApplications()->with('leaveType')->latest()->orderByDesc('id')->take(5)->get();
         $payrolls     = $staff->payrolls()->orderByDesc('year')->orderByDesc('month')->take(6)->get();
         return view('hr.staff.show', compact('staff', 'recentLeaves', 'payrolls'));
     }

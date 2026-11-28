@@ -23,7 +23,7 @@ $roles = [
             <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">{{$r['users']}} users</span>
         </div>
         <p class="text-xs text-gray-500 mb-3">{{$r['desc']}}</p>
-        <div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit Permissions</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div>
+        <div class="flex gap-3"><x-row-action icon="edit" label="Edit Permissions" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div>
     </div>
     @endforeach
 </div>

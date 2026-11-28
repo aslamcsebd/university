@@ -12,11 +12,11 @@ class ProgramController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Program::with(['department.faculty'])->withCount('batches')->latest();
+        $query = Program::with(['department.faculty'])->withCount('batches')->latest()->orderByDesc('id');
         if ($request->filled('search'))     { $query->where('name', 'like', '%'.$request->search.'%'); }
         if ($request->filled('department')) { $query->where('department_id', $request->department); }
         if ($request->filled('level'))      { $query->where('level', $request->level); }
-        $programs    = $query->paginate(20)->withQueryString();
+        $programs    = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $departments = Department::with('faculty')->where('type', 'academic')->where('is_active', true)->orderBy('name')->get();
         $levels      = ['certificate', 'diploma', 'bachelor', 'master', 'phd', 'other'];
         return view('academic.programs.index', compact('programs', 'departments', 'levels'));

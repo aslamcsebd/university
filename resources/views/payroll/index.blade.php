@@ -63,7 +63,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Tax</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Net</th>
                     <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>
+                    <th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -78,24 +78,23 @@
                     <td class="px-5 py-3 text-gray-700">{{ number_format($payroll->gross, 2) }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ number_format($payroll->tax, 2) }}</td>
                     <td class="px-5 py-3 font-semibold text-gray-900">{{ number_format($payroll->net_salary, 2) }}</td>
-                    <td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-xs {{ $payroll->status_color }}">{{ ucfirst($payroll->status) }}</span></td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$payroll" /></td><td class="px-5 py-3 text-right">
-                        <div class="flex items-center justify-end gap-1">
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$payroll" hide-label /></td><td class="row-action-cell px-5 py-3 text-right">
+                        <div class="row-actions">
                             @if($payroll->status === 'draft')
                                 @access('payroll.approve')
                                 <form method="POST" action="{{ route('payroll.approve', $payroll) }}">@csrf
-                                    <button type="submit" class="px-2 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">Approve</button>
+                                    <x-row-action icon="approve" label="Approve" show-label type="submit" />
                                 </form>
                                 @endaccess
                                 @access('payroll.destroy')
                                 <form method="POST" action="{{ route('payroll.destroy', $payroll) }}" data-confirm="Delete?">@csrf @method('DELETE')
-                                    <button type="submit" class="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                                    <x-row-action icon="delete" label="Delete" type="submit" />
                                 </form>
                                 @endaccess
                             @elseif($payroll->status === 'approved')
                                 @access('payroll.paid')
                                 <form method="POST" action="{{ route('payroll.paid', $payroll) }}">@csrf
-                                    <button type="submit" class="px-2 py-1 bg-green-600 text-white rounded text-xs hover:bg-green-700">Mark Paid</button>
+                                    <x-row-action icon="payment" label="Mark Paid" show-label type="submit" />
                                 </form>
                                 @endaccess
                             @else
@@ -105,7 +104,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="9" class="px-5 py-12 text-center text-gray-400">No payrolls for this period. Click "Generate Payrolls" above.</td></tr>
+                <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No payrolls for this period. Click "Generate Payrolls" above.</td></tr>
                 @endforelse
             </tbody>
         </table>

@@ -11,7 +11,7 @@ class BookController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Book::with('category')->latest();
+        $query = Book::with('category')->latest()->orderByDesc('id');
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
                 $q->where('title', 'like', '%' . $request->search . '%')
@@ -22,7 +22,7 @@ class BookController extends Controller
         if ($request->filled('category')) {
             $query->where('category_id', $request->category);
         }
-        $books      = $query->paginate(20)->withQueryString();
+        $books      = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $categories = BookCategory::orderBy('name')->get();
         return view('library-mgmt.book-list', compact('books', 'categories'));
     }

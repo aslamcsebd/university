@@ -18,7 +18,7 @@ $records = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Staff ID</th><th>Name</th><th>Date</th><th>Time Slot</th><th>Subject</th><th>Room</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Staff ID</th><th>Name</th><th>Date</th><th>Time Slot</th><th>Subject</th><th>Room</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($records as $r)
         <tr>
@@ -29,7 +29,7 @@ $records = [
             <td><span class="px-2 py-0.5 bg-blue-50 text-blue-600 rounded text-xs font-bold">{{$r['subject']}}</span></td>
             <td class="text-gray-500">{{$r['room']}}</td>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $r['status']==='Present' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' }}">{{$r['status']}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Edit</a></td>
+            <td class="row-action-cell"><x-row-action icon="edit" label="Edit" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

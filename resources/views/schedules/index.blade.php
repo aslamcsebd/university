@@ -26,19 +26,19 @@
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden mb-4">
             <div class="px-5 py-3 bg-gray-50 border-b border-gray-100"><h3 class="font-semibold text-gray-900">{{ $dayName }}</h3></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Time</th><th class="text-left px-5 py-2 font-medium text-gray-600">Course</th><th class="text-left px-5 py-2 font-medium text-gray-600">Section</th><th class="text-left px-5 py-2 font-medium text-gray-600">Room</th><th class="text-left px-5 py-2 font-medium text-gray-600">Active</th><th class="text-right px-5 py-2 font-medium text-gray-600">Action</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Time</th><th class="text-left px-5 py-2 font-medium text-gray-600">Course</th><th class="text-left px-5 py-2 font-medium text-gray-600">Section</th><th class="text-left px-5 py-2 font-medium text-gray-600">Room</th><th class="text-left px-5 py-2 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
-                    @foreach($daySchedules->sortBy('start_time') as $sch)
+                    @foreach($daySchedules as $sch)
                     <tr class="hover:bg-gray-50">
                         <td class="px-5 py-2 text-gray-700 font-medium">{{ $sch->start_time }} – {{ $sch->end_time }}</td>
                         <td class="px-5 py-2"><p class="font-medium text-gray-900">{{ $sch->sessionCourse?->course?->name }}</p><p class="text-xs text-gray-400">{{ $sch->sessionCourse?->course?->code }}</p></td>
                         <td class="px-5 py-2 text-gray-500">{{ $sch->sessionCourse?->section?->name ?? '—' }}</td>
                         <td class="px-5 py-2 text-gray-500">{{ $sch->room?->name ?? '—' }}</td>
                         <td class="px-5 py-2"><x-record-status-switch :record="$sch" /></td>
-                        <td class="px-5 py-2 text-right">
+                        <td class="row-action-cell px-5 py-2 text-right">
                             @access('schedules.destroy')
                             <form method="POST" action="{{ route('schedules.destroy', $sch) }}" data-confirm="Remove?">@csrf @method('DELETE')
-                                <button type="submit" class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs hover:bg-red-200">Remove</button>
+                                <x-row-action icon="delete" label="Remove" type="submit" />
                             </form>
                             @endaccess
                         </td>

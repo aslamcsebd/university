@@ -13,7 +13,7 @@ class ItemIssueController extends Controller
     public function issueIndex(Request $request)
     {
         $items  = Item::where('quantity', '>', 0)->orderBy('name')->get();
-        $recent = ItemIssue::with('item')->latest()->take(10)->get();
+        $recent = ItemIssue::with('item')->latest()->orderByDesc('id')->take(10)->get();
         return view('inventory.issue-item', compact('items', 'recent'));
     }
 
@@ -44,7 +44,7 @@ class ItemIssueController extends Controller
     {
         $issues = ItemIssue::with('item')
             ->when($request->search, fn($q) => $q->whereHas('item', fn($i) => $i->where('name', 'like', '%' . $request->search . '%')))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('inventory.issue-return', compact('issues'));
     }
 

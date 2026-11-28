@@ -19,8 +19,8 @@ class ScheduleController extends Controller
 
         $schedules = ClassSchedule::with(['sessionCourse.course', 'sessionCourse.section.batch', 'room'])
             ->whereHas('sessionCourse', fn($q) => $semester ? $q->where('semester_id', $semester->id) : $q)
-            ->orderBy('day_of_week')->orderBy('start_time')
-            ->paginate(50)->withQueryString();
+            ->orderBy('day_of_week')->orderByDesc('start_time')->orderByDesc('id')
+            ->paginate($this->adminRowsPerPage())->withQueryString();
 
         $semesters      = Semester::with('academicSession')->orderByDesc('created_at')->get();
         $days           = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];

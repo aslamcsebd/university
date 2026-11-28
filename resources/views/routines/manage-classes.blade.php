@@ -20,7 +20,7 @@ $classes = [
         <input placeholder="Search..." class="form-input" style="max-width:200px;">
     </div>
     <table>
-        <thead><tr><th>ID</th><th>Subject</th><th>Staff</th><th>Room</th><th>Day</th><th>Time</th><th>Section</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Subject</th><th>Staff</th><th>Room</th><th>Day</th><th>Time</th><th>Section</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($classes as $c)
         <tr>
@@ -32,7 +32,7 @@ $classes = [
             <td class="font-semibold text-gray-900">{{$c['time']}}</td>
             <td class="text-gray-500">{{$c['section']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $c['status']==='Active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{$c['status']}}</span></td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

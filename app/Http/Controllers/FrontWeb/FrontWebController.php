@@ -13,7 +13,7 @@ class FrontWebController extends Controller
 {
     public function slidersIndex()
     {
-        $sliders = Slider::orderBy('order')->get();
+        $sliders = Slider::latest()->orderByDesc('id')->get();
         return view('frontweb.sliders', compact('sliders'));
     }
 
@@ -44,7 +44,7 @@ class FrontWebController extends Controller
 
     public function newsIndex()
     {
-        $news = FrontNews::with('author')->latest()->paginate(20);
+        $news = FrontNews::with('author')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage());
         return view('frontweb.news', compact('news'));
     }
 

@@ -17,16 +17,15 @@ $purposes = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>#</th><th>Name</th><th>Description</th><th>Visits</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Name</th><th>Description</th><th>Visits</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($purposes as $p)
         <tr>
-            <td class="text-gray-400">{{$p['id']}}</td>
             <td class="font-bold text-gray-900">{{$p['name']}}</td>
             <td class="text-gray-500 text-xs">{{$p['description']}}</td>
             <td class="text-center font-bold text-gray-900">{{$p['count']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">{{$p['status']}}</span></td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

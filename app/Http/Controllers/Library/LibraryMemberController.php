@@ -15,7 +15,7 @@ class LibraryMemberController extends Controller
         $members = LibraryMember::where('person_type', 'student')
             ->when($request->search, fn($q) => $q->where('name', 'like', '%' . $request->search . '%')
                 ->orWhere('member_no', 'like', '%' . $request->search . '%'))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $students = Student::orderBy('first_name')->get();
         return view('library-mgmt.student-members', compact('members', 'students'));
     }
@@ -25,7 +25,7 @@ class LibraryMemberController extends Controller
         $members = LibraryMember::where('person_type', 'staff')
             ->when($request->search, fn($q) => $q->where('name', 'like', '%' . $request->search . '%')
                 ->orWhere('member_no', 'like', '%' . $request->search . '%'))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $staffList = Staff::where('is_active', true)->orderBy('first_name')->get();
         return view('library-mgmt.staff-members', compact('members', 'staffList'));
     }
@@ -34,7 +34,7 @@ class LibraryMemberController extends Controller
     {
         $members = LibraryMember::where('person_type', 'outsider')
             ->when($request->search, fn($q) => $q->where('name', 'like', '%' . $request->search . '%'))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('library-mgmt.outsider-members', compact('members'));
     }
 

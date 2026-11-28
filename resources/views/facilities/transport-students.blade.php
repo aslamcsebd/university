@@ -23,7 +23,7 @@
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Boarding Stop</th>
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Start Date</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                    <th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
+                    <th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -36,11 +36,11 @@
                     <td class="px-4 py-3 text-gray-500">{{ $alloc->stop?->name ?? '—' }}</td>
                     <td class="px-4 py-3 text-gray-500">{{ $alloc->start_date->format('d M Y') }}</td>
                     <td class="px-4 py-3 text-center"><x-record-status-switch :record="$alloc" /></td>
-                    <td class="px-4 py-3 text-right">
+                    <td class="row-action-cell px-4 py-3 text-right">
                         @if($alloc->is_active)
                         <form method="POST" action="{{ route('transport.allocations.deactivate', $alloc) }}" data-confirm="Deactivate?">
                             @csrf @method('PATCH')
-                            <button type="submit" class="px-3 py-1 bg-orange-500 text-white rounded text-xs hover:bg-orange-600">Deactivate</button>
+                            <x-row-action icon="end" label="Deactivate" show-label danger type="submit" />
                         </form>
                         @endif
                     </td>

@@ -1,3 +1,6 @@
+@import './university-fonts.css';
+@import './admin.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -12,7 +15,7 @@ body[data-sidebar-loading]::after {
     left: 0;
     width: 32%;
     height: 3px;
-    background: #2563eb;
+    background: #6958ca;
     pointer-events: none;
     animation: sidebar-loading 1s ease-in-out infinite;
 }
@@ -32,18 +35,9 @@ body[data-sidebar-loading]::after {
    don't have to touch each blade file individually.
 ════════════════════════════════════════════════════════════════════ */
 
-/* ── Smooth colour transitions on everything ── */
-.dark *,
-.dark *::before,
-.dark *::after {
-    transition-property: background-color, border-color, color, fill, stroke;
-    transition-duration: 150ms;
-    transition-timing-function: ease;
-}
-
 /* ── Cards / white boxes ── */
 .dark .bg-white {
-    background-color: #1e293b !important; /* slate-800 */
+    background-color: var(--admin-surface, #1e293b) !important;
 }
 
 /* ── Page & main backgrounds ── */
@@ -60,8 +54,8 @@ body[data-sidebar-loading]::after {
 .dark .text-gray-800 { color: #e2e8f0 !important; }
 .dark .text-gray-700 { color: #cbd5e1 !important; }
 .dark .text-gray-600 { color: #94a3b8 !important; }
-.dark .text-gray-500 { color: #64748b !important; }
-.dark .text-gray-400 { color: #475569 !important; }
+.dark .text-gray-500 { color: var(--admin-muted, #64748b) !important; }
+.dark .text-gray-400 { color: var(--admin-muted, #475569) !important; }
 
 /* ── Hover bg ── */
 .dark .hover\:bg-gray-50:hover  { background-color: #1e293b !important; }
@@ -176,7 +170,7 @@ body[data-sidebar-loading]::after {
 /* ── Buttons: light variants ── */
 .dark .btn-light,
 .dark [class*="bg-white"][class*="border"] {
-    background-color: #1e293b !important;
+    background-color: var(--admin-surface, #1e293b) !important;
     border-color:     #334155 !important;
     color:            #e2e8f0 !important;
 }

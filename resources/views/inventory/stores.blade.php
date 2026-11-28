@@ -19,7 +19,7 @@
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Location</th>
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Incharge</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Items</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -29,13 +29,12 @@
                     <td class="px-4 py-3 text-gray-500">{{ $store->location ?? '—' }}</td>
                     <td class="px-4 py-3 text-gray-600">{{ $store->incharge ? $store->incharge->first_name . ' ' . $store->incharge->last_name : '—' }}</td>
                     <td class="px-4 py-3 text-center font-bold text-indigo-600">{{ $store->items_count }}</td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$store" /></td><td class="px-4 py-3 text-right">
-                        <div class="flex justify-end gap-2">
-                            <button onclick='openEditStore({{ json_encode($store) }})'
-                                    class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$store" /></td><td class="row-action-cell px-4 py-3 text-right">
+                        <div class="row-actions">
+                            <x-row-action icon="edit" label="Edit" onclick='openEditStore({{ json_encode($store) }})' />
                             <form method="POST" action="{{ route('stores.destroy', $store) }}" data-confirm="Delete store?">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Delete</button>
+                                <x-row-action icon="delete" label="Delete" type="submit" />
                             </form>
                         </div>
                     </td>

@@ -11,10 +11,10 @@ class BuildingController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Building::with('campus')->withCount('rooms')->latest();
+        $query = Building::with('campus')->withCount('rooms')->latest()->orderByDesc('id');
         if ($request->filled('search'))  { $query->where('name', 'like', '%'.$request->search.'%'); }
         if ($request->filled('campus'))  { $query->where('campus_id', $request->campus); }
-        $buildings = $query->paginate(20)->withQueryString();
+        $buildings = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $campuses  = Campus::where('is_active', true)->orderBy('name')->get();
         return view('academic.buildings.index', compact('buildings', 'campuses'));
     }

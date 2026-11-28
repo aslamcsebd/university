@@ -13,10 +13,10 @@ class NoticeController extends Controller
 {
     public function noticesIndex(Request $request)
     {
-        $query = Notice::with(['category', 'creator'])->latest();
+        $query = Notice::with(['category', 'creator'])->latest()->orderByDesc('id');
         if ($request->filled('audience')) { $query->where('audience', $request->audience); }
         if ($request->filled('category')) { $query->where('category_id', $request->category); }
-        $notices    = $query->paginate(20)->withQueryString();
+        $notices    = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $categories = NoticeCategory::orderBy('name')->get();
         return view('communication.notices', compact('notices', 'categories'));
     }
@@ -54,7 +54,9 @@ class NoticeController extends Controller
     // Events
     public function eventsIndex()
     {
-        $events = Event::latest()->paginate(20)->withQueryString();
+        $events = Event::latest()->orderByDesc('id')->paginate($this->adminRowsPerPage(), [
+            'id', 'title', 'start_at', 'end_at', 'location', 'audience', 'is_published', 'status',
+        ])->withQueryString();
         return view('communication.events', compact('events'));
     }
 
@@ -71,7 +73,7 @@ class NoticeController extends Controller
         ]);
         $validated['is_published'] = $request->boolean('is_published', true);
         Event::create($validated);
-        return back()->with('success', 'Event created.');
+        return to_route('events.index')->with('success', 'Event created.');
     }
 
     public function destroyEvent(Event $event)
@@ -83,7 +85,7 @@ class NoticeController extends Controller
     // Notifications
     public function notificationsIndex()
     {
-        $notifications = Notification::where('user_id', auth()->id())->latest('created_at')->paginate(20);
+        $notifications = Notification::where('user_id', auth()->id())->latest('created_at')->orderByDesc('id')->paginate($this->adminRowsPerPage());
         // Mark all as read
         Notification::where('user_id', auth()->id())->whereNull('read_at')->update(['read_at' => now()]);
         return view('communication.notifications', compact('notifications'));

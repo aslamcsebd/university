@@ -30,7 +30,7 @@ $totalFine=array_sum(array_column($history,'fine'));
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden mb-5">
     <div class="px-5 py-3 border-b border-gray-200"><span class="font-semibold text-gray-900 text-sm">📖 Currently Borrowed</span></div>
     <table>
-        <thead><tr><th>Book</th><th>Category</th><th>Issued</th><th>Due Date</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Book</th><th>Category</th><th>Issued</th><th>Due Date</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($borrowed as $b)
         <tr>
@@ -42,7 +42,7 @@ $totalFine=array_sum(array_column($history,'fine'));
             <td class="text-gray-500 text-xs">{{$b['issued']}}</td>
             <td class="font-semibold text-xs {{ $b['status']==='Overdue' ? 'text-red-500' : 'text-gray-900' }}">{{$b['due']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $b['status']==='Active' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{$b['status']}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold">Renew</a></td>
+            <td class="row-action-cell"><x-row-action icon="return" label="Renew" show-label href="#" /></td>
         </tr>
         @endforeach
         </tbody>

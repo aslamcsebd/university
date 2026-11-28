@@ -12,7 +12,7 @@ $records = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Person</th><th>Item</th><th>Qty</th><th>Issued</th><th>Due</th><th>Status</th><th>Condition</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Person</th><th>Item</th><th>Qty</th><th>Issued</th><th>Due</th><th>Status</th><th>Condition</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($records as $r)
         @php $colors=['Issued'=>'bg-blue-100 text-blue-700','Returned'=>'bg-green-100 text-green-700','Overdue'=>'bg-red-100 text-red-700']; @endphp
@@ -25,7 +25,7 @@ $records = [
             <td class="text-gray-500 text-xs">{{$r['due']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $colors[$r['status']] ?? 'bg-gray-100 text-gray-600' }}">{{$r['status']}}</span></td>
             <td class="text-gray-500 text-xs">{{$r['condition']}}</td>
-            <td><a href="#" class="text-xs text-green-600 font-semibold">Return</a></td>
+            <td class="row-action-cell"><x-row-action icon="return" label="Return" show-label href="#" /></td>
         </tr>
         @endforeach
         </tbody>

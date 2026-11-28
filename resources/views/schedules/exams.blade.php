@@ -7,7 +7,7 @@
         <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">Exam Timetable {{ $semester ? '— '.$semester->name : '' }}</h2></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Date</th><th class="text-left px-5 py-2 font-medium text-gray-600">Course</th><th class="text-left px-5 py-2 font-medium text-gray-600">Time</th><th class="text-left px-5 py-2 font-medium text-gray-600">Room</th><th class="text-left px-5 py-2 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Date</th><th class="text-left px-5 py-2 font-medium text-gray-600">Course</th><th class="text-left px-5 py-2 font-medium text-gray-600">Time</th><th class="text-left px-5 py-2 font-medium text-gray-600">Room</th><th class="text-left px-5 py-2 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($schedules as $sch)
                     <tr class="hover:bg-gray-50">
@@ -16,17 +16,17 @@
                         <td class="px-5 py-2 text-gray-500">{{ $sch->start_time }} – {{ $sch->end_time }}</td>
                         <td class="px-5 py-2 text-gray-500">{{ $sch->room?->name ?? '—' }}</td>
                         <td class="px-5 py-2"><span class="px-2 py-0.5 rounded-full text-xs {{ $sch->is_published ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700' }}">{{ $sch->is_published ? 'Published' : 'Draft' }}</span></td>
-                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$sch" /></td><td class="px-5 py-2 text-right flex items-center justify-end gap-1">
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$sch" /></td><td class="row-action-cell px-5 py-2 text-right flex items-center justify-end gap-1">
                             @if(!$sch->is_published)
                             @access('exam-schedules.publish')
                             <form method="POST" action="{{ route('exam-schedules.publish', $sch) }}">@csrf
-                                <button type="submit" class="px-2 py-1 bg-green-600 text-white rounded text-xs hover:bg-green-700">Publish</button>
+                                <x-row-action icon="publish" label="Publish" show-label type="submit" />
                             </form>
                             @endaccess
                             @endif
                             @access('exam-schedules.destroy')
                             <form method="POST" action="{{ route('exam-schedules.destroy', $sch) }}" data-confirm="Delete?">@csrf @method('DELETE')
-                                <button type="submit" class="p-1 text-gray-400 hover:text-red-600 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                                <x-row-action icon="delete" label="Delete" type="submit" />
                             </form>
                             @endaccess
                         </td>

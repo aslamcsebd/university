@@ -30,7 +30,7 @@ $statusClasses = [
                 <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Course</th>
                 <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Date</th>
                 <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
-                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+                <th class="row-action-heading px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
@@ -45,10 +45,10 @@ $statusClasses = [
             <td class="px-4 py-3">
                 <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $statusClasses[$e['status']] }}">{{$e['status']}}</span>
             </td>
-            <td class="px-4 py-3">
-                <div class="flex items-center gap-3">
-                    <a href="#" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Edit</a>
-                    <a href="#" class="text-xs font-semibold text-red-500 hover:text-red-700">Delete</a>
+            <td class="row-action-cell px-4 py-3">
+                <div class="row-actions">
+                    <x-row-action icon="edit" label="Edit" href="#" />
+                    <x-row-action icon="delete" label="Delete" href="#" />
                 </div>
             </td>
         </tr>

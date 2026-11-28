@@ -11,11 +11,11 @@ class DepartmentController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Department::with('faculty')->withCount('programs')->latest();
+        $query = Department::with('faculty')->withCount('programs')->latest()->orderByDesc('id');
         if ($request->filled('search'))  { $query->where('name', 'like', '%'.$request->search.'%'); }
         if ($request->filled('faculty')) { $query->where('faculty_id', $request->faculty); }
         if ($request->filled('type'))    { $query->where('type', $request->type); }
-        $departments = $query->paginate(20)->withQueryString();
+        $departments = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $faculties   = Faculty::where('is_active', true)->orderBy('name')->get();
         return view('academic.departments.index', compact('departments', 'faculties'));
     }

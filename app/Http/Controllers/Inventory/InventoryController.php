@@ -21,14 +21,14 @@ class InventoryController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Item::with(['category','store'])->latest();
+        $query = Item::with(['category','store'])->latest()->orderByDesc('id');
         if ($request->filled('search'))   { $query->where('name','like','%'.$request->search.'%'); }
         if ($request->filled('category')) { $query->where('category_id',$request->category); }
-        $items      = $query->paginate(20)->withQueryString();
+        $items      = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $categories = ItemCategory::orderBy('name')->get();
         $stores     = Store::orderBy('name')->get();
         $lowStock   = Item::whereRaw('quantity <= min_threshold')->count();
-        $issues = ItemIssue::with('item')->orderByDesc('issued_at')->paginate(10, pageName: 'issues_page')->withQueryString();
+        $issues = ItemIssue::with('item')->orderByDesc('issued_at')->orderByDesc('id')->paginate($this->adminRowsPerPage(), pageName: 'issues_page')->withQueryString();
         $recipients = [];
         if (PermissionCatalog::canVisit($request->user(), 'inventory.issue')) {
             $recipients = [
@@ -119,7 +119,7 @@ class InventoryController extends Controller
     // Suppliers
     public function suppliersIndex()
     {
-        $suppliers = Supplier::withCount('stocks')->orderBy('name')->paginate(20);
+        $suppliers = Supplier::withCount('stocks')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage());
         return view('inventory.suppliers', compact('suppliers'));
     }
 

@@ -46,29 +46,26 @@
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Scholarship</th><th class="text-left px-5 py-3 font-medium text-gray-600">Semester</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Applied</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
+            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Scholarship</th><th class="text-left px-5 py-3 font-medium text-gray-600">Semester</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Applied</th><th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($applications as $app)
                 <tr class="hover:bg-gray-50">
                     <td class="px-5 py-3"><p class="font-medium text-gray-900">{{ $app->student?->full_name }}</p><p class="text-xs font-mono text-purple-600">{{ $app->student?->student_id }}</p></td>
                     <td class="px-5 py-3 text-gray-500">{{ $app->scholarship?->name }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $app->semester?->name ?? '—' }}</td>
-                    <td class="px-5 py-3">
-                        @php $sc=['pending'=>'bg-yellow-100 text-yellow-700','approved'=>'bg-green-100 text-green-700','rejected'=>'bg-red-100 text-red-700','revoked'=>'bg-gray-100 text-gray-600']; @endphp
-                        <span class="px-2 py-0.5 rounded-full text-xs {{ $sc[$app->status]??'' }}">{{ ucfirst($app->status) }}</span>
-                    </td>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$app" hide-label /></td>
                     <td class="px-5 py-3 text-gray-500">{{ $app->created_at->format('d M Y') }}</td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$app" /></td><td class="px-5 py-3 text-right">
+                    <td class="row-action-cell px-5 py-3 text-right">
                         @if($app->status === 'pending')
-                        <div class="flex items-center justify-end gap-1">
+                        <div class="row-actions">
                             @access('scholarships.approve')
                             <form method="POST" action="{{ route('scholarships.approve', $app) }}">@csrf
-                                <button type="submit" class="px-2 py-1 bg-green-600 text-white rounded text-xs hover:bg-green-700">Approve</button>
+                                <x-row-action icon="approve" label="Approve" show-label type="submit" />
                             </form>
                             @endaccess
                             @access('scholarships.reject')
                             <form method="POST" action="{{ route('scholarships.reject', $app) }}">@csrf
-                                <button type="submit" class="px-2 py-1 bg-red-600 text-white rounded text-xs hover:bg-red-700">Reject</button>
+                                <x-row-action icon="reject" label="Reject" show-label type="submit" />
                             </form>
                             @endaccess
                         </div>
@@ -76,7 +73,7 @@
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="7" class="px-5 py-12 text-center text-gray-400">No applications found.</td></tr>
+                <tr><td colspan="6" class="px-5 py-12 text-center text-gray-400">No applications found.</td></tr>
                 @endforelse
             </tbody>
         </table>

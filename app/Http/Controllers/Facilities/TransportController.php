@@ -20,8 +20,8 @@ class TransportController extends Controller
 {
     public function index()
     {
-        $vehicles = Vehicle::withCount('routes')->orderBy('plate_no')->get();
-        $routes   = TransportRoute::with(['vehicle','stops'])->withCount('allocations')->get();
+        $vehicles = Vehicle::withCount('routes')->latest()->orderByDesc('id')->get();
+        $routes   = TransportRoute::with(['vehicle','stops'])->withCount('allocations')->latest()->orderByDesc('id')->get();
         return view('facilities.transport', compact('vehicles','routes'));
     }
 
@@ -152,7 +152,7 @@ class TransportController extends Controller
             return PersonOptions::search($request, $people, 'transport.allocate');
         }
 
-        $allocations = TransportAllocation::with(['route.vehicle', 'route.stops'])->latest()->paginate(20);
+        $allocations = TransportAllocation::with(['route.vehicle', 'route.stops'])->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $currentCounts = TransportAllocation::whereNull('end_date')->where('is_active', true)
             ->selectRaw('person_type, count(*) as aggregate')->groupBy('person_type')->pluck('aggregate', 'person_type');
         $people = $allocations->getCollection()->groupBy('person_type');

@@ -16,10 +16,10 @@ class LibraryController extends Controller
     // Books
     public function booksIndex(Request $request)
     {
-        $query = Book::with('category')->latest();
+        $query = Book::with('category')->latest()->orderByDesc('id');
         if ($request->filled('search'))   { $query->where(fn($q) => $q->where('title','like','%'.$request->search.'%')->orWhere('isbn','like','%'.$request->search.'%')->orWhere('author','like','%'.$request->search.'%')); }
         if ($request->filled('category')) { $query->where('category_id', $request->category); }
-        $books      = $query->paginate(20)->withQueryString();
+        $books      = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $categories = BookCategory::orderBy('name')->get();
         return view('library.books', compact('books', 'categories'));
     }
@@ -61,7 +61,7 @@ class LibraryController extends Controller
     // Members
     public function membersIndex(Request $request)
     {
-        $members = LibraryMember::latest()->paginate(20)->withQueryString();
+        $members = LibraryMember::latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $students = Student::active()->orderBy('first_name')->get();
         $staff    = Staff::where('is_active', true)->orderBy('first_name')->get();
         return view('library.members', compact('members', 'students', 'staff'));
@@ -88,7 +88,7 @@ class LibraryController extends Controller
     // Issue & Return
     public function issueIndex()
     {
-        $recentIssues = BookIssue::with(['book','member'])->latest()->take(10)->get();
+        $recentIssues = BookIssue::with(['book','member'])->latest()->orderByDesc('id')->take(10)->get();
         $books        = Book::where('available', '>', 0)->orderBy('title')->get();
         $members      = LibraryMember::where('is_active', true)->orderBy('member_no')->get();
         return view('library.issue', compact('recentIssues', 'books', 'members'));
@@ -134,10 +134,15 @@ class LibraryController extends Controller
 
     public function overdueIndex()
     {
-        $overdue = BookIssue::with(['book','member'])
-            ->whereIn('status', ['issued', 'overdue'])->where('due_date', '<', now())->get();
+        $asOf = now();
+        $overdue = BookIssue::with(['book:id,title', 'member:id,member_no'])
+            ->whereIn('status', ['issued', 'overdue'])
+            ->where('due_date', '<', $asOf)
+            ->orderByDesc('due_date')->orderByDesc('id')
+            ->paginate($this->adminRowsPerPage());
         // Update status
-        BookIssue::where('status','issued')->where('due_date','<',now())->update(['status'=>'overdue']);
+        BookIssue::where('status', 'issued')->where('due_date', '<', $asOf)->update(['status' => 'overdue']);
+
         return view('library.overdue', compact('overdue'));
     }
 }

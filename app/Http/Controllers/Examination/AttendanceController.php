@@ -49,7 +49,7 @@ class AttendanceController extends Controller
         $request->validate(['session_course_id' => 'required|exists:session_courses,id', 'date' => 'required|date']);
 
         $enrolled = StudentEnrollment::where('semester_id', SessionCourse::find($request->session_course_id)->semester_id)
-            ->where('status', 'active')->with('student')->get();
+            ->where('status', 'active')->with('student')->latest()->orderByDesc('id')->get();
 
         $existing = StudentAttendance::where('session_course_id', $request->session_course_id)
             ->where('date', $request->date)->pluck('status', 'student_id');
@@ -66,7 +66,7 @@ class AttendanceController extends Controller
     public function staffIndex(Request $request)
     {
         $date  = $request->get('date', now()->format('Y-m-d'));
-        $staff = Staff::with(['designation', 'workShift'])->where('is_active', true)->orderBy('first_name')->get();
+        $staff = Staff::with(['designation', 'workShift'])->where('is_active', true)->latest()->orderByDesc('id')->get();
         $existing = StaffAttendance::where('date', $date)->pluck('status', 'staff_id');
 
         return view('attendance.staff', compact('staff', 'date', 'existing'));

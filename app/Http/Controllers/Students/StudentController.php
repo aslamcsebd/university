@@ -18,7 +18,7 @@ class StudentController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Student::with(['program', 'batch'])->latest();
+        $query = Student::with(['program', 'batch'])->latest()->orderByDesc('id');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
@@ -32,7 +32,7 @@ class StudentController extends Controller
         if ($request->filled('batch'))   { $query->where('batch_id', $request->batch); }
         if ($request->filled('status'))  { $query->where('status', $request->status); }
 
-        $students = $query->paginate(20)->withQueryString();
+        $students = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $programs = Program::where('is_active', true)->orderBy('name')->get();
         $batches  = Batch::where('is_active', true)->orderBy('name')->get();
         $statuses = ['active', 'graduated', 'suspended', 'dropped', 'transferred', 'alumni'];
@@ -184,7 +184,7 @@ class StudentController extends Controller
 
     public function alumniIndex(Request $request)
     {
-        $query = Student::with(['program', 'batch'])->whereIn('status', ['graduated', 'alumni'])->latest();
+        $query = Student::with(['program', 'batch'])->whereIn('status', ['graduated', 'alumni'])->latest()->orderByDesc('id');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
@@ -195,7 +195,7 @@ class StudentController extends Controller
         }
         if ($request->filled('program')) { $query->where('program_id', $request->program); }
 
-        $students = $query->paginate(20)->withQueryString();
+        $students = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $programs = Program::where('is_active', true)->orderBy('name')->get();
 
         return view('students.alumni-list', compact('students', 'programs'));

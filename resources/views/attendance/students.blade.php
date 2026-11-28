@@ -1,25 +1,25 @@
 <x-app-layout>
     <x-slot name="title">Student Attendance</x-slot>
     <div class="mb-6"><h1 class="text-2xl font-bold text-gray-900">Student Attendance</h1><p class="text-sm text-gray-500 mt-1">Mark attendance for class sessions</p></div>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5" data-student-attendance x-data="studentAttendance(@js(route('attendance.students.list')))">
+    <div class="space-y-5" data-student-attendance x-data="studentAttendance(@js(route('attendance.students.list')))">
         <div class="bg-white rounded-xl border border-gray-200 p-5">
             <h3 class="font-semibold text-gray-900 mb-4">Select Class</h3>
-            <form id="attendanceForm" class="space-y-3">
-                <div><label class="block text-sm font-medium text-gray-700 mb-1">Course</label>
+            <form id="attendanceForm" class="flex flex-col gap-3 sm:flex-row sm:items-end">
+                <div class="flex-1"><label class="block text-sm font-medium text-gray-700 mb-1">Course</label>
                     <select id="courseSelect" x-ref="course" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">— Select Course —</option>
                         @foreach($sessionCourses as $sc)<option value="{{ $sc->id }}">{{ $sc->course?->name }} — {{ $sc->section?->name ?? 'No Section' }}</option>@endforeach
                     </select>
                 </div>
-                <div><label class="block text-sm font-medium text-gray-700 mb-1">Date</label><input type="date" id="dateInput" x-ref="date" value="{{ now()->format('Y-m-d') }}" max="{{ now()->format('Y-m-d') }}" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                <div class="sm:w-56"><label class="block text-sm font-medium text-gray-700 mb-1">Date</label><input type="date" id="dateInput" x-ref="date" value="{{ now()->format('Y-m-d') }}" max="{{ now()->format('Y-m-d') }}" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                 @access('attendance.students.mark')
                     @access('attendance.students.list')
-                        <button type="button" @click="loadStudents()" :disabled="loading" class="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Load Students</button>
+                        <button type="button" @click="loadStudents()" :disabled="loading" class="w-full sm:w-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 whitespace-nowrap">Load Students</button>
                     @endaccess
                 @endaccess
             </form>
         </div>
-        <div class="lg:col-span-2" id="attendancePanel" x-show="loaded" x-cloak>
+        <div id="attendancePanel" x-show="loaded" x-cloak>
             @access('attendance.students.mark')
             <form method="POST" action="{{ route('attendance.students.mark') }}" class="bg-white rounded-xl border border-gray-200 overflow-hidden">
                 @csrf

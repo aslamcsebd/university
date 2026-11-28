@@ -7,7 +7,7 @@
                     <th class="text-left px-5 py-3 font-medium text-gray-600">{{ $label }}</th>
                 @endforeach
                 <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th>
-                @if($actionsView)<th class="text-right px-5 py-3 font-medium text-gray-600">Actions</th>@endif
+                @if($actionsView)<th class="row-action-heading px-5 py-3 font-medium text-gray-600">Actions</th>@endif
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
@@ -18,7 +18,7 @@
                         <td class="px-5 py-3 text-gray-700">{{ $value instanceof \DateTimeInterface ? $value->format('d M Y') : ($value ?? '—') }}</td>
                     @endforeach
                     <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$record" /></td>
-                    @if($actionsView)<td class="px-5 py-3 text-right">@include($actionsView, ['record' => $record] + $actionData)</td>@endif
+                    @if($actionsView)<td class="row-action-cell px-5 py-3">@include($actionsView, ['record' => $record] + $actionData)</td>@endif
                 </tr>
             @empty
                 <tr><td colspan="{{ count($columns) + ($actionsView ? 2 : 1) }}" class="px-5 py-10 text-center text-gray-400">{{ $empty }}</td></tr>

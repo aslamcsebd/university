@@ -26,7 +26,7 @@ $apps = [
         <input placeholder="Search..." class="form-input" style="width:200px;">
     </div>
     <table>
-        <thead><tr><th>App ID</th><th>Name</th><th>Course</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>App ID</th><th>Name</th><th>Course</th><th>Date</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($apps as $a)
         @php $colors=['Pending'=>'bg-amber-100 text-amber-700','Approved'=>'bg-green-100 text-green-700','Rejected'=>'bg-red-100 text-red-700']; @endphp
@@ -36,7 +36,7 @@ $apps = [
             <td class="text-gray-500">{{$a['course']}}</td>
             <td class="text-gray-500">{{$a['date']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $colors[$a['status']] ?? 'bg-gray-100 text-gray-600' }}">{{$a['status']}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold">View</a></td>
+            <td class="row-action-cell"><x-row-action icon="view" label="View" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

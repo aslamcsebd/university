@@ -28,7 +28,7 @@ $activity = [
             <a href="/teacher/my-classes" class="text-xs text-blue-600 font-semibold">View All →</a>
         </div>
         <table>
-            <thead><tr><th>Subject</th><th>Students</th><th>Next Class</th><th>Action</th></tr></thead>
+            <thead><tr><th>Subject</th><th>Students</th><th>Next Class</th><th class="row-action-heading">Actions</th></tr></thead>
             <tbody>
             @foreach($classes as $c)
             <tr>
@@ -43,7 +43,7 @@ $activity = [
                 </td>
                 <td class="font-bold text-blue-600">{{$c['students']}}</td>
                 <td class="text-gray-500 text-xs">{{$c['next']}}</td>
-                <td><a href="/teacher/attendance" class="text-xs text-blue-600 font-semibold">Mark Attendance</a></td>
+                <td class="row-action-cell"><x-row-action icon="edit" label="Mark Attendance" show-label href="/teacher/attendance" /></td>
             </tr>
             @endforeach
             </tbody>

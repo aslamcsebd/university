@@ -28,7 +28,7 @@ $staff = [
         <select class="form-select w-48"><option>All Departments</option></select>
     </div>
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Email</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Email</th><th>Phone</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($staff as $s)
         <tr>
@@ -44,9 +44,9 @@ $staff = [
             <td class="text-gray-500 text-xs">{{$s['email']}}</td>
             <td class="text-gray-500 text-xs">{{$s['phone']}}</td>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $s['status']==='Active' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800' }}">{{$s['status']}}</span></td>
-            <td class="flex gap-2">
-                <a href="#" class="text-xs text-blue-600 font-semibold hover:underline">View</a>
-                <a href="#" class="text-xs text-amber-500 font-semibold hover:underline">Edit</a>
+            <td class="row-action-cell flex gap-2">
+                <x-row-action icon="view" label="View" href="#" />
+                <x-row-action icon="edit" label="Edit" href="#" />
             </td>
         </tr>
         @endforeach

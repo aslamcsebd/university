@@ -10,9 +10,9 @@ class FacultyController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Faculty::withCount(['departments', 'programs'])->latest();
+        $query = Faculty::withCount(['departments', 'programs'])->latest()->orderByDesc('id');
         if ($request->filled('search')) { $query->where('name', 'like', '%'.$request->search.'%'); }
-        $faculties = $query->paginate(20)->withQueryString();
+        $faculties = $query->paginate($this->adminRowsPerPage())->withQueryString();
         return view('academic.faculties.index', compact('faculties'));
     }
 

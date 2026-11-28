@@ -22,7 +22,7 @@ $fees = [
                 <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Amount</th>
                 <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Due Date</th>
                 <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Status</th>
-                <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Action</th>
+                <th class="row-action-heading px-4 py-3 text-left text-xs font-semibold text-gray-500 uppercase tracking-wide">Actions</th>
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
@@ -41,8 +41,8 @@ $fees = [
                     <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">{{$f['status']}}</span>
                 @endif
             </td>
-            <td class="px-4 py-3">
-                <a href="#" class="text-xs font-semibold text-blue-600 hover:text-blue-800">Collect</a>
+            <td class="row-action-cell px-4 py-3">
+                <x-row-action icon="payment" label="Collect" show-label href="#" />
             </td>
         </tr>
         @endforeach

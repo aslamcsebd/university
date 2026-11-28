@@ -24,7 +24,7 @@ $courses = [
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <div class="px-5 py-3 border-b border-gray-100 font-semibold text-gray-900 text-sm">Available Courses — Semester 1</div>
     <table>
-        <thead><tr><th>Code</th><th>Course Name</th><th>Credits</th><th>Staff</th><th>Enrolled</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Code</th><th>Course Name</th><th>Credits</th><th>Staff</th><th>Enrolled</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($courses as $c)
         <tr>
@@ -34,7 +34,7 @@ $courses = [
             <td class="text-gray-500 text-xs">{{$c['staff']}}</td>
             <td class="text-center text-gray-700">{{$c['enrolled']}}/{{$c['capacity']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $c['status']==='Open' ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700' }}">{{$c['status']}}</span></td>
-            <td>@if($c['status']==='Open')<a href="#" class="text-xs text-blue-600 font-semibold">Enroll</a>@else<span class="text-xs text-gray-400">Full</span>@endif</td>
+            <td class="row-action-cell">@if($c['status']==='Open')<x-row-action icon="add" label="Enroll" show-label href="#" />@else<span class="text-xs text-gray-400">Full</span>@endif</td>
         </tr>
         @endforeach
         </tbody>

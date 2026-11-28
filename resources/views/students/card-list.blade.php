@@ -3,7 +3,7 @@
         <input type="hidden" name="{{ $name }}" value="{{ $value }}">
     @endforeach
     @if($students->isNotEmpty() && $canPrint)
-        <button type="submit" x-bind:disabled="selected.length === 0" class="mb-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50">Print Selected</button>
+        <x-row-action icon="print" label="Print Selected" show-label type="submit" x-bind:disabled="selected.length === 0" class="mb-3" />
     @endif
     <div class="overflow-x-auto rounded-xl border border-gray-200 bg-white">
         <table class="w-full text-left text-sm text-gray-700">
@@ -24,7 +24,7 @@
                         <td class="px-4 py-3">{{ $student->program?->name ?? '—' }}</td>
                         <td class="px-4 py-3">{{ $student->batch?->name ?? '—' }}</td>
                         @if($canPrint)
-                            <td class="px-4 py-3"><a href="{{ route($cardsRoute, $cardFilters + ['print_students' => [$student->id]]) }}" class="font-medium text-blue-600 hover:underline">Print</a></td>
+                            <td class="row-action-cell px-4 py-3"><x-row-action icon="print" label="Print ID card" show-label href="{{ route($cardsRoute, $cardFilters + ['print_students' => [$student->id]]) }}" /></td>
                         @endif
                     </tr>
                 @empty

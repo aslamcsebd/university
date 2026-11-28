@@ -47,7 +47,7 @@
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Issue Date</th>
                         <th class="px-4 py-3 text-left font-medium text-gray-600">Due Date</th>
                         <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
+                    </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($recent as $issue)
@@ -58,15 +58,9 @@
                         <td class="px-4 py-3 {{ $issue->due_date->isPast() ? 'text-red-600 font-semibold' : 'text-gray-500' }}">
                             {{ $issue->due_date->format('d M Y') }}
                         </td>
-                        <td class="px-4 py-3 text-center">
-                            <span class="px-2 py-0.5 rounded-full text-xs font-medium
-                                {{ $issue->status === 'issued' ? 'bg-blue-50 text-blue-700' : ($issue->status === 'overdue' ? 'bg-red-50 text-red-700' : 'bg-green-50 text-green-700') }}">
-                                {{ ucfirst($issue->status) }}
-                            </span>
-                        </td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$issue" /></td></tr>
+                        <td class="px-4 py-3 text-center whitespace-nowrap"><x-record-status-switch :record="$issue" hide-label /></td></tr>
                     @empty
-                    <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No recent issues.</td></tr>
+                    <tr><td colspan="5" class="px-4 py-8 text-center text-gray-400">No recent issues.</td></tr>
                     @endforelse
                 </tbody>
             </table>

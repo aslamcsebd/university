@@ -16,7 +16,7 @@ $sections = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Section</th><th>Program</th><th>Semester</th><th>Room</th><th>Capacity</th><th>Enrolled</th><th>Fill %</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Section</th><th>Program</th><th>Semester</th><th>Room</th><th>Capacity</th><th>Enrolled</th><th>Fill %</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($sections as $s)
         @php $pct=round($s['enrolled']/$s['capacity']*100); $bar=$pct>=90?'bg-red-500':($pct>=70?'bg-amber-400':'bg-green-500'); $txt=$pct>=90?'text-red-500':($pct>=70?'text-amber-500':'text-green-600'); @endphp
@@ -34,7 +34,7 @@ $sections = [
                     <span class="text-xs font-bold {{ $txt }}">{{$pct}}%</span>
                 </div>
             </td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

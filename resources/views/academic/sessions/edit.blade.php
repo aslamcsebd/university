@@ -30,13 +30,13 @@
                 <label for="is_current" class="text-sm text-gray-700">Set as Current Session</label>
             </div>
             <div class="flex gap-3 pt-2 border-t border-gray-100">
-                <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Update Session</button>
                 @access('sessions.index')
                 <a href="{{ route('sessions.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
                 @endaccess
+                <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Update Session</button>
             </div>
         </form>
-                @endaccess
+        @endaccess
 
         {{-- Semesters --}}
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -63,10 +63,10 @@
                         <td class="px-5 py-2 text-gray-500">{{ $sem->start_date?->format('d M Y') ?? '—' }}</td>
                         <td class="px-5 py-2 text-gray-500">{{ $sem->end_date?->format('d M Y') ?? '—' }}</td>
                         <td class="px-5 py-2">@if($sem->is_current)<span class="px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full text-xs">Current</span>@else<span class="text-gray-400 text-xs">—</span>@endif</td>
-                        <td class="px-5 py-2 text-right">
+                        <td class="row-action-cell px-5 py-2 text-right">
                             @access('sessions.semesters.destroy')
                             <form method="POST" action="{{ route('sessions.semesters.destroy', [$session, $sem]) }}" data-confirm="Remove this semester?">@csrf @method('DELETE')
-                                <button type="submit" class="p-1 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg></button>
+                                <x-row-action icon="delete" label="Delete" type="submit" />
                             </form>
                             @endaccess
                         </td>

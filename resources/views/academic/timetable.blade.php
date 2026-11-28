@@ -35,11 +35,10 @@ $cancelled=count(array_filter($slots,fn($s)=>$s['status']==='Cancelled'));
         </div>
     </div>
     <table>
-        <thead><tr><th>#</th><th>Subject</th><th>Staff</th><th>Room</th><th>Day</th><th>Time</th><th>Recurrence</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Subject</th><th>Staff</th><th>Room</th><th>Day</th><th>Time</th><th>Recurrence</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($slots as $s)
         <tr>
-            <td class="text-gray-400 text-xs">{{$s['id']}}</td>
             <td>
                 <div class="font-semibold text-gray-900 text-xs">{{$s['subject_name']}}</div>
                 <div class="text-xs text-gray-400">{{$s['subject_code']}} · {{$s['dept']}}</div>
@@ -50,7 +49,7 @@ $cancelled=count(array_filter($slots,fn($s)=>$s['status']==='Cancelled'));
             <td class="font-semibold text-gray-900 text-xs whitespace-nowrap">{{$s['start']}}–{{$s['end']}}</td>
             <td class="text-gray-500 text-xs">{{$s['recurrence']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $s['status']==='Scheduled' ? 'bg-blue-100 text-blue-700' : ($s['status']==='Cancelled' ? 'bg-red-100 text-red-700' : 'bg-gray-100 text-gray-600') }}">{{$s['status']}}</span></td>
-            <td><div class="flex gap-2"><button class="btn btn-secondary btn-sm">Edit</button><button class="btn btn-danger btn-sm">Delete</button></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" type="submit" /><x-row-action icon="delete" label="Delete" type="submit" /></div></td>
         </tr>
         @endforeach
         </tbody>

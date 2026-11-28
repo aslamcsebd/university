@@ -1,4 +1,4 @@
-@props(['record', 'resource' => null])
+@props(['record', 'resource' => null, 'hideLabel' => true])
 @php
     $definition = $record instanceof \Illuminate\Database\Eloquent\Model
         ? \App\Support\RecordStatusRegistry::forModel($record, $resource) : null;
@@ -20,7 +20,9 @@
                     <span class="relative inline-flex h-5 w-9 rounded-full transition-colors" :class="active ? 'bg-green-600' : 'bg-gray-300'">
                         <span class="absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-transform" :class="active ? 'translate-x-4' : 'translate-x-0.5'"></span>
                     </span>
+                    @unless($hideLabel)
                     <span class="text-xs font-medium" :class="active ? 'text-green-700' : 'text-gray-500'" x-text="active ? 'Active' : 'Inactive'">{{ $active ? 'Active' : 'Inactive' }}</span>
+                    @endunless
                 </button>
                 <span x-cloak x-show="error" x-text="error" role="alert" class="max-w-48 text-xs text-red-600"></span>
             </div>

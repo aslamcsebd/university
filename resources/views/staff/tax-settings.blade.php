@@ -17,13 +17,13 @@
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <div class="px-5 py-3.5 border-b border-gray-100 text-sm font-bold text-gray-900">Tax Slabs</div>
     <table>
-        <thead><tr><th>Salary Range</th><th>Tax Rate</th><th>Action</th></tr></thead>
+        <thead><tr><th>Salary Range</th><th>Tax Rate</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach([['$0 – $2,000','0%'],['$2,001 – $4,000','5%'],['$4,001 – $6,000','10%'],['$6,001+','15%']] as $t)
         <tr>
             <td class="font-semibold">{{$t[0]}}</td>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-50 text-blue-600">{{$t[1]}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Edit</a></td>
+            <td class="row-action-cell"><x-row-action icon="edit" label="Edit" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

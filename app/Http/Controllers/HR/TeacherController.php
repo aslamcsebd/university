@@ -17,7 +17,7 @@ class TeacherController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Staff::with(['department', 'designation'])->teachers()->latest();
+        $query = Staff::with(['department', 'designation'])->teachers()->latest()->orderByDesc('id');
 
         if ($request->filled('search')) {
             $query->where(function ($q) use ($request) {
@@ -29,7 +29,7 @@ class TeacherController extends Controller
         if ($request->filled('department')) { $query->where('department_id', $request->department); }
         if ($request->filled('status'))     { $query->where('is_active', $request->status === 'active'); }
 
-        $teachers     = $query->paginate(20)->withQueryString();
+        $teachers     = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $departments  = Department::where('is_active', true)->orderBy('name')->get();
         $designations = Designation::where('is_active', true)->orderBy('name')->get();
         $workShifts   = WorkShift::where('is_active', true)->orderBy('name')->get();

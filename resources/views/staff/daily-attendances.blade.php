@@ -27,7 +27,7 @@ $staff = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Name</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($staff as $s)
         @php $colors=['Present'=>['bg-green-100 text-green-800'],'Absent'=>['bg-red-100 text-red-800'],'Late'=>['bg-amber-100 text-amber-800'],'Leave'=>['bg-violet-100 text-violet-800']]; $c=$colors[$s['status']][0]; @endphp
@@ -38,7 +38,7 @@ $staff = [
             <td class="text-gray-500">{{$s['out']}}</td>
             <td class="font-semibold">{{$s['hours']}}</td>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{$c}}">{{$s['status']}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">Edit</a></td>
+            <td class="row-action-cell"><x-row-action icon="edit" label="Edit" href="#" /></td>
         </tr>
         @endforeach
         </tbody>

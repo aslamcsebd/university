@@ -14,7 +14,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Visitor</th><th class="text-left px-5 py-3 font-medium text-gray-600">Purpose</th><th class="text-left px-5 py-3 font-medium text-gray-600">Check In</th><th class="text-left px-5 py-3 font-medium text-gray-600">Check Out</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-3 font-medium text-gray-600">Action</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Visitor</th><th class="text-left px-5 py-3 font-medium text-gray-600">Purpose</th><th class="text-left px-5 py-3 font-medium text-gray-600">Check In</th><th class="text-left px-5 py-3 font-medium text-gray-600">Check Out</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($visitors as $v)
                     <tr class="hover:bg-gray-50">
@@ -22,11 +22,11 @@
                         <td class="px-5 py-3 text-gray-500">{{ $v->purpose?->name ?? '—' }}</td>
                         <td class="px-5 py-3 text-gray-500">{{ $v->check_in->format('d M H:i') }}</td>
                         <td class="px-5 py-3 text-gray-500">{{ $v->check_out?->format('d M H:i') ?? '<span class="text-green-600 text-xs">Still Inside</span>' }}</td>
-                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$v" /></td><td class="px-5 py-3 text-right">
+                        <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$v" /></td><td class="row-action-cell px-5 py-3 text-right">
                             @if(!$v->check_out)
                             @access('visitors.checkout')
                             <form method="POST" action="{{ route('visitors.checkout', $v) }}">@csrf @method('PATCH')
-                                <button type="submit" class="px-3 py-1 bg-blue-600 text-white rounded text-xs hover:bg-blue-700">Check Out</button>
+                                <x-row-action icon="end" label="Check Out" show-label type="submit" />
                             </form>
                             @endaccess
                             @endif

@@ -16,7 +16,7 @@ class RolePolicy
     public function update(User $actor, Role $role): bool
     {
         return $role->isVisibleTo($actor) && $role->name !== 'super_admin' && $actor->can('edit.roles')
-            && app(AccessManagement::class)->canGrant($actor, $role->permissions()->pluck('name')->all());
+            && ($actor->isSuperAdmin() || app(AccessManagement::class)->canGrant($actor, $role->permissions()->pluck('name')->all()));
     }
 
     public function delete(User $actor, Role $role): bool

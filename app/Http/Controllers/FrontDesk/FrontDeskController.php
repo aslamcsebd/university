@@ -17,7 +17,7 @@ class FrontDeskController extends Controller
     // Visitors
     public function visitorsIndex(Request $request)
     {
-        $visitors = VisitorLog::with('purpose')->latest('check_in')->paginate(20)->withQueryString();
+        $visitors = VisitorLog::with('purpose')->latest('check_in')->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $purposes = VisitPurpose::orderBy('name')->get();
         return view('frontdesk.visitors', compact('visitors', 'purposes'));
     }
@@ -51,9 +51,9 @@ class FrontDeskController extends Controller
     // Enquiries
     public function enquiriesIndex(Request $request)
     {
-        $query = Enquiry::with(['program', 'source'])->latest();
+        $query = Enquiry::with(['program', 'source'])->latest()->orderByDesc('id');
         if ($request->filled('status')) { $query->where('status', $request->status); }
-        $enquiries = $query->paginate(20)->withQueryString();
+        $enquiries = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $sources   = EnquirySource::orderBy('name')->get();
         $programs  = Program::where('is_active', true)->orderBy('name')->get();
         return view('frontdesk.enquiries', compact('enquiries', 'sources', 'programs'));
@@ -90,9 +90,9 @@ class FrontDeskController extends Controller
     // Complaints
     public function complaintsIndex(Request $request)
     {
-        $query = Complaint::with('type')->latest();
+        $query = Complaint::with('type')->latest()->orderByDesc('id');
         if ($request->filled('status')) { $query->where('status', $request->status); }
-        $complaints = $query->paginate(20)->withQueryString();
+        $complaints = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $types      = ComplaintType::orderBy('name')->get();
         return view('frontdesk.complaints', compact('complaints', 'types'));
     }

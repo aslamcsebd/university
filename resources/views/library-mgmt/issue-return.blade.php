@@ -21,7 +21,7 @@
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Issue Date</th>
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Due Date</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
+                    <th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -39,25 +39,17 @@
                             <div class="text-xs">{{ $issue->due_date->diffInDays(today()) }} days overdue</div>
                         @endif
                     </td>
-                    <td class="px-4 py-3 text-center">
-                        <span class="px-2 py-0.5 rounded-full text-xs font-medium
-                            {{ $issue->status === 'issued' ? 'bg-blue-50 text-blue-700' : 'bg-red-50 text-red-700' }}">
-                            {{ ucfirst($issue->status) }}
-                        </span>
-                    </td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$issue" /></td><td class="px-4 py-3 text-right">
+                    <td class="px-4 py-3 text-center whitespace-nowrap"><x-record-status-switch :record="$issue" hide-label /></td><td class="row-action-cell px-4 py-3 text-right">
                         @access('library.return')
                         <form method="POST" action="{{ route('library.return', $issue) }}" data-confirm="Process return?">
                             @csrf
-                            <button type="submit" class="px-3 py-1 bg-green-600 text-white rounded text-xs font-medium hover:bg-green-700">
-                                Return
-                            </button>
+                            <x-row-action icon="return" label="Return" show-label type="submit" />
                         </form>
                         @endaccess
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="7" class="px-4 py-8 text-center text-gray-400">No active issues found.</td></tr>
+                <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No active issues found.</td></tr>
                 @endforelse
             </tbody>
         </table>

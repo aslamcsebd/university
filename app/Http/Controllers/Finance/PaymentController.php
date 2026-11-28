@@ -15,13 +15,13 @@ class PaymentController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Payment::with(['student', 'feeAssignment.feeType'])->latest();
+        $query = Payment::with(['student', 'feeAssignment.feeType'])->latest()->orderByDesc('id');
         if ($request->filled('search')) {
             $query->whereHas('student', fn($q) => $q->where('first_name','like','%'.$request->search.'%')
                 ->orWhere('student_id','like','%'.$request->search.'%'));
         }
         if ($request->filled('method')) { $query->where('payment_method', $request->method); }
-        $payments = $query->paginate(20)->withQueryString();
+        $payments = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $totalToday = Payment::whereDate('paid_at', today())->sum('amount');
         return view('finance.payments', compact('payments', 'totalToday'));
     }
@@ -69,18 +69,18 @@ class PaymentController extends Controller
     // Income & Expense
     public function overviewIndex()
     {
-        $incomeCategories  = IncomeCategory::withCount('incomes')->get();
-        $expenseCategories = ExpenseCategory::withCount('expenses')->get();
+        $incomeCategories  = IncomeCategory::withCount('incomes')->latest()->orderByDesc('id')->get();
+        $expenseCategories = ExpenseCategory::withCount('expenses')->latest()->orderByDesc('id')->get();
         $totalIncome       = Income::whereMonth('date', now()->month)->sum('amount');
         $totalExpense      = Expense::whereMonth('date', now()->month)->sum('amount');
-        $recentIncomes     = Income::with('category')->latest()->take(5)->get();
-        $recentExpenses    = Expense::with('category')->latest()->take(5)->get();
+        $recentIncomes     = Income::with('category')->latest()->orderByDesc('id')->take(5)->get();
+        $recentExpenses    = Expense::with('category')->latest()->orderByDesc('id')->take(5)->get();
         return view('finance.overview', compact('incomeCategories','expenseCategories','totalIncome','totalExpense','recentIncomes','recentExpenses'));
     }
 
     public function incomeIndex(Request $request)
     {
-        $incomes     = Income::with('category')->latest()->paginate(20)->withQueryString();
+        $incomes     = Income::with('category')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $categories  = IncomeCategory::orderBy('name')->get();
         return view('finance.incomes', compact('incomes', 'categories'));
     }
@@ -101,7 +101,7 @@ class PaymentController extends Controller
 
     public function expenseIndex(Request $request)
     {
-        $expenses    = Expense::with('category')->latest()->paginate(20)->withQueryString();
+        $expenses    = Expense::with('category')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $categories  = ExpenseCategory::orderBy('name')->get();
         return view('finance.expenses', compact('expenses', 'categories'));
     }

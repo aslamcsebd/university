@@ -17,16 +17,15 @@ $faqs = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>#</th><th>Question</th><th>Category</th><th>Order</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>Question</th><th>Category</th><th>Order</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($faqs as $f)
         <tr>
-            <td class="text-gray-400">{{$f['id']}}</td>
             <td class="font-semibold text-gray-900">{{$f['question']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">{{$f['category']}}</span></td>
             <td class="text-center font-bold text-gray-900">{{$f['order']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-700">{{$f['status']}}</span></td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

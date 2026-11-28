@@ -13,7 +13,7 @@ class AssignmentController extends Controller
     {
         $assignments = Assignment::with(['sessionCourse.course', 'creator'])
             ->when($request->course, fn($q) => $q->where('session_course_id', $request->course))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $courses = SessionCourse::with('course')->latest()->get();
         return view('study.assignments', compact('assignments', 'courses'));
     }

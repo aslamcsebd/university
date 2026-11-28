@@ -22,8 +22,8 @@ class ResultController extends Controller
 
         $results   = StudentResult::with(['student', 'sessionCourse.course'])
             ->where('semester_id', $semester?->id)
-            ->orderBy('is_published')
-            ->paginate(30)->withQueryString();
+            ->latest()->orderByDesc('id')
+            ->paginate($this->adminRowsPerPage())->withQueryString();
 
         $semesters = Semester::with('academicSession')->orderByDesc('created_at')->get();
 
@@ -148,8 +148,8 @@ class ResultController extends Controller
 
         $results = StudentResult::with(['student', 'sessionCourse.course', 'gradeRule'])
             ->where('semester_id', $semester?->id)
-            ->orderBy('student_id')
-            ->paginate(50)->withQueryString();
+            ->latest()->orderByDesc('id')
+            ->paginate($this->adminRowsPerPage())->withQueryString();
 
         $semesters = Semester::with('academicSession')->orderByDesc('created_at')->get();
 

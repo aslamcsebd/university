@@ -39,7 +39,7 @@
                     <th class="px-4 py-3 text-left font-medium text-gray-600">ISBN</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Copies</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Available</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -58,13 +58,12 @@
                     <td class="px-4 py-3 text-center">
                         <span class="font-bold {{ $book->available > 0 ? 'text-green-600' : 'text-red-500' }}">{{ $book->available }}</span>
                     </td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$book" /></td><td class="px-4 py-3 text-right">
-                        <div class="flex justify-end gap-2">
-                            <button onclick='openEditBook({{ json_encode($book) }})'
-                                    class="text-xs text-blue-600 hover:underline font-medium">Edit</button>
+                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$book" /></td><td class="row-action-cell px-4 py-3 text-right">
+                        <div class="row-actions">
+                            <x-row-action icon="edit" label="Edit" onclick='openEditBook({{ json_encode($book) }})' />
                             <form method="POST" action="{{ route('books.destroy', $book) }}" data-confirm="Delete this book?">
                                 @csrf @method('DELETE')
-                                <button type="submit" class="text-xs text-red-500 hover:underline font-medium">Delete</button>
+                                <x-row-action icon="delete" label="Delete" type="submit" />
                             </form>
                         </div>
                     </td>

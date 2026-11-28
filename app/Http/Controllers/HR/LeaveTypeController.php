@@ -10,7 +10,7 @@ class LeaveTypeController extends Controller
 {
     public function index()
     {
-        $leaveTypes = LeaveType::withCount('applications')->orderBy('name')->paginate(20)->withQueryString();
+        $leaveTypes = LeaveType::withCount('applications')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('hr.leave-types.index', compact('leaveTypes'));
     }
 

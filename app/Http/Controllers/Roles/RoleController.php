@@ -20,15 +20,8 @@ class RoleController extends Controller
     public function index(Request $request)
     {
         $roles = Role::visibleTo($request->user())->with('permissions')
-            ->withCount(['users' => fn ($query) => $query->visibleTo($request->user())])->get()
-            ->sortBy(fn (Role $role) => [
-                match ($role->name) {
-                    'super_admin' => 0,
-                    'admin' => 1,
-                    default => 2,
-                },
-                strtolower($role->label ?? $role->name),
-            ])->values();
+            ->withCount(['users' => fn ($query) => $query->visibleTo($request->user())])
+            ->orderByDesc('id')->get();
         $categoryOrder = array_flip(array_keys(config('authorization.categories')));
         $activeKeys = PermissionCatalog::activeKeys();
         $catalogKeys = array_keys(PermissionCatalog::definitions());
@@ -66,7 +59,9 @@ class RoleController extends Controller
         })->filter(fn ($module) => count($module['permissions']) > 0)->values()->all();
         $grantablePermissionKeys = $this->grantablePermissions($request->user(), $ownKeys);
         $canCreateRole = $request->user()->can('create.roles');
-        $initialRoleId = (string) ($roles->firstWhere('name', 'admin')?->id ?? $roles->first()?->id ?? '');
+        $initialRoleId = (string) ($roles->firstWhere('name', 'admin')?->id
+            ?? $roles->firstWhere('name', 'super_admin')?->id
+            ?? $roles->first()?->id ?? '');
         $workspaceEndpoints = ['storeUrl' => route('roles.store', [], false)];
 
         return view('roles.index', compact('workspaceRoles', 'workspaceModules', 'grantablePermissionKeys', 'canCreateRole', 'initialRoleId', 'workspaceEndpoints'));

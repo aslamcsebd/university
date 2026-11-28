@@ -23,8 +23,10 @@ class DashboardController extends Controller
             'payments' => $visibleCards['payments'] ? Payment::whereDate('paid_at', today())->count() : null,
         ];
 
-        $recentUsers = $visibleCards['recent-users'] ? User::visibleTo(auth()->user())->latest()->take(5)->get() : collect();
-        $university = $visibleCards['system-info'] ? University::current() : null;
+        $recentUsers = $visibleCards['recent-users']
+            ? User::visibleTo(auth()->user())->latest()->orderByDesc('id')->take(5)->get(['id', 'name', 'email', 'avatar', 'is_active'])
+            : collect();
+        $university = $visibleCards['system-info'] ? University::current(['name', 'timezone', 'currency', 'currency_symbol']) : null;
         $userCount = $visibleCards['system-info'] && auth()->user()->can('view.users') ? User::visibleTo(auth()->user())->count() : null;
         $roleCount = $visibleCards['system-info'] && auth()->user()->can('view.roles') ? \App\Models\Role::visibleTo(auth()->user())->count() : null;
 

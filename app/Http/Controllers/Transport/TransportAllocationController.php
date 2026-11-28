@@ -16,7 +16,7 @@ class TransportAllocationController extends Controller
         $allocations = TransportAllocation::with(['route.vehicle', 'stop'])
             ->where('person_type', 'student')
             ->when($request->status, fn($q) => $q->where('is_active', $request->status === 'active'))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
 
         $allocations->getCollection()->transform(function ($a) {
             $a->person = Student::find($a->person_id);
@@ -33,7 +33,7 @@ class TransportAllocationController extends Controller
         $allocations = TransportAllocation::with(['route.vehicle', 'stop'])
             ->where('person_type', 'staff')
             ->when($request->status, fn($q) => $q->where('is_active', $request->status === 'active'))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
 
         $allocations->getCollection()->transform(function ($a) {
             $a->person = Staff::find($a->person_id);

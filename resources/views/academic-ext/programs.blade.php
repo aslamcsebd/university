@@ -20,7 +20,7 @@ $programs = [
         <select class="form-select" style="width:200px;"><option>All Faculties</option></select>
     </div>
     <table>
-        <thead><tr><th>ID</th><th>Program Name</th><th>Faculty</th><th>Duration</th><th>Credits</th><th>Students</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Program Name</th><th>Faculty</th><th>Duration</th><th>Credits</th><th>Students</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($programs as $p)
         <tr>
@@ -31,7 +31,7 @@ $programs = [
             <td class="text-center font-bold text-gray-900">{{$p['credits']}}</td>
             <td class="text-center font-bold text-gray-900">{{$p['students']}}</td>
             <td><span class="px-2 py-0.5 rounded-full text-xs font-semibold {{ $p['status']==='Active' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">{{$p['status']}}</span></td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">Edit</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="edit" label="Edit" href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

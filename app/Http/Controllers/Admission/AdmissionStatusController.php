@@ -10,7 +10,7 @@ class AdmissionStatusController extends Controller
 {
     public function index()
     {
-        $statuses = AdmissionStatus::withCount('applications')->orderBy('order')->get();
+        $statuses = AdmissionStatus::withCount('applications')->orderByDesc('order')->orderByDesc('id')->get();
         return view('admission.statuses', compact('statuses'));
     }
 

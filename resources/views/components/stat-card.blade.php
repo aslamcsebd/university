@@ -64,13 +64,13 @@
 
 <{{ $tag }} {{ $attributes->merge(['class' => $classes]) }} @if($href) href="{{ $href }}" @endif data-stat-card>
     <div class="min-w-0">
-        <p class="font-bold text-gray-900 break-words {{ $compact ? 'text-xl leading-6' : 'text-2xl leading-7' }}">{{ $value }}</p>
-        <p class="mt-1 text-gray-500 {{ $compact ? 'text-xs leading-4' : 'text-sm leading-5' }}">{{ $label }}</p>
+        <p data-stat-value class="font-bold text-gray-900 break-words {{ $compact ? 'text-xl leading-6' : 'text-2xl leading-7' }}">{{ $value }}</p>
+        <p data-stat-label class="mt-1 text-gray-500 {{ $compact ? 'text-xs leading-4' : 'text-sm leading-5' }}">{{ $label }}</p>
         @if($subtext !== null && $subtext !== '')
             <p class="mt-1 text-xs leading-4 text-gray-400">{{ $subtext }}</p>
         @endif
     </div>
-    <div class="shrink-0 rounded-xl flex items-center justify-center {{ $colors[$tone] ?? $colors['blue'] }}" style="width:{{ $compact ? 40 : 52 }}px;" aria-hidden="true">
+    <div data-stat-icon class="shrink-0 rounded-xl flex items-center justify-center {{ $compact ? 'w-10' : 'w-[52px]' }} {{ $colors[$tone] ?? $colors['blue'] }}" aria-hidden="true">
         @if(isset($icon))
             {{ $icon }}
         @else

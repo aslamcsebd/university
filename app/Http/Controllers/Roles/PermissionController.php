@@ -12,7 +12,7 @@ class PermissionController extends Controller
 {
     public function index()
     {
-        $categories = PermissionCategory::with(['permissions' => fn ($query) => $query->withCount(['roles', 'users'])->orderBy('name')])->orderBy('name')->get();
+        $categories = PermissionCategory::with(['permissions' => fn ($query) => $query->withCount(['roles', 'users'])->orderByDesc('id')])->orderBy('name')->get();
 
         return view('permissions.index', compact('categories'));
     }

@@ -41,7 +41,7 @@
                     <span class="px-2 py-0.5 bg-gray-100 text-gray-600 rounded text-xs">{{ $stop->name }}{{ $stop->pickup_time ? ' (' . $stop->pickup_time . ')' : '' }}</span>
                     <form method="POST" action="{{ route('transport-routes.stops.destroy', [$route, $stop]) }}" data-confirm="Remove this transport stop?">
                         @csrf @method('DELETE')
-                        <button type="submit" class="text-red-400 hover:text-red-600 text-xs">×</button>
+                        <x-row-action icon="delete" label="Remove stop" type="submit" />
                     </form>
                 </div>
                 @endforeach
@@ -57,7 +57,7 @@
                 </form>
                 <form method="POST" action="{{ route('transport-routes.destroy', $route) }}" data-confirm="Delete route?">
                     @csrf @method('DELETE')
-                    <button type="submit" class="px-3 py-1 border border-red-200 text-red-500 rounded-lg text-xs hover:bg-red-50">Delete</button>
+                    <x-row-action icon="delete" label="Delete route" type="submit" />
                 </form>
             </div>
         </div>

@@ -10,7 +10,7 @@ class BookCategoryController extends Controller
 {
     public function index()
     {
-        $categories = BookCategory::withCount('books')->latest()->orderBy('name')->paginate(20)->withQueryString();
+        $categories = BookCategory::withCount('books')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('library-mgmt.book-categories', compact('categories'));
     }
 

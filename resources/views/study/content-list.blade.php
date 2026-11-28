@@ -21,7 +21,7 @@ $contents = [
         <select class="form-select" style="width:160px;"><option>All Subjects</option></select>
     </div>
     <table>
-        <thead><tr><th>ID</th><th>Title</th><th>Subject</th><th>Type</th><th>Size</th><th>Uploaded</th><th>Downloads</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Title</th><th>Subject</th><th>Type</th><th>Size</th><th>Uploaded</th><th>Downloads</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($contents as $c)
         <tr>
@@ -32,7 +32,7 @@ $contents = [
             <td class="text-gray-500">{{$c['size']}}</td>
             <td class="text-gray-500 text-xs">{{$c['uploaded']}}</td>
             <td class="text-center font-bold text-gray-900">{{$c['downloads']}}</td>
-            <td><div class="flex gap-3"><a href="#" class="text-xs text-blue-600 font-semibold">⬇ Download</a><a href="#" class="text-xs text-red-500 font-semibold">Delete</a></div></td>
+            <td class="row-action-cell"><div class="row-actions"><x-row-action icon="download" label="Download" show-label href="#" /><x-row-action icon="delete" label="Delete" href="#" /></div></td>
         </tr>
         @endforeach
         </tbody>

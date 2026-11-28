@@ -16,7 +16,7 @@ class BookIssueController extends Controller
     {
         $books   = Book::where('available', '>', 0)->orderBy('title')->get();
         $members = LibraryMember::where('is_active', true)->orderBy('name')->get();
-        $recent  = BookIssue::with(['book', 'member'])->where('status', 'issued')->latest()->take(10)->get();
+        $recent  = BookIssue::with(['book', 'member'])->where('status', 'issued')->latest()->orderByDesc('id')->take(10)->get();
         return view('library-mgmt.issue-book', compact('books', 'members', 'recent'));
     }
 
@@ -69,7 +69,7 @@ class BookIssueController extends Controller
             ->whereIn('status', ['issued', 'overdue'])
             ->when($request->search, fn($q) => $q->whereHas('member', fn($m) => $m->where('name', 'like', '%' . $request->search . '%')
                 ->orWhere('member_no', 'like', '%' . $request->search . '%')))
-            ->latest()->paginate(20)->withQueryString();
+            ->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $setting = LibrarySetting::current();
         return view('library-mgmt.issue-return', compact('issues', 'setting'));
     }
@@ -106,8 +106,8 @@ class BookIssueController extends Controller
         $issues = BookIssue::with(['book', 'member'])
             ->where('status', 'issued')
             ->where('due_date', '<', today())
-            ->orderBy('due_date')
-            ->paginate(20)->withQueryString();
+            ->orderByDesc('due_date')->orderByDesc('id')
+            ->paginate($this->adminRowsPerPage())->withQueryString();
         return view('library-mgmt.book-return-due', compact('issues'));
     }
 }

@@ -16,12 +16,12 @@ class EnrollmentController extends Controller
 {
     public function index(Request $request)
     {
-        $query = StudentEnrollment::with(['student.program', 'semester', 'section.batch'])->latest();
+        $query = StudentEnrollment::with(['student.program', 'semester', 'section.batch'])->latest()->orderByDesc('id');
 
         if ($request->filled('semester')) { $query->where('semester_id', $request->semester); }
         if ($request->filled('status'))   { $query->where('status', $request->status); }
 
-        $enrollments = $query->paginate(20)->withQueryString();
+        $enrollments = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $semesters   = Semester::with('academicSession')->orderByDesc('created_at')->get();
 
         return view('students.enrollments', compact('enrollments', 'semesters'));

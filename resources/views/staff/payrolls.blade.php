@@ -22,7 +22,7 @@ $payrolls = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Designation</th><th>Basic</th><th>Allowance</th><th>Deduction</th><th>Net Pay</th><th>Status</th><th>Action</th></tr></thead>
+        <thead><tr><th>ID</th><th>Name</th><th>Designation</th><th>Basic</th><th>Allowance</th><th>Deduction</th><th>Net Pay</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($payrolls as $p)
         <tr>
@@ -34,7 +34,7 @@ $payrolls = [
             <td class="font-semibold text-red-500">-${{number_format($p['deduction'])}}</td>
             <td class="font-extrabold text-gray-900">${{number_format($p['net'])}}</td>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{ $p['status']==='Paid' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800' }}">{{$p['status']}}</span></td>
-            <td><a href="#" class="text-xs text-blue-600 font-semibold hover:underline">🖨 Slip</a></td>
+            <td class="row-action-cell"><x-row-action icon="print" label="Slip" show-label href="#" /></td>
         </tr>
         @endforeach
         </tbody>

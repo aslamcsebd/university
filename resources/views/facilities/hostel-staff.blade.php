@@ -22,7 +22,7 @@
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Hostel / Room</th>
                     <th class="px-4 py-3 text-left font-medium text-gray-600">Move In</th>
                     <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="px-4 py-3 text-right font-medium text-gray-600">Action</th>
+                    <th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -36,22 +36,17 @@
                         <div class="text-xs text-gray-400">Room {{ $alloc->room->room_number }}</div>
                     </td>
                     <td class="px-4 py-3 text-gray-500">{{ $alloc->move_in_date->format('d M Y') }}</td>
-                    <td class="px-4 py-3 text-center">
-                        <span class="px-2 py-0.5 rounded-full text-xs font-medium {{ $alloc->status === 'active' ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600' }}">
-                            {{ ucfirst($alloc->status) }}
-                        </span>
-                    </td>
-                    <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$alloc" /></td><td class="px-4 py-3 text-right">
+                    <td class="px-4 py-3 text-center whitespace-nowrap"><x-record-status-switch :record="$alloc" hide-label /></td><td class="row-action-cell px-4 py-3 text-right">
                         @if($alloc->status === 'active')
                         <form method="POST" action="{{ route('hostel.allocations.vacate', $alloc) }}" data-confirm="Vacate?">
                             @csrf @method('PATCH')
-                            <button type="submit" class="px-3 py-1 bg-orange-500 text-white rounded text-xs hover:bg-orange-600">Vacate</button>
+                            <x-row-action icon="end" label="Vacate" show-label danger type="submit" />
                         </form>
                         @endif
                     </td>
                 </tr>
                 @empty
-                <tr><td colspan="6" class="px-4 py-8 text-center text-gray-400">No staff allocations yet.</td></tr>
+                <tr><td colspan="5" class="px-4 py-8 text-center text-gray-400">No staff allocations yet.</td></tr>
                 @endforelse
             </tbody>
         </table>

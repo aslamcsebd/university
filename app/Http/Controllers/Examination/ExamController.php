@@ -19,7 +19,7 @@ class ExamController extends Controller
     {
         $semester  = Semester::where('is_current', true)->first();
         $examTypes = ExamType::with('semester')->where('semester_id', $semester?->id)
-            ->orWhereNull('semester_id')->orderBy('name')->get();
+            ->orWhereNull('semester_id')->latest()->orderByDesc('id')->get();
         $semesters = Semester::orderByDesc('created_at')->get();
         return view('examinations.types', compact('examTypes', 'semesters', 'semester'));
     }
@@ -51,7 +51,7 @@ class ExamController extends Controller
         $sessionCourses = SessionCourse::with(['course', 'section'])
             ->whereHas('semester', fn($q) => $q->where('is_current', true))->get();
         $distributions  = MarkDistribution::with(['sessionCourse.course', 'examType'])
-            ->whereHas('sessionCourse.semester', fn($q) => $q->where('is_current', true))->get();
+            ->whereHas('sessionCourse.semester', fn($q) => $q->where('is_current', true))->latest()->orderByDesc('id')->get();
         $examTypes      = ExamType::orderBy('name')->get();
 
         return view('examinations.distributions', compact('distributions', 'sessionCourses', 'examTypes', 'semester'));
@@ -97,7 +97,7 @@ class ExamController extends Controller
         $students = [];
         if ($selectedDistribution) {
             $enrolled = StudentEnrollment::where('semester_id', $selectedCourse->semester_id)
-                ->where('status', 'active')->with('student')->get();
+                ->where('status', 'active')->with('student')->latest()->orderByDesc('id')->get();
 
             $existingMarks = StudentMark::where('mark_distribution_id', $selectedDistribution->id)
                 ->pluck('marks_obtained', 'student_id');
@@ -175,7 +175,7 @@ class ExamController extends Controller
                 abort_if($students->isEmpty() || $schedules->isEmpty(), 404);
                 return view('students.print-cards', ['title' => 'Exam Admit Cards', ...compact('students', 'selectedCourse', 'semester', 'schedules')]);
             }
-            $students = $enrollments->orderBy('student_id')->paginate(50)->withQueryString()->through(fn ($enrollment) => $enrollment->student);
+            $students = $enrollments->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString()->through(fn ($enrollment) => $enrollment->student);
         }
 
         return view('examinations.admit-cards', compact('sessionCourses', 'selectedCourse', 'students', 'semester', 'schedules'));
