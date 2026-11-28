@@ -7,11 +7,36 @@ use App\Models\HostelAllocation;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class HostelAllocationTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_roster_options_are_bounded_and_search_respects_allocation_permissions(): void
+    {
+        $user = User::factory()->create();
+        $user->syncPermissions(['view.hostel-allocations', 'allocate.hostel-allocations']);
+        Student::insert(array_map(fn ($number) => [
+            'id' => (string) Str::uuid(), 'student_id' => 'ROSTER-'.$number, 'first_name' => 'First', 'last_name' => (string) $number,
+        ], range(1, 35)));
+        $last = Student::create(['student_id' => 'ROSTER-LAST', 'first_name' => 'Zara', 'last_name' => 'Rahman']);
+        $inactive = Student::create(['student_id' => 'ROSTER-INACTIVE', 'first_name' => 'Zara', 'last_name' => 'Rahman']);
+        $inactive->setRecordActive(false);
+        $hostel = Hostel::create(['name' => 'North Hall']);
+        $hostel->rooms()->create(['room_number' => '101', 'capacity' => 2]);
+
+        $index = route('hostel.allocations');
+        $this->actingAs($user)->get($index)->assertOk()->assertViewHas('students', fn ($options) => $options->count() === 30)
+            ->assertDontSee('ROSTER-LAST');
+        $search = route('hostel.allocations', ['person_options' => 'student', 'q' => 'zara rahman']);
+        $this->getJson($search)->assertOk()->assertExactJson([
+            ['id' => $last->id, 'label' => $last->full_name, 'code' => 'ROSTER-LAST'],
+        ]);
+        $user->syncPermissions(['view.hostel-allocations']);
+        $this->getJson($search)->assertForbidden();
+    }
 
     public function test_student_can_be_allocated_from_the_hostel_page(): void
     {

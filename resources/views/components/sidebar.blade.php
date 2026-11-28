@@ -12,7 +12,7 @@
                 </svg>
             </div>
             <span x-show="sidebarOpen" x-cloak class="font-bold text-sm truncate leading-tight text-gray-900 dark:text-white">
-                {{ \App\Models\Setting::get('general.university_name', 'My University') }}
+                {{ \Illuminate\Support\Arr::get($layoutSettings, 'general.university_name', 'My University') }}
             </span>
         </div>
     </div>

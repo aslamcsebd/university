@@ -123,6 +123,11 @@
 
     {{-- Add Allocation Modal --}}
     @access('transport.allocate')
+    @php
+        $routeStops = $allRoutes->mapWithKeys(fn ($route) => [$route->id => $route->stops->map(fn ($stop) => [
+            'id' => $stop->id, 'name' => $stop->name, 'time' => $stop->pickup_time,
+        ])]);
+    @endphp
     <div id="addAllocationModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('addAllocationModal').classList.add('hidden')"></div>
         <div class="relative bg-white rounded-xl shadow-xl w-full max-w-lg">
@@ -135,14 +140,14 @@
                     </svg>
                 </button>
             </div>
-            <form method="POST" action="{{ route('transport.allocate') }}">
+            <form method="POST" action="{{ route('transport.allocate') }}" data-transport-allocation x-data="transportAllocation(@js($routeStops), @js(old('stop_id')))">
                 @csrf
                 <div class="px-6 py-4 space-y-4">
 
                     {{-- Person Type --}}
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Person Type <span class="text-red-500">*</span></label>
-                        <select name="person_type" id="person_type" required onchange="switchPersonList(this.value)"
+                        <select name="person_type" id="person_type" required @change="switchPerson($event.target.value)"
                                 class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('person_type') border-red-400 @enderror">
                             <option value="student" {{ old('person_type','student') === 'student' ? 'selected' : '' }}>Student</option>
                             <option value="staff"   {{ old('person_type') === 'staff' ? 'selected' : '' }}>Staff</option>
@@ -150,12 +155,12 @@
                         @error('person_type')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 
-                    <div id="student-field" class="{{ old('person_type') === 'staff' ? 'hidden' : '' }}">
-                        <x-searchable-select id="transport-student" name="person_id_student" label="Student" :options="$studentOptions" :selected="old('person_id_student')" />
+                    <div id="student-field" x-ref="studentField" class="{{ old('person_type') === 'staff' ? 'hidden' : '' }}">
+                        <x-searchable-select id="transport-student" :search-url="route('transport.allocations', ['person_options' => 'student'])" name="person_id_student" label="Student" :options="$studentOptions" :selected="old('person_id_student')" />
                     </div>
 
-                    <div id="staff-field" class="{{ old('person_type') === 'staff' ? '' : 'hidden' }}">
-                        <x-searchable-select id="transport-staff" name="person_id_staff" label="Staff" :options="$staffOptions" :selected="old('person_id_staff')" />
+                    <div id="staff-field" x-ref="staffField" class="{{ old('person_type') === 'staff' ? '' : 'hidden' }}">
+                        <x-searchable-select id="transport-staff" :search-url="route('transport.allocations', ['person_options' => 'staff'])" name="person_id_staff" label="Staff" :options="$staffOptions" :selected="old('person_id_staff')" />
                     </div>
 
                     @error('person_id')<p class="text-red-500 text-xs -mt-2">{{ $message }}</p>@enderror
@@ -163,7 +168,7 @@
                     {{-- Route --}}
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Route <span class="text-red-500">*</span></label>
-                        <select name="route_id" id="route_select" required onchange="updateFareAndStops(this)"
+                        <select name="route_id" id="route_select" required x-ref="route" @change="updateRoute()"
                                 class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('route_id') border-red-400 @enderror">
                             <option value="">— Select Route —</option>
                             @foreach($allRoutes as $route)
@@ -182,25 +187,25 @@
                     </div>
 
                     {{-- Route info panel --}}
-                    <div id="route-info" class="hidden bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm space-y-1">
+                    <div id="route-info" x-ref="routeInfo" class="hidden bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 text-sm space-y-1">
                         <div class="flex justify-between">
                             <span class="text-gray-500">Vehicle</span>
-                            <span class="font-medium text-gray-900" id="info-vehicle">—</span>
+                            <span class="font-medium text-gray-900" id="info-vehicle" x-ref="vehicle">—</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-500">From → To</span>
-                            <span class="font-medium text-gray-900" id="info-route">—</span>
+                            <span class="font-medium text-gray-900" id="info-route" x-ref="locations">—</span>
                         </div>
                         <div class="flex justify-between">
                             <span class="text-gray-500">Monthly Fare</span>
-                            <span class="font-bold text-blue-700" id="info-fare">—</span>
+                            <span class="font-bold text-blue-700" id="info-fare" x-ref="fare">—</span>
                         </div>
                     </div>
 
                     {{-- Stop --}}
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Pickup Stop</label>
-                        <select name="stop_id" id="stop_select"
+                        <select name="stop_id" id="stop_select" x-ref="stop"
                                 class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">— Select Route first —</option>
                         </select>
@@ -229,50 +234,6 @@
     </div>
     @endaccess
 
-    @access('transport.allocate')
-    @php
-        $routeStops = $allRoutes->mapWithKeys(fn ($route) => [$route->id => $route->stops->map(fn ($stop) => [
-            'id' => $stop->id, 'name' => $stop->name, 'time' => $stop->pickup_time,
-        ])]);
-    @endphp
-    <script>
-    const routeStops = @js($routeStops);
 
-    function switchPersonList(type) {
-        document.getElementById('student-field').classList.toggle('hidden', type !== 'student');
-        document.getElementById('staff-field').classList.toggle('hidden', type !== 'staff');
-    }
-
-    function updateFareAndStops(sel, selectedStop = '') {
-        const opt = sel.options[sel.selectedIndex];
-        const stopSelect = document.getElementById('stop_select');
-        if (!opt.value) {
-            document.getElementById('route-info').classList.add('hidden');
-            stopSelect.replaceChildren(new Option('— Select Route first —', ''));
-            return;
-        }
-        // Show info panel
-        const fare = parseFloat(opt.dataset.fare) || 0;
-        document.getElementById('info-vehicle').textContent = opt.dataset.vehicle || '—';
-        document.getElementById('info-route').textContent   = (opt.dataset.from || '—') + ' → ' + (opt.dataset.to || '—');
-        document.getElementById('info-fare').textContent    = fare > 0 ? '$' + fare.toFixed(2) + ' / month' : 'Free';
-        document.getElementById('route-info').classList.remove('hidden');
-
-        // Populate stops
-        const stops = routeStops[opt.value] || [];
-        stopSelect.replaceChildren(new Option('— No specific stop —', ''));
-        stops.forEach(s => {
-            const label = s.name + (s.time ? ' (' + s.time + ')' : '');
-            stopSelect.add(new Option(label, s.id, false, s.id === selectedStop));
-        });
-    }
-
-    // Trigger on load if old value exists
-    document.addEventListener('DOMContentLoaded', () => {
-        const sel = document.getElementById('route_select');
-        if (sel && sel.value) updateFareAndStops(sel, @js(old('stop_id')));
-    });
-    </script>
-    @endaccess
 
 </x-app-layout>

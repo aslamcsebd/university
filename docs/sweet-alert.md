@@ -37,6 +37,7 @@ if (await window.AppAlert.confirm('Publish these results?', {
 Success messages appear as compact timed toasts in the bottom right corner.
 Other messages and confirmations use dialogs. A dialog dismisses the current
 toast and skips queued toasts, so a paused notification cannot delay an action.
-Dialogs retain their queue order, render message content as text, and use the
-styles in `resources/css/app.css` for light and dark themes. Server authorization
-and validation remain required for every action.
+Dialogs retain their queue order and render message content as text. The browser
+loads SweetAlert and its light and dark styles from `resources/css/sweet-alert.css`
+when the first notification or confirmation is needed. Server authorization and
+validation remain required for every action.

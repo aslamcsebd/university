@@ -14,20 +14,12 @@
                 @elseif($rooms->isEmpty())
                     <p class="text-sm text-gray-600">There are no hostel rooms with free beds.</p>
                 @else
-                    @php
-                        $studentOptions = $students->map(fn ($student) => [
-                            'id' => $student->id,
-                            'label' => $student->full_name,
-                            'code' => $student->student_id,
-                        ]);
-                    @endphp
-
                     <form method="POST" action="{{ route('hostel.allocate') }}" class="grid grid-cols-1 gap-4 lg:grid-cols-3">
                         @csrf
                         <input type="hidden" name="person_type" value="student">
 
                         <div class="lg:col-span-3">
-                            <x-searchable-select id="hostel-student" name="person_id" label="Student" :options="$studentOptions" :selected="old('person_id')" required />
+                            <x-searchable-select id="hostel-student" :search-url="route('hostel.allocations', ['person_options' => 'student'])" name="person_id" label="Student" :options="$students" :selected="old('person_id')" required />
                             @error('person_id')
                                 <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                             @enderror

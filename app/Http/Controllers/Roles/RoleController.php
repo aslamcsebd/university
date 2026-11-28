@@ -64,7 +64,7 @@ class RoleController extends Controller
                 'pages' => $pages, 'permissions' => $category->permissions->map($format)->all(),
             ];
         })->filter(fn ($module) => count($module['permissions']) > 0)->values()->all();
-        $grantablePermissionKeys = $this->grantablePermissions($request->user());
+        $grantablePermissionKeys = $this->grantablePermissions($request->user(), $ownKeys);
         $canCreateRole = $request->user()->can('create.roles');
         $initialRoleId = (string) ($roles->firstWhere('name', 'admin')?->id ?? $roles->first()?->id ?? '');
         $workspaceEndpoints = ['storeUrl' => route('roles.store', [], false)];
@@ -94,11 +94,16 @@ class RoleController extends Controller
         ];
     }
 
-    private function grantablePermissions(User $actor): array
+    private function grantablePermissions(User $actor, ?array $ownKeys = null): array
     {
-        return Permission::all()
-            ->filter(fn (Permission $permission) => app(AccessManagement::class)->canGrant($actor, [$permission->name]))
-            ->pluck('name')->values()->all();
+        if ($actor->isSuperAdmin()) {
+            return Permission::pluck('name')->all();
+        }
+
+        $access = app(AccessManagement::class);
+        $ownKeys ??= $actor->getAllPermissions()->pluck('name')->all();
+
+        return array_values(array_filter($ownKeys, fn (string $key) => $access->canGrant($actor, [$key])));
     }
 
     private function savedResponse(Request $request, Role $role, string $message, int $status = 200)
@@ -118,7 +123,7 @@ class RoleController extends Controller
     private function editor(Request $request, ?Role $role = null)
     {
         $categories = PermissionCategory::with(['permissions' => fn ($query) => $query->orderBy('name')])->orderBy('name')->get();
-        $allowed = Permission::all()->filter(fn ($permission) => app(AccessManagement::class)->canGrant($request->user(), [$permission->name]))->pluck('name')->all();
+        $allowed = $this->grantablePermissions($request->user());
         $rolePermissions = $role?->permissions()->pluck('name')->all() ?? [];
 
         return view('roles.form', compact('categories', 'allowed', 'role', 'rolePermissions'));

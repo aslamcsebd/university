@@ -11,6 +11,7 @@ use App\Models\Campus;
 use App\Models\Staff;
 use App\Models\Student;
 use App\Support\PermissionCatalog;
+use App\Support\PersonOptions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -126,6 +127,11 @@ class HostelController extends Controller
 
     public function allocationsIndex(Request $request)
     {
+        $activeStudents = Student::active()->where('is_active', true);
+        if ($request->has('person_options')) {
+            return PersonOptions::search($request, $activeStudents, 'hostel.allocate');
+        }
+
         $allocations = HostelAllocation::with('room.hostel', 'student:id,first_name,last_name')
             ->latest()->paginate(20);
         $rooms = collect();
@@ -133,8 +139,7 @@ class HostelController extends Controller
 
         if (PermissionCatalog::canVisit($request->user(), 'hostel.allocate')) {
             $rooms = HostelRoom::availableForAllocation()->with('hostel')->orderBy('room_number')->get();
-            $students = Student::active()->where('is_active', true)
-                ->orderBy('first_name')->orderBy('last_name')->get(['id', 'student_id', 'first_name', 'last_name']);
+            $students = PersonOptions::initial($activeStudents, $request->old('person_id'));
         }
 
         return view('facilities.hostel-allocations', compact('allocations', 'rooms', 'students'));

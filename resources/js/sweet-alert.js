@@ -126,13 +126,36 @@ export function bindAlertConfirmations(document, alerts) {
     }, true);
 }
 
-export default function installSweetAlerts(Alpine, swal) {
-    const alerts = createSweetAlert(swal);
+export function deferSweetAlerts(load) {
+    let loaded;
+    const methods = ['show', 'toast', 'success', 'error', 'warning', 'info', 'confirm', 'showMessages'];
+
+    return Object.fromEntries(methods.map(method => [method, (...args) => {
+        loaded ??= Promise.resolve().then(load).then(createSweetAlert).catch(error => {
+            console.error('Could not load notification styles and dialogs.', error);
+            return createSweetAlert({
+                close() {},
+                fire(options) {
+                    if (options.showCancelButton) {
+                        return { isConfirmed: window.confirm(options.text) };
+                    }
+                    window.alert(options.text || options.titleText);
+                    return { isConfirmed: false };
+                },
+            });
+        });
+        return loaded.then(alerts => alerts[method](...args));
+    }]));
+}
+
+export default function installSweetAlerts(Alpine, load) {
+    const alerts = deferSweetAlerts(load);
     window.AppAlert = alerts;
     bindAlertConfirmations(document, alerts);
     Alpine.data('sweetAlert', () => ({
         init() {
-            alerts.showMessages(JSON.parse(this.$el.dataset.alerts || '[]'));
+            const messages = JSON.parse(this.$el.dataset.alerts || '[]');
+            if (messages.length) alerts.showMessages(messages);
         },
     }));
 }

@@ -11,7 +11,7 @@
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
         <div class="bg-white rounded-xl border border-gray-200 p-5 text-center">
-            <img src="{{ $teacher->photo_url }}" class="w-20 h-20 rounded-full mx-auto mb-3 object-cover">
+            <x-avatar :name="$teacher->full_name" :photo="$teacher->photo" class="w-20 h-20 mx-auto mb-3" />
             <h2 class="font-semibold text-gray-900">{{ $teacher->full_name }}</h2>
             <p class="text-xs text-gray-500 mt-0.5">{{ $teacher->designation?->name }}</p>
             <p class="text-xs font-mono text-blue-600 mt-1">{{ $teacher->employee_id }}</p>

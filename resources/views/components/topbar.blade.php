@@ -1,4 +1,4 @@
-<header class="h-16 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800
+<header data-sidebar-topbar class="h-16 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800
                flex items-center justify-between px-4 shrink-0 transition-colors duration-200">
 
     <div class="flex items-center gap-3">
@@ -23,7 +23,7 @@
 
         {{-- ── Dark / Light toggle ───────────────────────────────── --}}
         <button id="theme-toggle"
-                onclick="toggleTheme()"
+                type="button" x-data="themeControl(@js(route('theme.save')))" @click="toggle()"
                 title="Toggle dark / light mode"
                 class="relative flex items-center gap-2 px-3 py-1.5 rounded-lg border
                        bg-gray-50 dark:bg-gray-800
@@ -33,7 +33,7 @@
                        transition-all duration-200 text-xs font-medium select-none">
 
             {{-- Sun icon (shown in dark mode → click to go light) --}}
-            <svg id="icon-sun" class="w-4 h-4 text-amber-500 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg id="icon-sun" x-show="dark" x-cloak class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <circle cx="12" cy="12" r="4"/>
                 <path stroke-linecap="round" d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
             </svg>
@@ -43,7 +43,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
             </svg>
 
-            <span id="theme-label" class="hidden sm:inline">Dark mode</span>
+            <span id="theme-label" class="hidden sm:inline" x-text="dark ? 'Light mode' : 'Dark mode'">Dark mode</span>
         </button>
 
         {{-- Notifications --}}
@@ -58,11 +58,9 @@
 
         {{-- User menu --}}
         <div x-data="{ open: false }" class="relative">
-            <button @click="open = !open"
+            <button type="button" @click="open = !open" aria-label="{{ auth()->user()->name }} account menu"
                     class="flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-                <img src="{{ auth()->user()->avatar_url }}"
-                     class="w-7 h-7 rounded-full object-cover ring-2 ring-indigo-100 dark:ring-indigo-900"
-                     alt="Avatar">
+                <x-avatar :name="auth()->user()->name" :photo="auth()->user()->avatar" loading="eager" class="w-7 h-7 ring-2 ring-indigo-100 dark:ring-indigo-900" />
                 <span class="text-sm font-medium text-gray-700 dark:text-gray-200 hidden sm:block">
                     {{ auth()->user()->name }}
                 </span>
@@ -127,50 +125,3 @@
         </div>
     </div>
 </header>
-
-@push('scripts')
-<script>
-(function () {
-    // On load: sync icons + label with current state
-    const dark  = document.documentElement.classList.contains('dark');
-    const sun   = document.getElementById('icon-sun');
-    const moon  = document.getElementById('icon-moon');
-    const label = document.getElementById('theme-label');
-    if (dark) {
-        sun.classList.remove('hidden');
-        moon.classList.add('hidden');
-        if (label) label.textContent = 'Light mode';
-    } else {
-        sun.classList.add('hidden');
-        moon.classList.remove('hidden');
-        if (label) label.textContent = 'Dark mode';
-    }
-})();
-
-function toggleTheme() {
-    const html  = document.documentElement;
-    const isDark = html.classList.toggle('dark');
-
-    // Persist in localStorage (instant on next load)
-    try { localStorage.setItem('theme', isDark ? 'dark' : 'light'); } catch(e){}
-
-    // Sync icons + label
-    const sun   = document.getElementById('icon-sun');
-    const moon  = document.getElementById('icon-moon');
-    const label = document.getElementById('theme-label');
-    sun.classList.toggle('hidden', !isDark);
-    moon.classList.toggle('hidden', isDark);
-    if (label) label.textContent = isDark ? 'Light mode' : 'Dark mode';
-
-    // Save to server (persists across devices / sessions)
-    fetch('{{ route('theme.save') }}', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/x-www-form-urlencoded',
-            'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content
-        },
-        body: 'theme=' + (isDark ? 'dark' : 'light')
-    });
-}
-</script>
-@endpush

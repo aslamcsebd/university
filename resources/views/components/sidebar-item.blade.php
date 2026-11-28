@@ -1,6 +1,7 @@
 @props(['label', 'href' => '#', 'icon' => 'dot', 'active' => false])
 
 <a href="{{ $href }}"
+   @if($active) aria-current="page" @endif
    aria-label="{{ $label }}"
    class="{{ $active
         ? 'bg-blue-600 text-white'

@@ -1,13 +1,14 @@
 <!DOCTYPE html>
+@php $layoutSettings = \App\Models\Setting::getMany(['general.theme', 'general.university_name']); @endphp
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Academic') — {{ \App\Models\Setting::get('general.university_name', 'UMS') }}</title>
+    <title>@yield('title', 'Academic') — {{ \Illuminate\Support\Arr::get($layoutSettings, 'general.university_name', 'UMS') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script>(function(){ if('{{ session('theme', \App\Models\Setting::get('general.theme', 'light')) }}' === 'dark') document.documentElement.classList.add('dark'); })()</script>
+    <x-deferred-stylesheet href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <script>(function(){ if('{{ session('theme', \Illuminate\Support\Arr::get($layoutSettings, 'general.theme', 'light')) }}' === 'dark') document.documentElement.classList.add('dark'); })()</script>
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif

@@ -7,7 +7,7 @@
             <summary class="inline-block cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Record Transfer</summary>
             <form method="POST" action="{{ route('admissions.transfer.store') }}" class="mt-3 grid grid-cols-1 items-end gap-4 rounded-xl border border-gray-200 bg-white p-5 lg:grid-cols-2">
                 @csrf
-                <x-searchable-select id="transfer-student" name="student_id" label="Student" :options="$studentOptions" :selected="old('student_id')" required />
+                <x-searchable-select id="transfer-student" :search-url="route('admissions.transfer', ['person_options' => 'student'])" name="student_id" label="Student" :options="$studentOptions" :selected="old('student_id')" required />
                 <label class="text-sm text-gray-700">Direction
                     <select name="direction" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm">
                         <option value="out" @selected(old('direction') === 'out')>Transfer out</option>

@@ -12,6 +12,7 @@ use App\Models\Student;
 use App\Models\StudentStatusHistory;
 use App\Services\AccessManagement;
 use App\Support\PermissionCatalog;
+use App\Support\PersonOptions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -20,15 +21,16 @@ class AdmissionController extends Controller
 {
     public function transferIndex(Request $request)
     {
+        $eligibleStudents = Student::whereIn('status', ['active', 'transferred']);
+        if ($request->has('person_options')) {
+            return PersonOptions::search($request, $eligibleStudents, 'admissions.transfer.store', includeStatus: true);
+        }
         $transfers = StudentStatusHistory::with('student.program')
             ->where(fn ($query) => $query->where('new_status', 'transferred')->orWhere('old_status', 'transferred'))
             ->orderByDesc('created_at')->paginate(20);
         $studentOptions = collect();
         if (PermissionCatalog::canVisit($request->user(), 'admissions.transfer.store')) {
-            $studentOptions = Student::whereIn('status', ['active', 'transferred'])->orderBy('first_name')->get()
-                ->map(fn (Student $student) => [
-                    'id' => $student->id, 'label' => $student->full_name.' · '.ucfirst($student->status), 'code' => $student->student_id,
-                ]);
+            $studentOptions = PersonOptions::initial($eligibleStudents, $request->old('student_id'), includeStatus: true);
         }
 
         return view('admission.transfer-in', compact('transfers', 'studentOptions'));

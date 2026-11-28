@@ -12,7 +12,7 @@
                 @else
                     <form method="POST" action="{{ route($prefix.'.store') }}" class="grid grid-cols-1 items-end gap-4 lg:grid-cols-3">
                         @csrf
-                        <x-searchable-select id="leave-applicant" name="person_id" :label="$studentLeave ? 'Student' : 'Staff'" :options="$applicantOptions" :selected="old('person_id')" required />
+                        <x-searchable-select id="leave-applicant" :search-url="route($prefix.'.index', ['person_options' => 1])" name="person_id" :label="$studentLeave ? 'Student' : 'Staff'" :options="$applicantOptions" :selected="old('person_id')" required />
                         <label class="text-sm text-gray-700">Leave type
                             <select name="leave_type_id" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm">
                                 <option value="">Choose a leave type</option>

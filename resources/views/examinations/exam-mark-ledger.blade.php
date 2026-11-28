@@ -1,10 +1,9 @@
-@extends('layouts.academic')
-@section('title', 'Exam Mark Ledger')
-@section('heading', 'Exam Mark Ledger')
-@section('header-actions')
-    <a href="#" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">⬇ Export</a>
-@endsection
-@section('content')
+<x-app-layout>
+    <x-slot name="title">Exam Mark Ledger</x-slot>
+    <div class="mb-6 flex items-center justify-between gap-4">
+        <h1 class="text-2xl font-bold text-gray-900">Exam Mark Ledger</h1>
+        <a href="#" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">⬇ Export</a>
+    </div>
 @php
 $students = [
     ['id'=>'STU-001','name'=>'Alex Johnson','cs201'=>78,'math202'=>82,'phy101'=>71,'cs301'=>88,'cs302'=>75],
@@ -17,19 +16,19 @@ $subjects = ['CS201','MATH202','PHY101','CS301','CS302'];
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <div class="px-5 py-3 border-b border-gray-200 flex gap-3">
-        <select class="form-select" style="width:180px;"><option>Mid-Term 2025</option></select>
-        <select class="form-select" style="width:180px;"><option>B.Sc CS — Sem 3</option></select>
+        <select class="w-44 rounded-lg border-gray-300 text-sm"><option>Mid-Term 2025</option></select>
+        <select class="w-44 rounded-lg border-gray-300 text-sm"><option>B.Sc CS — Sem 3</option></select>
     </div>
     <div class="overflow-x-auto">
-    <table>
-        <thead>
+    <table class="w-full text-sm [&_th]:px-5 [&_th]:py-3 [&_td]:px-5 [&_td]:py-3">
+        <thead class="border-b border-gray-200 bg-gray-50 text-gray-600">
             <tr>
-                <th>Student</th>
+                <th class="text-left">Student</th>
                 @foreach($subjects as $s)<th class="text-center">{{$s}}</th>@endforeach
                 <th class="text-center">Total</th><th class="text-center">%</th><th class="text-center">Grade</th>
             </tr>
         </thead>
-        <tbody>
+        <tbody class="divide-y divide-gray-100">
         @foreach($students as $s)
         @php
             $marks=[$s['cs201'],$s['math202'],$s['phy101'],$s['cs301'],$s['cs302']];
@@ -51,4 +50,4 @@ $subjects = ['CS201','MATH202','PHY101','CS301','CS302'];
     </table>
     </div>
 </div>
-@endsection
+</x-app-layout>

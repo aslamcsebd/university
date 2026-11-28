@@ -95,6 +95,16 @@ npm run build
 
 ---
 
+## Sidebar navigation and page performance
+
+1. A sidebar click sends a `fetch()` GET request to the destination. Laravel checks the user's permissions and returns the Blade-rendered HTML.
+2. JavaScript replaces the page content and updates the active menu item while preserving open sidebar groups. The existing browser document and its shared CSS and JavaScript stay loaded.
+3. The browser History API updates the URL and supports Back and Forward. Requests that need a different layout or a sign-in page fall back to normal browser navigation.
+
+Keep sidebar destinations accessible as regular links so direct visits and refreshes work. Use the production build when checking that shared assets load once across sidebar clicks. For query, asset-loading, and verification rules, see [AGENTS.md](AGENTS.md#page-performance).
+
+---
+
 ## 🗂️ All Sidebar Pages (Top → Bottom)
 
 ### 🏛️ Academic Dashboard Sidebar (`/academic/*`)

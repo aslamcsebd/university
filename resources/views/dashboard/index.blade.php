@@ -65,7 +65,7 @@
             <div class="divide-y divide-gray-50">
                 @forelse($recentUsers ?? [] as $user)
                     <div class="flex items-center gap-3 px-5 py-3">
-                        <img src="{{ $user->avatar_url }}" class="w-8 h-8 rounded-full object-cover" alt="">
+                        <x-avatar :name="$user->name" :photo="$user->avatar" class="w-8 h-8" />
                         <div class="flex-1 min-w-0">
                             <p class="text-sm font-medium text-gray-900 truncate">{{ $user->name }}</p>
                             <p class="text-xs text-gray-500 truncate">{{ $user->email }}</p>

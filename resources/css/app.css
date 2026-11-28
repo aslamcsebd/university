@@ -1,127 +1,30 @@
-@import 'sweetalert2/dist/sweetalert2.min.css';
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 [x-cloak] { display: none !important; }
 
+body[data-sidebar-loading]::after {
+    content: '';
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    width: 32%;
+    height: 3px;
+    background: #2563eb;
+    pointer-events: none;
+    animation: sidebar-loading 1s ease-in-out infinite;
+}
+@keyframes sidebar-loading { from { transform: translateX(-100%); } to { transform: translateX(312.5%); } }
+@media (prefers-reduced-motion: reduce) {
+    body[data-sidebar-loading]::after { width: 100%; animation: none; }
+}
+
 .dark [data-stat-card] .bg-amber-100 { background-color: rgb(245 158 11 / 18%); }
 .dark [data-stat-card] .bg-violet-100 { background-color: rgb(139 92 246 / 18%); }
 .dark [data-stat-card] .bg-sky-100 { background-color: rgb(14 165 233 / 18%); }
 .dark [data-stat-card] .bg-emerald-100 { background-color: rgb(16 185 129 / 18%); }
-
-/* Shared SweetAlert appearance for every layout and module. */
-.swal2-container.ums-alert-container { z-index: 10000; }
-.swal2-popup.ums-alert-popup {
-    --swal2-background: #fff;
-    --swal2-color: #111827;
-    border: 1px solid #e5e7eb;
-    border-radius: 14px;
-    background: #fff;
-    color: #111827;
-    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-    box-shadow: 0 8px 24px rgb(15 23 42 / 8%);
-}
-.swal2-title.ums-alert-title { color: inherit; font-size: 1.25rem; }
-.swal2-html-container.ums-alert-text { color: #4b5563; font-size: .925rem; white-space: pre-line; overflow-wrap: anywhere; }
-.swal2-actions.ums-alert-actions { gap: .75rem; }
-.swal2-confirm.ums-alert-confirm, .swal2-cancel.ums-alert-cancel {
-    padding: .625rem 1.25rem;
-    border-radius: 8px;
-    font-size: .875rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-.swal2-confirm.ums-alert-confirm { background: #4f46e5; color: #fff; }
-.swal2-confirm.ums-alert-confirm:hover { background: #4338ca; }
-.swal2-cancel.ums-alert-cancel { background: #f3f4f6; color: #374151; }
-.swal2-cancel.ums-alert-cancel:hover { background: #e5e7eb; }
-.swal2-confirm.ums-alert-confirm:focus-visible, .swal2-cancel.ums-alert-cancel:focus-visible {
-    outline: 2px solid #6366f1;
-    outline-offset: 3px;
-}
-.dark .swal2-popup.ums-alert-popup {
-    --swal2-background: #1e293b;
-    --swal2-color: #f1f5f9;
-    --swal2-timer-progress-bar-background: rgb(226 232 240 / 45%);
-    background: #1e293b;
-    border-color: #334155;
-    color: #f1f5f9;
-}
-.dark .swal2-html-container.ums-alert-text { color: #cbd5e1; }
-.dark .swal2-cancel.ums-alert-cancel { background: #334155; color: #e2e8f0; }
-.dark .swal2-cancel.ums-alert-cancel:hover { background: #475569; }
-.dark .swal2-popup.ums-alert-popup.swal2-toast { background: #1e293b; }
-.dark .swal2-popup.ums-alert-popup .swal2-success-circular-line-left,
-.dark .swal2-popup.ums-alert-popup .swal2-success-circular-line-right,
-.dark .swal2-popup.ums-alert-popup .swal2-success-fix { background: #1e293b !important; }
-
-/* Toasts have their own compact scale; dialog typography must not reach them. */
-body.swal2-toast-shown .swal2-container.ums-toast-container {
-    width: 384px;
-    max-width: 100%;
-    padding: 20px;
-}
-.swal2-popup.ums-alert-toast {
-    --swal2-toast-box-shadow: 0 2px 8px rgb(15 23 42 / 6%);
-    --swal2-timer-progress-bar-background: rgb(16 185 129 / 25%);
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    column-gap: 10px;
-    align-items: center;
-    padding: 12px 14px;
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
-    box-shadow: var(--swal2-toast-box-shadow);
-}
-.swal2-popup.ums-alert-toast.ums-toast-success {
-    --swal2-background: #f6fcf8;
-    background: #f6fcf8;
-    border-color: #d4ebde;
-}
-.ums-alert-toast .swal2-title.ums-alert-title {
-    margin: 0;
-    padding: 0;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-.ums-alert-toast .swal2-icon {
-    margin: 0;
-    font-size: 11px;
-    border-width: 2px;
-}
-.ums-alert-toast .swal2-close.ums-alert-close {
-    width: 24px;
-    height: 24px;
-    font-size: 22px;
-    color: #64748b;
-    border-radius: 5px;
-}
-.ums-alert-toast .swal2-close.ums-alert-close:hover { background: rgb(15 23 42 / 4%); color: #334155; }
-.ums-alert-toast .swal2-timer-progress-bar { height: 2px; }
-.dark .swal2-popup.ums-alert-toast { --swal2-toast-box-shadow: 0 2px 8px rgb(0 0 0 / 12%); }
-.dark .swal2-popup.ums-alert-toast.ums-toast-success {
-    --swal2-background: #1b302d;
-    background: #1b302d;
-    border-color: #305147;
-}
-.dark .swal2-popup.ums-alert-toast.ums-toast-success .swal2-success-circular-line-left,
-.dark .swal2-popup.ums-alert-toast.ums-toast-success .swal2-success-circular-line-right,
-.dark .swal2-popup.ums-alert-toast.ums-toast-success .swal2-success-fix { background: #1b302d !important; }
-.dark .ums-alert-toast .swal2-close.ums-alert-close { color: #94a3b8; }
-.ums-alert-enter { animation: ums-alert-in 160ms ease-out; }
-.ums-alert-leave { animation: ums-alert-out 120ms ease-in forwards; }
-.ums-alert-backdrop-enter { animation: ums-backdrop-in 160ms ease-out; }
-.ums-alert-backdrop-leave { animation: ums-backdrop-out 120ms ease-in forwards; }
-@keyframes ums-alert-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes ums-alert-out { to { opacity: 0; transform: translateY(4px); } }
-@keyframes ums-backdrop-in { from { background: transparent; } }
-@keyframes ums-backdrop-out { to { background: transparent; } }
-@media (prefers-reduced-motion: reduce) {
-    .ums-alert-enter, .ums-alert-leave, .ums-alert-backdrop-enter, .ums-alert-backdrop-leave { animation: none; }
-}
 
 /* ═══════════════════════════════════════════════════════════════════
    GLOBAL DARK-MODE OVERRIDES

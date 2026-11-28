@@ -13,7 +13,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-5">
         {{-- Profile Card --}}
         <div class="bg-white rounded-xl border border-gray-200 p-5 text-center">
-            <img src="{{ $student->photo_url }}" class="w-20 h-20 rounded-full mx-auto mb-3 object-cover">
+            <x-avatar :name="$student->full_name" :photo="$student->photo" class="w-20 h-20 mx-auto mb-3" />
             <h2 class="font-semibold text-gray-900">{{ $student->full_name }}</h2>
             <p class="text-xs font-mono text-purple-600 mt-1">{{ $student->student_id }}</p>
             <p class="text-xs text-gray-500 mt-0.5">{{ $student->program?->name }}</p>

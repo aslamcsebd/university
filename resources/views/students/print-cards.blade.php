@@ -20,9 +20,10 @@
         <h1>{{ $title }}</h1>
         <button type="button" onclick="window.print()">Print</button>
     </div>
+    @php $universityName = \App\Models\Setting::get('general.university_name', config('app.name')); @endphp
     @foreach($students as $student)
         <article>
-            <p>{{ \App\Models\Setting::get('general.university_name', config('app.name')) }} · {{ isset($selectedCourse) ? 'Exam Admit Card' : 'Student ID Card' }}</p>
+            <p>{{ $universityName }} · {{ isset($selectedCourse) ? 'Exam Admit Card' : 'Student ID Card' }}</p>
             <h2>{{ $student->full_name }}</h2>
             <p>Student ID {{ $student->student_id }}</p>
             @if($student->program)<p>{{ $student->program->name }}</p>@endif

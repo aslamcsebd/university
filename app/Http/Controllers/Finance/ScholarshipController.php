@@ -8,6 +8,7 @@ use App\Models\ScholarshipApplication;
 use App\Models\Student;
 use App\Models\Semester;
 use App\Support\PermissionCatalog;
+use App\Support\PersonOptions;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
@@ -38,6 +39,10 @@ class ScholarshipController extends Controller
 
     public function applicationsIndex(Request $request)
     {
+        $activeStudents = Student::active()->where('is_active', true);
+        if ($request->has('person_options')) {
+            return PersonOptions::search($request, $activeStudents, 'scholarships.apply');
+        }
         $query = ScholarshipApplication::with(['scholarship', 'student', 'semester'])->latest();
         if ($request->filled('status'))      { $query->where('status', $request->status); }
         if ($request->filled('scholarship')) { $query->where('scholarship_id', $request->scholarship); }
@@ -45,8 +50,7 @@ class ScholarshipController extends Controller
         $scholarships = Scholarship::where('is_active', true)->get();
         $studentOptions = $semesters = collect();
         if (PermissionCatalog::canVisit($request->user(), 'scholarships.apply')) {
-            $studentOptions = Student::active()->where('is_active', true)->orderBy('first_name')->get()
-                ->map(fn (Student $student) => ['id' => $student->id, 'label' => $student->full_name, 'code' => $student->student_id]);
+            $studentOptions = PersonOptions::initial($activeStudents, $request->old('student_id'));
             $semesters = Semester::with('academicSession')->where('status', 'active')->latest()->get();
         }
         return view('finance.scholarship-applications', compact('applications', 'scholarships', 'studentOptions', 'semesters'));

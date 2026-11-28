@@ -7,14 +7,13 @@ use App\Models\PermissionCategory;
 use App\Models\PermissionPage;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
 class PermissionCatalog
 {
     public static function forRoute(?string $route): ?array
     {
-        return app(PagePermissionRegistry::class)->catalog()['routes'][$route] ?? null;
+        return app(PagePermissionRegistry::class)->forRequest()['routes'][$route] ?? null;
     }
 
     public static function canVisit(?User $user, string $route): bool
@@ -67,10 +66,9 @@ class PermissionCatalog
     public static function activeKeys(): array
     {
         $keys = [];
-        foreach (Route::getRoutes() as $route) {
-            if (in_array(\App\Http\Middleware\AuthorizeModule::class, $route->gatherMiddleware(), true)) {
-                $keys = [...$keys, ...(self::forRoute($route->getName()) ?? [])];
-            }
+        $catalog = app(PagePermissionRegistry::class)->forRequest();
+        foreach ($catalog['protected_routes'] as $route) {
+            array_push($keys, ...($catalog['routes'][$route] ?? []));
         }
         foreach (config('authorization.dashboard_cards', []) as $card => $definition) {
             $keys = [...$keys, 'view.dashboard-'.$card, ...($definition['requires'] ?? [])];
@@ -81,7 +79,8 @@ class PermissionCatalog
 
     public static function isPrivileged(string $key): bool
     {
-        return self::definitions()[$key]['privileged'] ?? in_array($key, ['manage.roles', 'manage.permissions', 'assign.roles', 'manage.settings'], true);
+        return app(PagePermissionRegistry::class)->forRequest()['permissions'][$key]['privileged']
+            ?? in_array($key, ['manage.roles', 'manage.permissions', 'assign.roles', 'manage.settings'], true);
     }
 
     // Used only for initial default roles, never when saving/synchronizing grants.

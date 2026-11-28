@@ -65,7 +65,7 @@
                 <tr class="hover:bg-gray-50">
                     <td class="px-5 py-3">
                         <div class="flex items-center gap-3">
-                            <img src="{{ $user->avatar_url }}" class="w-8 h-8 rounded-full object-cover" alt="">
+                            <x-avatar :name="$user->name" :photo="$user->avatar" class="w-8 h-8" />
                             <div>
                                 <p class="font-medium text-gray-900">{{ $user->name }}</p>
                                 <p class="text-xs text-gray-500">{{ $user->email }}</p>

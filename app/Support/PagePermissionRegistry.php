@@ -11,45 +11,66 @@ class PagePermissionRegistry
     private array $signature = [];
     private array $compiled = [];
 
+    public function forRequest(): array
+    {
+        $request = app()->bound('request') ? app('request') : null;
+        if (! $request?->route()) {
+            return $this->catalog();
+        }
+
+        // The route definitions are shared across the middleware and the page's view checks.
+        // User grants still come from PermissionAccess and are never stored here.
+        $key = self::class;
+        if (! $request->attributes->has($key)) {
+            $request->attributes->set($key, $this->catalog());
+        }
+
+        return $request->attributes->get($key);
+    }
+
     public function catalog(): array
     {
         $pages = config('authorization.pages', []);
         $base = config('authorization.routes', []);
         $cards = config('authorization.dashboard_cards', []);
-        $signature = [$pages, $base, $cards, config('authorization.permissions'), Route::getRoutes()->count()];
+        $definitions = config('authorization.permissions', []);
+        $personal = config('authorization.personal_routes', []);
+        $routeCollection = Route::getRoutes();
+        $signature = [$pages, $base, $cards, $definitions, $personal, $routeCollection, $routeCollection->count()];
         if ($this->signature === $signature && $this->compiled) {
             return $this->compiled;
         }
+
+        $personal = array_fill_keys($personal, true);
+        $prefixes = [];
+        foreach ($pages as $key => $page) {
+            foreach ($page['prefixes'] ?? [$key] as $prefix) {
+                $prefixes[$prefix] ??= [$key, $page];
+            }
+        }
         $routes = $base;
         $registeredRoutes = [];
-        foreach (Route::getRoutes() as $route) {
+        foreach ($routeCollection as $route) {
             if ($route->getName() && in_array(AuthorizeModule::class, $route->gatherMiddleware(), true)) {
                 $routes[$route->getName()] ??= null;
                 $registeredRoutes[$route->getName()] = $route;
             }
         }
-        $definitions = config('authorization.permissions', []);
         $crud = ['index' => 'view', 'show' => 'view', 'create' => 'create', 'store' => 'create', 'edit' => 'edit', 'update' => 'edit', 'destroy' => 'delete'];
         $privileged = ['manage.roles', 'manage.permissions', 'assign.roles', 'manage.settings', 'create.roles', 'edit.roles', 'delete.roles', 'duplicate.roles'];
 
         foreach ($routes as $name => $required) {
-            if (in_array($name, config('authorization.personal_routes', []), true)) {
+            if (isset($personal[$name])) {
                 continue;
             }
-            $match = null;
-            $length = -1;
-            foreach ($pages as $key => $page) {
-                foreach ($page['prefixes'] ?? [$key] as $prefix) {
-                    if (($name === $prefix || str_starts_with($name, $prefix.'.')) && strlen($prefix) > $length) {
-                        $match = [$key, $page, $prefix];
-                        $length = strlen($prefix);
-                    }
-                }
+            $pagePrefix = $name;
+            while (! isset($prefixes[$pagePrefix]) && ($separator = strrpos($pagePrefix, '.')) !== false) {
+                $pagePrefix = substr($pagePrefix, 0, $separator);
             }
-            if (! $match) {
+            if (! isset($prefixes[$pagePrefix])) {
                 continue;
             }
-            [$pageKey, $page, $pagePrefix] = $match;
+            [$pageKey, $page] = $prefixes[$pagePrefix];
             $route = $registeredRoutes[$name] ?? null;
             $suffix = Str::afterLast($name, '.');
             $legacy = $required[0] ?? null;
@@ -97,6 +118,11 @@ class PagePermissionRegistry
         }
         $this->signature = $signature;
 
-        return $this->compiled = ['pages' => $pages, 'permissions' => $definitions, 'routes' => $routes];
+        return $this->compiled = [
+            'pages' => $pages,
+            'permissions' => $definitions,
+            'routes' => $routes,
+            'protected_routes' => array_keys($registeredRoutes),
+        ];
     }
 }

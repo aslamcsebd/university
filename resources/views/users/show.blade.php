@@ -15,7 +15,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {{-- Profile Card --}}
         <div class="bg-white rounded-xl border border-gray-200 p-6 text-center">
-            <img src="{{ $user->avatar_url }}" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover" alt="">
+            <x-avatar :name="$user->name" :photo="$user->avatar" class="w-20 h-20 mx-auto mb-4" />
             <h2 class="text-lg font-semibold text-gray-900">{{ $user->name }}</h2>
             <p class="text-sm text-gray-500">{{ $user->email }}</p>
             <div class="flex flex-wrap justify-center gap-1 mt-3">

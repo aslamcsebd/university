@@ -29,19 +29,19 @@
         @access('library.members.store')
         <div class="bg-white rounded-xl border border-gray-200 p-5">
             <h3 class="font-semibold text-gray-900 mb-4">Add Member</h3>
-            <form method="POST" action="{{ route('library.members.store') }}" class="space-y-3">
+            <form method="POST" action="{{ route('library.members.store') }}" class="space-y-3" x-data="{ type: 'student' }">
                 @csrf
                 <div><label class="block text-xs font-medium text-gray-700 mb-1">Type *</label>
-                    <select name="person_type" required id="personType" onchange="updatePersonList()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <select name="person_type" required id="personType" x-model="type" @change="$refs.person.value = ''" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="student">Student</option>
                         <option value="staff">Staff</option>
                     </select>
                 </div>
                 <div><label class="block text-xs font-medium text-gray-700 mb-1">Person *</label>
-                    <select name="person_id" required id="personSelect" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select Student —</option>
-                        @foreach($students as $s)<option value="{{ $s->id }}" data-type="student">{{ $s->full_name }} ({{ $s->student_id }})</option>@endforeach
-                        @foreach($staff as $s)<option value="{{ $s->id }}" data-type="staff" style="display:none">{{ $s->full_name }} ({{ $s->employee_id }})</option>@endforeach
+                    <select name="person_id" required id="personSelect" x-ref="person" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">— Select Person —</option>
+                        @foreach($students as $s)<option value="{{ $s->id }}" :hidden="type !== 'student'" :disabled="type !== 'student'">{{ $s->full_name }} ({{ $s->student_id }})</option>@endforeach
+                        @foreach($staff as $s)<option value="{{ $s->id }}" hidden disabled :hidden="type !== 'staff'" :disabled="type !== 'staff'">{{ $s->full_name }} ({{ $s->employee_id }})</option>@endforeach
                     </select>
                 </div>
                 <div><label class="block text-xs font-medium text-gray-700 mb-1">Valid Until</label><input type="date" name="valid_until" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
@@ -51,15 +51,4 @@
         </div>
         @endaccess
     </div>
-    @push('scripts')
-    <script>
-    function updatePersonList() {
-        const type = document.getElementById('personType').value;
-        document.querySelectorAll('#personSelect option[data-type]').forEach(o => {
-            o.style.display = o.dataset.type === type ? '' : 'none';
-        });
-        document.getElementById('personSelect').value = '';
-    }
-    </script>
-    @endpush
 </x-app-layout>

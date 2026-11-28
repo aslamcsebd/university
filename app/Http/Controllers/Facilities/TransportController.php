@@ -10,6 +10,7 @@ use App\Models\TransportStop;
 use App\Models\TransportAllocation;
 use App\Models\Student;
 use App\Support\PermissionCatalog;
+use App\Support\PersonOptions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
@@ -140,6 +141,17 @@ class TransportController extends Controller
 
     public function allocationsIndex(Request $request)
     {
+        $activeStudents = Student::active()->where('is_active', true);
+        $activeStaff = Staff::active();
+        if ($request->has('person_options')) {
+            $people = match ($request->query('person_options')) {
+                'student' => $activeStudents,
+                'staff' => $activeStaff,
+                default => abort(404),
+            };
+            return PersonOptions::search($request, $people, 'transport.allocate');
+        }
+
         $allocations = TransportAllocation::with(['route.vehicle', 'route.stops'])->latest()->paginate(20);
         $currentCounts = TransportAllocation::whereNull('end_date')->where('is_active', true)
             ->selectRaw('person_type, count(*) as aggregate')->groupBy('person_type')->pluck('aggregate', 'person_type');
@@ -152,10 +164,8 @@ class TransportController extends Controller
 
         if (PermissionCatalog::canVisit($request->user(), 'transport.allocate')) {
             $allRoutes = $activeRoutes->with(['vehicle', 'stops' => fn ($stops) => $stops->where('status', 'active')])->orderBy('name')->get();
-            $studentOptions = Student::active()->where('is_active', true)->orderBy('first_name')->get()
-                ->map(fn (Student $student) => ['id' => $student->id, 'label' => $student->full_name, 'code' => $student->student_id]);
-            $staffOptions = Staff::active()->orderBy('first_name')->get()
-                ->map(fn (Staff $staff) => ['id' => $staff->id, 'label' => $staff->full_name, 'code' => $staff->employee_id]);
+            $studentOptions = PersonOptions::initial($activeStudents, $request->old('person_id_student'));
+            $staffOptions = PersonOptions::initial($activeStaff, $request->old('person_id_staff'));
         }
 
         return view('facilities.transport-allocations', compact(

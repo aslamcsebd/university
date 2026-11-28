@@ -71,7 +71,7 @@
                     <td class="px-5 py-3">
                         @if($log->causer)
                             <div class="flex items-center gap-2">
-                                <img src="{{ $log->causer->avatar_url }}" class="w-6 h-6 rounded-full" alt="">
+                                <x-avatar :name="$log->causer->name" :photo="$log->causer->avatar" class="w-6 h-6" />
                                 <span class="text-gray-700">{{ $log->causer->name }}</span>
                             </div>
                         @else

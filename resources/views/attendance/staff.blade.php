@@ -18,7 +18,7 @@
                 <tr class="hover:bg-gray-50">
                     <td class="px-5 py-3">
                         <div class="flex items-center gap-3">
-                            <img src="{{ $member->photo_url }}" class="w-7 h-7 rounded-full object-cover" alt="">
+                            <x-avatar :name="$member->full_name" :photo="$member->photo" class="w-7 h-7" />
                             <div><p class="font-medium text-gray-900">{{ $member->full_name }}</p><p class="text-xs text-gray-400">{{ $member->employee_id }}</p></div>
                         </div>
                     </td>

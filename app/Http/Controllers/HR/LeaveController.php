@@ -9,6 +9,7 @@ use App\Models\LeaveType;
 use App\Models\Staff;
 use App\Models\Student;
 use App\Support\PermissionCatalog;
+use App\Support\PersonOptions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
@@ -22,6 +23,11 @@ class LeaveController extends Controller
     {
         $studentLeave = $request->routeIs('leave.index');
         $prefix = $studentLeave ? 'leave' : 'staff-leave';
+        $people = ($studentLeave ? Student::active()->where('is_active', true) : Staff::active())
+            ->whereHas('user', fn ($query) => $query->where('is_active', true));
+        if ($request->has('person_options')) {
+            return PersonOptions::search($request, $people, $prefix.'.store');
+        }
         $query = LeaveApplication::with(['applicant', 'leaveType'])
             ->where('applicant_type', $studentLeave ? 'student' : 'staff')->latest();
 
@@ -36,12 +42,7 @@ class LeaveController extends Controller
         $leaveTypes = LeaveType::where('is_active', true)->orderBy('name')->get();
         $applicantOptions = collect();
         if (PermissionCatalog::canVisit($request->user(), $prefix.'.store')) {
-            $people = $studentLeave ? Student::active()->where('is_active', true) : Staff::active();
-            $applicantOptions = $people->whereHas('user', fn ($query) => $query->where('is_active', true))->orderBy('first_name')->get()
-                ->map(fn (Student|Staff $person) => [
-                    'id' => $person->id, 'label' => $person->full_name,
-                    'code' => $person instanceof Student ? $person->student_id : $person->employee_id,
-                ]);
+            $applicantOptions = PersonOptions::initial($people, $request->old('person_id'));
         }
 
         return view('hr.leave.index', compact('applications', 'leaveTypes', 'studentLeave', 'prefix', 'applicantOptions'));

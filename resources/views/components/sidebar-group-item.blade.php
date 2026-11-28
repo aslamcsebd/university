@@ -7,7 +7,8 @@
 @endphp
 
 @if(count($items))
-<div x-data="{ open: {{ $isActive ? 'true' : 'false' }} }">
+<div data-sidebar-group="{{ $groupKey }}" data-sidebar-active="{{ $isActive ? 'true' : 'false' }}"
+     x-data="{ open: $el.dataset.sidebarOpen === 'true' || ($el.dataset.sidebarOpen === undefined && $el.dataset.sidebarActive === 'true') }">
 
     {{-- Group Header --}}
     <button type="button" @click="open = !sidebarOpen || !open; sidebarOpen = true" title="{{ $label }}"
@@ -40,6 +41,7 @@
         @foreach($items as $item)
         @access($item['route'])
         <a href="{{ route($item['route']) }}"
+           @if(request()->routeIs($item['route'].'*')) aria-current="page" @endif
            class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-[13px] leading-5 transition-colors
                   {{ request()->routeIs($item['route'].'*')
                         ? 'bg-blue-600 text-white'

@@ -11,7 +11,7 @@
             <summary class="inline-block cursor-pointer rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Add Application</summary>
             <form method="POST" action="{{ route('scholarships.apply') }}" class="mt-3 grid grid-cols-1 items-end gap-4 rounded-xl border border-gray-200 bg-white p-5 lg:grid-cols-3">
                 @csrf
-                <x-searchable-select id="scholarship-student" name="student_id" label="Student" :options="$studentOptions" :selected="old('student_id')" required />
+                <x-searchable-select id="scholarship-student" :search-url="route('scholarships.applications', ['person_options' => 'student'])" name="student_id" label="Student" :options="$studentOptions" :selected="old('student_id')" required />
                 <label class="text-sm text-gray-700">Scholarship
                     <select name="scholarship_id" required class="mt-1 block w-full rounded-lg border-gray-300 text-sm">
                         <option value="">Choose a scholarship</option>

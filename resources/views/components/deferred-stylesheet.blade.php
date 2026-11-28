@@ -1,0 +1,4 @@
+@props(['href'])
+
+<link rel="stylesheet" href="{{ $href }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ $href }}"></noscript>

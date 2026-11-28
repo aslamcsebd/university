@@ -243,7 +243,18 @@
         </style>
     @endpush
 
-    <div class="rw-page" :class="{ 'is-editing': isEditing }" x-data="rolesWorkspace(@js($workspaceRoles), @js($workspaceModules), @js($grantablePermissionKeys), @js($canCreateRole), @js($initialRoleId), @js($workspaceEndpoints))">
+    @php
+        $roleWorkspaceState = [
+            $workspaceRoles,
+            array_map(fn (array $module) => \Illuminate\Support\Arr::except($module, 'permissions'), $workspaceModules),
+            $grantablePermissionKeys,
+            $canCreateRole,
+            $initialRoleId,
+            $workspaceEndpoints,
+        ];
+    @endphp
+    <div class="rw-page" data-roles-workspace :class="{ 'is-editing': isEditing }" x-data="rolesWorkspace(...JSON.parse($el.querySelector('[data-role-workspace-state]').textContent))">
+        <script type="application/json" data-role-workspace-state>{!! \Illuminate\Support\Js::encode($roleWorkspaceState) !!}</script>
         <div class="rw-heading">
             <div>
                 <h1>Roles & Permissions</h1>

@@ -3,6 +3,14 @@
 - After completing each task that changes project code, run `npm run build` from the project root as the final verification step.
 - Include the frontend build result in the final response. Fix failures caused by your changes and report any remaining blocker.
 
+# Page performance
+
+- Treat page-load performance as a requirement across the application. For changes to shared layouts, navigation, or assets, check sign-in, the authenticated menu pages, and sign-out. For page-specific changes, check the affected page with realistic records and permissions.
+- Compare before and after using the same environment and dataset. Measure server response time, database query count, and browser render or asset loading where relevant. Report what was measured and any remaining slow pages.
+- Select the fields needed by the page, eager-load displayed relationships in batches, and paginate large lists. Investigate repeated queries and use indexed filters for large tables. Keep counts, filters, validation, and workflow behavior correct.
+- Load only the JavaScript, styles, images, and page data needed for the current screen. Defer optional features and external requests so they cannot block the first render. Use the production Vite build when checking asset loading.
+- Preserve authorization, creator isolation, session behavior, and freshness after writes. Verify permission revocation when optimizing access checks or introducing caches.
+
 # Application record lifecycle
 
 - Application data tables require `status`, `created_by`, and `deleted_at`. New status columns default to `active`; preserve existing workflow statuses and their defaults.

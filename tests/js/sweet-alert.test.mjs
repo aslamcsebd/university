@@ -1,6 +1,22 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bindAlertConfirmations, createSweetAlert } from '../../resources/js/sweet-alert.js';
+import { bindAlertConfirmations, createSweetAlert, deferSweetAlerts } from '../../resources/js/sweet-alert.js';
+
+test('alerts share one load on first use and a confirmation still resolves', async () => {
+    let loads = 0;
+    const dialogs = [];
+    const alerts = deferSweetAlerts(async () => {
+        loads++;
+        return { fire: async options => { dialogs.push(options); return { isConfirmed: true }; } };
+    });
+    assert.equal(loads, 0);
+    const confirmation = alerts.confirm('Vacate this room?');
+    const notification = alerts.error('Could not save.');
+    assert.equal(await confirmation, true);
+    await notification;
+    assert.equal(loads, 1);
+    assert.deepEqual(dialogs.map(dialog => dialog.text), ['Vacate this room?', 'Could not save.']);
+});
 
 function formHarness(confirm) {
     let listener;

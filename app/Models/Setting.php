@@ -16,6 +16,11 @@ class Setting extends ApplicationModel
         return $setting ? $setting->value : $default;
     }
 
+    public static function getMany(array $keys): array
+    {
+        return static::whereIn('key', $keys)->pluck('value', 'key')->all();
+    }
+
     public static function set(string $key, mixed $value, string $group = 'general'): void
     {
         static::updateOrCreate(
