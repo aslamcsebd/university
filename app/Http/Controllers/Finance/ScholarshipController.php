@@ -16,7 +16,7 @@ class ScholarshipController extends Controller
 {
     public function index()
     {
-        $scholarships = Scholarship::withCount('applications')->orderBy('name')->paginate(20);
+        $scholarships = Scholarship::withCount('applications')->orderBy('name')->paginate(20)->withQueryString();
         return view('finance.scholarships', compact('scholarships'));
     }
 

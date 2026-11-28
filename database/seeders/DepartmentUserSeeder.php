@@ -4,63 +4,29 @@ namespace Database\Seeders;
 
 use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Hash;
 
 class DepartmentUserSeeder extends Seeder
 {
     public function run(): void
     {
-        $password = Hash::make('Aa@123456');
-
-        $users = [
-            [
-                'name' => 'Student Manager',
-                'email' => 'student@university.com',
-                'role' => 'student_manager',
-                'dept' => 'Student Management',
-            ],
-            [
-                'name' => 'Admission Manager',
-                'email' => 'admission@university.com',
-                'role' => 'admission_manager',
-                'dept' => 'Admission Management',
-            ],
-            [
-                'name' => 'Accounting Manager',
-                'email' => 'accounting@university.com',
-                'role' => 'accounting_manager',
-                'dept' => 'Accounting Management',
-            ],
-            [
-                'name' => 'Examination Manager',
-                'email' => 'examination@university.com',
-                'role' => 'examination_manager',
-                'dept' => 'Examination Management',
-            ],
-            [
-                'name' => 'Library Manager',
-                'email' => 'library@university.com',
-                'role' => 'library_manager',
-                'dept' => 'Library Management',
-            ],
-        ];
-
-        foreach ($users as $data) {
+        foreach (Arr::except(config('demo-accounts'), 'admin') as $account) {
             $user = User::firstOrCreate(
-                ['email' => $data['email']],
-                [
-                    'name' => $data['name'],
-                    'password' => $password,
+                ['email' => $account['email']],
+                fn () => [
+                    'name' => $account['name'],
+                    'password' => Hash::make($account['password']),
                     'is_active' => true,
                     'email_verified_at' => now(),
                 ]
             );
 
             if ($user->wasRecentlyCreated) {
-                $user->assignRole($data['role']);
+                $user->assignRole($account['role']);
             }
 
-            $this->command->info("✔  {$data['dept']} user: {$data['email']} / Aa@123456  [{$data['role']}]");
+            $this->command->info("{$account['label']} user: {$account['email']} [{$account['role']}]");
         }
     }
 }

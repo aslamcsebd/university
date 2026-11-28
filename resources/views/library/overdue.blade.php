@@ -25,5 +25,6 @@
                 @endforelse
             </tbody>
         </table>
+        @if($overdue->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $overdue->links() }}</div>@endif
     </div>
 </x-app-layout>

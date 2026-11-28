@@ -36,6 +36,7 @@
                     @endforelse
                 </tbody>
             </table>
+                @if($schedules->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $schedules->links() }}</div>@endif
         </div>
         @access('exam-schedules.store')
         <div class="bg-white rounded-xl border border-gray-200 p-5">

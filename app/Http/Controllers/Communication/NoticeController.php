@@ -54,7 +54,7 @@ class NoticeController extends Controller
     // Events
     public function eventsIndex()
     {
-        $events = Event::latest()->paginate(20);
+        $events = Event::latest()->paginate(20)->withQueryString();
         return view('communication.events', compact('events'));
     }
 

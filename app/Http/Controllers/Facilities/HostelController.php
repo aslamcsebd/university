@@ -21,7 +21,7 @@ class HostelController extends Controller
 {
     public function index()
     {
-        $hostels   = Hostel::withCount('rooms')->with('campus')->get();
+        $hostels   = Hostel::withCount('rooms')->with('campus')->latest()->paginate(20)->withQueryString();
         $campuses  = Campus::where('is_active',true)->get();
         $roomTypes = HostelRoomType::all();
         return view('facilities.hostel', compact('hostels','campuses','roomTypes'));

@@ -20,7 +20,7 @@ class ScheduleController extends Controller
         $schedules = ClassSchedule::with(['sessionCourse.course', 'sessionCourse.section.batch', 'room'])
             ->whereHas('sessionCourse', fn($q) => $semester ? $q->where('semester_id', $semester->id) : $q)
             ->orderBy('day_of_week')->orderBy('start_time')
-            ->get();
+            ->paginate(50)->withQueryString();
 
         $semesters      = Semester::with('academicSession')->orderByDesc('created_at')->get();
         $days           = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];

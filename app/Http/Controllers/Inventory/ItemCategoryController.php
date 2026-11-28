@@ -10,7 +10,7 @@ class ItemCategoryController extends Controller
 {
     public function index()
     {
-        $categories = ItemCategory::withCount('items')->orderBy('name')->get();
+        $categories = ItemCategory::withCount('items')->latest()->orderBy('name')->paginate(20)->withQueryString();
         return view('inventory.categories', compact('categories'));
     }
 

@@ -27,7 +27,7 @@ class AdmissionController extends Controller
         }
         $transfers = StudentStatusHistory::with('student.program')
             ->where(fn ($query) => $query->where('new_status', 'transferred')->orWhere('old_status', 'transferred'))
-            ->orderByDesc('created_at')->paginate(20);
+            ->orderByDesc('created_at')->paginate(20)->withQueryString();
         $studentOptions = collect();
         if (PermissionCatalog::canVisit($request->user(), 'admissions.transfer.store')) {
             $studentOptions = PersonOptions::initial($eligibleStudents, $request->old('student_id'), includeStatus: true);
@@ -71,7 +71,7 @@ class AdmissionController extends Controller
             abort_if($students->isEmpty(), 404);
             return view('students.print-cards', ['students' => $students, 'title' => 'Student ID Cards']);
         }
-        $students = $query->paginate(50);
+        $students = $query->paginate(50)->withQueryString();
 
         return view('admission.id-cards', compact('students'));
     }

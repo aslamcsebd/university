@@ -64,6 +64,7 @@
         @empty
         <div class="bg-white rounded-xl border border-gray-200 p-12 text-center text-gray-400">No routes yet.</div>
         @endforelse
+        @if($routes->hasPages())<div class="mt-4">{{ $routes->links() }}</div>@endif
     </div>
 
     <div id="add-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">

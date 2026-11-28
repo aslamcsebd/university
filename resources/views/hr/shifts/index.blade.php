@@ -25,6 +25,7 @@
                     @endforelse
                 </tbody>
             </table>
+        @if($shifts->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $shifts->links() }}</div>@endif
         </div>
         @access('shifts.store')
         <div class="bg-white rounded-xl border border-gray-200 p-5">

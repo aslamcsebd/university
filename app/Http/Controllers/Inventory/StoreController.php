@@ -11,7 +11,7 @@ class StoreController extends Controller
 {
     public function index()
     {
-        $stores   = Store::with('incharge')->withCount('items')->latest()->get();
+        $stores   = Store::with('incharge')->withCount('items')->latest()->paginate(20)->withQueryString();
         $staffList = Staff::where('is_active', true)->orderBy('first_name')->get();
         return view('inventory.stores', compact('stores', 'staffList'));
     }

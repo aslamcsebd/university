@@ -14,7 +14,33 @@ class AuthenticationTest extends TestCase
     {
         $response = $this->get('/login');
 
-        $response->assertStatus(200);
+        $response->assertOk()->assertDontSee('data-demo-password');
+    }
+
+    public function test_demo_accounts_are_available_on_direct_local_requests(): void
+    {
+        $this->app['env'] = 'local';
+
+        $response = $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1'])->get('http://127.0.0.1:8000/login');
+
+        $response->assertOk()->assertSeeText('Local demo accounts');
+        foreach (config('demo-accounts') as $account) {
+            $response->assertSeeText($account['label'])->assertSee('data-demo-email="'.$account['email'].'"', false);
+        }
+    }
+
+    public function test_demo_accounts_are_hidden_on_remote_and_forwarded_requests(): void
+    {
+        $this->app['env'] = 'local';
+
+        $this->withServerVariables(['REMOTE_ADDR' => '192.0.2.10'])->get('http://localhost/login')
+            ->assertOk()->assertDontSee('data-demo-password');
+
+        $this->withServerVariables(['REMOTE_ADDR' => '127.0.0.1'])->get('http://university.example/login')
+            ->assertOk()->assertDontSee('data-demo-password');
+
+        $this->withHeaders(['X-Forwarded-For' => '192.0.2.10'])->get('http://localhost/login')
+            ->assertOk()->assertDontSee('data-demo-password');
     }
 
     public function test_users_can_authenticate_using_the_login_screen(): void

@@ -11,7 +11,7 @@ class AcademicSessionController extends Controller
 {
     public function index()
     {
-        $sessions = AcademicSession::withCount('semesters')->latest()->paginate(20);
+        $sessions = AcademicSession::withCount('semesters')->latest()->paginate(20)->withQueryString();
         return view('academic.sessions.index', compact('sessions'));
     }
 

@@ -10,6 +10,7 @@ use App\Policies\UserPolicy;
 use App\Services\PermissionAccess;
 use App\Support\PermissionCatalog;
 use App\Support\PagePermissionRegistry;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
@@ -30,6 +31,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Paginator::useTailwind();
+
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Role::class, RolePolicy::class);
         Blade::if('access', fn (string $route) => PermissionCatalog::canVisit(auth()->user(), $route));

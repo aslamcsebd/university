@@ -15,7 +15,7 @@ class FeeController extends Controller
     // Fee Types
     public function typesIndex()
     {
-        $feeTypes = FeeType::withCount('assignments')->orderBy('name')->get();
+        $feeTypes = FeeType::withCount('assignments')->latest()->orderBy('name')->paginate(20)->withQueryString();
         return view('finance.fee-types', compact('feeTypes'));
     }
 

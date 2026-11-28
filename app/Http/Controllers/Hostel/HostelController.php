@@ -12,7 +12,7 @@ class HostelController extends Controller
 {
     public function index()
     {
-        $hostels  = Hostel::with(['campus', 'warden'])->withCount('rooms')->latest()->get();
+        $hostels  = Hostel::with(['campus', 'warden'])->withCount('rooms')->latest()->paginate(20)->withQueryString();
         $campuses = Campus::where('is_active', true)->orderBy('name')->get();
         $wardens  = Staff::where('is_active', true)->orderBy('first_name')->get();
         return view('facilities.hostel-list', compact('hostels', 'campuses', 'wardens'));

@@ -20,7 +20,7 @@ class ExamScheduleController extends Controller
         $schedules = ExamSchedule::with(['sessionCourse.course', 'sessionCourse.section', 'room'])
             ->whereHas('sessionCourse', fn($q) => $semester ? $q->where('semester_id', $semester->id) : $q)
             ->orderBy('date')->orderBy('start_time')
-            ->get();
+            ->paginate(20)->withQueryString();
 
         $semesters = Semester::with('academicSession')->orderByDesc('created_at')->get();
         return view('schedules.exams', compact('schedules', 'semesters', 'semester'));

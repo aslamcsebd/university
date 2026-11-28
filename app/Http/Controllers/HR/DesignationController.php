@@ -10,7 +10,7 @@ class DesignationController extends Controller
 {
     public function index()
     {
-        $designations = Designation::withCount('staff')->orderBy('name')->paginate(20);
+        $designations = Designation::withCount('staff')->orderBy('name')->paginate(20)->withQueryString();
         return view('hr.designations.index', compact('designations'));
     }
 

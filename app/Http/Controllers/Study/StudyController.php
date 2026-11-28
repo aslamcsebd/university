@@ -13,8 +13,8 @@ class StudyController extends Controller
 {
     public function index(Request $request)
     {
-        $contents    = StudyContent::with(['sessionCourse.course','contentType'])->latest()->paginate(20);
-        $assignments = Assignment::with(['sessionCourse.course'])->latest()->paginate(10);
+        $contents    = StudyContent::with(['sessionCourse.course','contentType'])->latest()->paginate(20)->withQueryString();
+        $assignments = Assignment::with(['sessionCourse.course'])->latest()->paginate(10)->withQueryString();
         $types       = ContentType::orderBy('name')->get();
         $courses     = SessionCourse::with('course')->whereHas('semester', fn($q) => $q->where('is_current',true))->get();
         return view('study.index', compact('contents','assignments','types','courses'));

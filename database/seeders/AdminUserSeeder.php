@@ -10,20 +10,21 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
+        $account = config('demo-accounts.admin');
         $admin = User::firstOrCreate(
-            ['email' => 'admin@gmail.com'],
-            [
-                'name' => 'Super Admin',
-                'password' => Hash::make('123456789'),
+            ['email' => $account['email']],
+            fn () => [
+                'name' => $account['name'],
+                'password' => Hash::make($account['password']),
                 'is_active' => true,
                 'email_verified_at' => now(),
             ]
         );
 
         if ($admin->wasRecentlyCreated) {
-            $admin->assignRole('super_admin');
+            $admin->assignRole($account['role']);
         }
 
-        $this->command->info('Admin user seeded: admin@gmail.com / 123456789');
+        $this->command->info("Admin user seeded: {$account['email']}");
     }
 }

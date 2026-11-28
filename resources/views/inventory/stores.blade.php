@@ -45,6 +45,7 @@
                 @endforelse
             </tbody>
         </table>
+        @if($stores->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $stores->links() }}</div>@endif
     </div>
 
     <div id="add-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">

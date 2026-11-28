@@ -31,6 +31,7 @@
                     @endforelse
                 </tbody>
             </table>
+        @if($scholarships->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $scholarships->links() }}</div>@endif
         </div>
         @access('scholarships.store')
         <div class="bg-white rounded-xl border border-gray-200 p-5">

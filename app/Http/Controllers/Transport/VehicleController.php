@@ -11,7 +11,7 @@ class VehicleController extends Controller
 {
     public function index()
     {
-        $vehicles = Vehicle::with('driver')->latest()->get();
+        $vehicles = Vehicle::with('driver')->latest()->paginate(20)->withQueryString();
         $drivers  = Staff::where('is_active', true)->orderBy('first_name')->get();
         return view('facilities.vehicles', compact('vehicles', 'drivers'));
     }

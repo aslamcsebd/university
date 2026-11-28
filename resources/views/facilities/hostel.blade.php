@@ -37,6 +37,7 @@
             @empty
             <div class="col-span-2 bg-white rounded-xl border border-gray-200 p-10 text-center text-gray-400">No hostels yet.</div>
             @endforelse
+            @if($hostels->hasPages())<div class="mt-4">{{ $hostels->links() }}</div>@endif
         </div>
         <div class="space-y-5">
             @access('hostel.store')

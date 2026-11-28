@@ -107,7 +107,7 @@ class BookIssueController extends Controller
             ->where('status', 'issued')
             ->where('due_date', '<', today())
             ->orderBy('due_date')
-            ->paginate(20);
+            ->paginate(20)->withQueryString();
         return view('library-mgmt.book-return-due', compact('issues'));
     }
 }

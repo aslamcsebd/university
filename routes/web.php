@@ -32,10 +32,19 @@ use App\Models\Semester;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Root — public landing page (shows before login)
-// Root redirect
-Route::get('/', function () {
-    return auth()->check() ? redirect()->route('dashboard') : redirect()->route('login');
+// Public university website
+Route::view('/', 'university')->name('university');
+Route::redirect('/university', '/');
+Route::name('university.')->group(function () {
+    Route::view('/about', 'university.about')->name('about');
+    Route::get('/study', [FrontWeb\PublicWebsiteController::class, 'study'])->name('study');
+    Route::get('/study/{programme}', [FrontWeb\PublicWebsiteController::class, 'programme'])->where('programme', '[a-z0-9-]+')->name('programme');
+    Route::view('/apply', 'university.admissions')->name('admissions');
+    Route::view('/campus-life', 'university.campus')->name('campus');
+    Route::view('/research', 'university.research')->name('research');
+    Route::get('/news', [FrontWeb\PublicWebsiteController::class, 'news'])->name('news');
+    Route::get('/news/{story}', [FrontWeb\PublicWebsiteController::class, 'story'])->name('story');
+    Route::get('/contact', [FrontWeb\PublicWebsiteController::class, 'contact'])->name('contact');
 });
 
 // Authenticated routes

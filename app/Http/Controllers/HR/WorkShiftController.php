@@ -10,7 +10,7 @@ class WorkShiftController extends Controller
 {
     public function index()
     {
-        $shifts = WorkShift::withCount('staff')->orderBy('name')->paginate(20);
+        $shifts = WorkShift::withCount('staff')->orderBy('name')->paginate(20)->withQueryString();
         return view('hr.shifts.index', compact('shifts'));
     }
 

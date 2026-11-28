@@ -12,7 +12,7 @@ class TransportRouteController extends Controller
 {
     public function index()
     {
-        $routes   = TransportRoute::with(['vehicle', 'stops'])->withCount('allocations')->latest()->get();
+        $routes   = TransportRoute::with(['vehicle', 'stops'])->withCount('allocations')->latest()->paginate(20)->withQueryString();
         $vehicles = Vehicle::where('is_active', true)->orderBy('plate_no')->get();
         return view('facilities.routes', compact('routes', 'vehicles'));
     }

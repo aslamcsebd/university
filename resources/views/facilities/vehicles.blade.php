@@ -54,6 +54,7 @@
                 @endforelse
             </tbody>
         </table>
+        @if($vehicles->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $vehicles->links() }}</div>@endif
     </div>
 
     <div id="add-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">

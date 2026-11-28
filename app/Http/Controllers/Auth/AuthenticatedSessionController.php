@@ -12,9 +12,18 @@ use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('auth.login');
+        $showDemoAccounts = app()->isLocal()
+            && in_array($request->server('REMOTE_ADDR'), ['127.0.0.1', '::1'], true)
+            && in_array($request->getHost(), ['localhost', '127.0.0.1', '[::1]'], true)
+            && ! $request->hasHeader('Forwarded')
+            && ! $request->hasHeader('X-Forwarded-For')
+            && ! $request->hasHeader('X-Forwarded-Host');
+
+        return view('auth.login', [
+            'demoAccounts' => $showDemoAccounts ? config('demo-accounts') : [],
+        ]);
     }
 
     public function store(LoginRequest $request): RedirectResponse

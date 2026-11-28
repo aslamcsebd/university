@@ -11,7 +11,7 @@ class GradingController extends Controller
 {
     public function index()
     {
-        $systems = GradingSystem::withCount('gradeRules')->orderByDesc('is_default')->get();
+        $systems = GradingSystem::withCount('gradeRules')->orderByDesc('is_default')->orderByDesc('created_at')->paginate(12)->withQueryString();
         return view('grading.index', compact('systems'));
     }
 

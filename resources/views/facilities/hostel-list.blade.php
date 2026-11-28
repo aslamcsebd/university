@@ -53,6 +53,7 @@
             No hostels yet. Add your first hostel.
         </div>
         @endforelse
+        @if($hostels->hasPages())<div class="mt-4">{{ $hostels->links() }}</div>@endif
     </div>
 
     {{-- Add Modal --}}
