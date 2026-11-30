@@ -36,7 +36,7 @@ $statusCls=['Available'=>'bg-green-100 text-green-800 dot-green','Maintenance'=>
                 $totalCap=array_sum(array_column($rooms,'capacity'));
             @endphp
             @foreach([['Total Rooms',$total,'text-indigo-600'],['Available',$avail,'text-green-600'],['Maintenance',$maint,'text-amber-500'],['Total Capacity',$totalCap,'text-sky-500']] as [$l,$v,$c])
-            <x-stat-card :value="$v" :label="$l" :accent="$c" :compact="true" class="mb-2" />
+            
             @endforeach
         </div>
         <div class="bg-green-50 border border-green-200 rounded-xl p-3.5">
@@ -74,7 +74,7 @@ $statusCls=['Available'=>'bg-green-100 text-green-800 dot-green','Maintenance'=>
                     <td><span class="text-xs font-bold px-2.5 py-0.5 rounded-full {{ $tc }}">{{ $r['type'] }}</span></td>
                     <td>
                         <div class="flex items-center gap-1.5">
-                            <div class="flex-1 max-w-[60px] h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-indigo-600 rounded-full" style="width:{{ min(100,round($r['capacity']/120*100)) }}%"></div></div>
+                            
                             <span class="text-sm font-bold text-gray-900">{{ $r['capacity'] }}</span>
                         </div>
                     </td>

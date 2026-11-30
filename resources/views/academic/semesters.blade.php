@@ -32,7 +32,7 @@ $semesters = [
                 $completed=count(array_filter($semesters,fn($s)=>$s['status']==='Completed'));
             @endphp
             @foreach([['Total',$total,'text-indigo-600'],['Active',$active,'text-green-600'],['Upcoming',$upcoming,'text-blue-600'],['Completed',$completed,'text-gray-400']] as [$l,$v,$c])
-            <x-stat-card :value="$v" :label="$l" :accent="$c" :compact="true" class="mb-2" />
+            
             @endforeach
         </div>
         <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-3.5">

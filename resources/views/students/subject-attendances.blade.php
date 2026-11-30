@@ -18,7 +18,7 @@ $subjects = [
 @endphp
 <div class="grid grid-cols-3 gap-4 mb-6">
     @foreach([['Total Classes','100','📖'],['Total Present','86','✅'],['Total Absent','14','❌']] as $s)
-    <x-stat-card :value="$s[1]" :label="$s[0]" :symbol="$s[2]" accent="text-gray-900" />
+    
     @endforeach
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">

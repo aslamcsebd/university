@@ -101,7 +101,6 @@ class PermissionCatalog
         $definition = config('authorization.dashboard_cards')[$card] ?? null;
 
         return $definition !== null && $user?->is_active && ! $user->isLocked()
-            && $user->can('view.dashboard-'.$card)
             && collect($definition['requires'])->every(fn ($key) => $user->can($key));
     }
 }

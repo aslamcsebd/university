@@ -15,7 +15,7 @@
                     <td class="px-5 py-3"><span class="px-2 py-0.5 bg-red-100 text-red-700 rounded-full text-xs">{{ $a->due_date?->diffInDays(now()) }} days</span></td>
                     <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$a" /></td><td class="row-action-cell px-5 py-3 text-right">
                         @access('payments.create')
-                        <x-row-action icon="payment" label="Collect" show-label href="{{ route('payments.create', ['assignment' => $a->id]) }}" />
+                        <x-row-action icon="payment" label="Collect" show-label data-record-form-dialog="Collect payment" href="{{ route('payments.create', ['assignment' => $a->id]) }}" />
                         @endaccess
                     </td>
                 </tr>

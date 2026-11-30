@@ -17,7 +17,7 @@
 
     <div class="max-w-2xl">
         @access('users.store')
-        <form method="POST" action="{{ route('users.store') }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
+        <form method="POST" data-record-form action="{{ route('users.store') }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
             @csrf
 
             <div>
@@ -64,9 +64,9 @@
                 <label for="is_active" class="text-sm text-gray-700">Active (user can login)</label>
             </div>
 
-            <div class="flex items-center gap-3 pt-2 border-t border-gray-100">
+            <div data-record-form-actions class="flex items-center gap-3 pt-2 border-t border-gray-100">
                 @access('users.index')
-                <a href="{{ route('users.index') }}"
+                <a data-record-form-cancel href="{{ route('users.index') }}"
                    class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50 transition-colors">
                     Cancel
                 </a>

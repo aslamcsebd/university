@@ -29,7 +29,7 @@ $levelStyle=['Degree'=>'bg-indigo-50 text-indigo-700','Diploma'=>'bg-yellow-50 t
             <div class="text-xs font-bold text-indigo-950 mb-2">📊 Summary</div>
             @php $total=count($courses);$active=count(array_filter($courses,fn($c)=>$c['status']==='Active')); @endphp
             @foreach([['Total',$total,'text-indigo-600'],['Active',$active,'text-green-600'],['Inactive',$total-$active,'text-red-500']] as [$l,$v,$c])
-            <x-stat-card :value="$v" :label="$l" :accent="$c" :compact="true" class="mb-2" />
+            
             @endforeach
         </div>
         <div class="bg-green-50 border border-green-200 rounded-xl p-3.5">

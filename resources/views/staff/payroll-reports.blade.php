@@ -14,11 +14,7 @@ $months = [
     ['month'=>'March 2025',   'staff'=>22,'total'=>20800,'paid'=>20800,'pending'=>0],
 ];
 @endphp
-<div class="grid grid-cols-3 gap-4 mb-6">
-    <x-stat-card value="$107,450" label="Total Paid (2025)" symbol="💰" accent="text-gray-900" />
-    <x-stat-card value="$3,650" label="Pending" symbol="⏳" accent="text-gray-900" />
-    <x-stat-card value="$21,490" label="Avg Monthly" symbol="📊" accent="text-gray-900" />
-</div>
+
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>Month</th><th>Staff Count</th><th>Total Payroll</th><th>Paid</th><th>Pending</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>

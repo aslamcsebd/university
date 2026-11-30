@@ -1,11 +1,7 @@
 <x-app-layout>
     <x-slot name="title">Finance Overview</x-slot>
     <div class="mb-6"><h1 class="text-2xl font-bold text-gray-900">Income & Expense Overview</h1><p class="text-sm text-gray-500 mt-1">This month's summary</p></div>
-    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
-        <x-stat-card :value="number_format($totalIncome,2)" label="Total Income (This Month)" accent="bg-green-50" />
-        <x-stat-card :value="number_format($totalExpense,2)" label="Total Expense (This Month)" accent="bg-red-50" />
-        <x-stat-card :value="number_format($totalIncome - $totalExpense,2)" label="Net Balance" accent="bg-blue-50" />
-    </div>
+    
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between"><h2 class="font-semibold text-gray-900">Recent Incomes</h2>@access('finance.incomes.index')

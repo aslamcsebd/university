@@ -2,16 +2,19 @@ export default function searchableSelect(searchUrl, initialOptions = [], selecte
     let pending;
     let timer;
 
-    const normalize = (options) => (options || []).map((option) => ({
-        id: option.id,
-        label: option.label ?? option.name ?? '',
-        code: option.code ?? '',
-    }));
+    const normalize = (options) => (options || [])
+        .map((option) => ({
+            id: option.id,
+            label: option.label ?? option.name ?? '',
+            code: option.code ?? '',
+        }))
+        .sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: 'base' }));
 
     return {
         query: '',
         open: false,
         message: '',
+        visibleCount: 10,
         selectedId: selected ?? null,
         options: normalize(initialOptions),
         matches: normalize(initialOptions),
@@ -28,6 +31,9 @@ export default function searchableSelect(searchUrl, initialOptions = [], selecte
         placeholder() {
             return this.selectedId ? this.query : 'Search by name or ID';
         },
+        loadMore() {
+            this.visibleCount += 10;
+        },
         choose(option) {
             this.selectedId = option.id;
             this.query = this.labelFor(option);
@@ -36,6 +42,7 @@ export default function searchableSelect(searchUrl, initialOptions = [], selecte
         },
         onFocus() {
             this.open = true;
+            this.visibleCount = 10;
             if (this.selectedId) {
                 this.matches = this.options;
             } else {
@@ -45,12 +52,14 @@ export default function searchableSelect(searchUrl, initialOptions = [], selecte
         onInput() {
             this.selectedId = null;
             this.open = true;
+            this.visibleCount = 10;
             clearTimeout(timer);
             timer = setTimeout(() => this.filter(), 200);
         },
         async filter() {
             const query = this.query.trim();
             pending?.abort();
+            this.visibleCount = 10;
             if (!query) {
                 this.matches = this.options;
                 this.message = '';
@@ -73,8 +82,7 @@ export default function searchableSelect(searchUrl, initialOptions = [], selecte
                 const records = await response.json();
                 if (signal.aborted || this.query.trim() !== query) return;
                 this.matches = normalize(records);
-                this.message = records.length === 30 ? 'Showing 30 matches. Refine your search.'
-                    : records.length ? `${records.length} matching ${records.length === 1 ? 'record' : 'records'}`
+                this.message = records.length ? `${records.length} matching ${records.length === 1 ? 'record' : 'records'}`
                     : 'No matching records';
             } catch (error) {
                 if (!signal.aborted && this.query.trim() === query) {

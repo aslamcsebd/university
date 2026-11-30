@@ -16,7 +16,7 @@
             ['label' => 'Campuses',     'value' => $stats['campuses'],    'color' => 'red',    'route' => 'campuses.index'],
             ['label' => 'Sessions',     'value' => $stats['sessions'],    'color' => 'indigo', 'route' => 'sessions.index'],
         ] as $stat)
-        <x-stat-card :value="$stat['value']" :label="$stat['label']" :tone="$stat['color']" :href="route($stat['route'])" />
+        
         @endforeach
     </div>
 

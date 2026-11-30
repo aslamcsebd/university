@@ -15,16 +15,25 @@ class StudyController extends Controller
     public function index(Request $request)
     {
         $perPage = $this->adminRowsPerPage();
-        $contents    = StudyContent::with(['sessionCourse.course','contentType'])->latest()->orderByDesc('id')->paginate($perPage)->withQueryString();
-        $assignments = Assignment::with(['sessionCourse.course'])->latest()->orderByDesc('id')->paginate($perPage, pageName: 'assignments_page')->withQueryString();
-        $types = ContentType::latest()->orderByDesc('id')
-            ->simplePaginate($perPage, ['id', 'name', 'status'], 'types_page')
-            ->withQueryString()->fragment('content-types');
+        $tab = in_array($request->query('tab'), ['materials', 'assignments', 'types'], true)
+            ? $request->query('tab')
+            : 'materials';
+
+        $contents = $assignments = $types = null;
+        if ($tab === 'materials') {
+            $contents = StudyContent::with(['sessionCourse.course', 'contentType'])->latest()->orderByDesc('id')->paginate($perPage)->withQueryString();
+        } elseif ($tab === 'assignments') {
+            $assignments = Assignment::with(['sessionCourse.course'])->latest()->orderByDesc('id')->paginate($perPage)->withQueryString();
+        } else {
+            $types = ContentType::latest()->orderByDesc('id')->paginate($perPage)->withQueryString();
+        }
+
         $typeOptions = PermissionCatalog::canVisit($request->user(), 'study-materials.contents.store')
             ? ContentType::orderBy('name')->pluck('name', 'id')
             : collect();
-        $courses     = SessionCourse::with('course')->whereHas('semester', fn($q) => $q->where('is_current',true))->get();
-        return view('study.index', compact('contents', 'assignments', 'types', 'typeOptions', 'courses'));
+        $courses = SessionCourse::with('course')->whereHas('semester', fn ($q) => $q->where('is_current', true))->get();
+
+        return view('study.index', compact('tab', 'contents', 'assignments', 'types', 'typeOptions', 'courses'));
     }
 
     public function storeContent(Request $request)
@@ -39,7 +48,7 @@ class StudyController extends Controller
 
         if ($request->hasFile('file')) {
             $file = $request->file('file');
-            $validated['file_path'] = $file->store('study-materials', 'public');
+            $validated['file_path'] = $file->store('study-materials', 'local');
             $validated['file_size'] = round($file->getSize() / 1024, 1) . ' KB';
         }
 

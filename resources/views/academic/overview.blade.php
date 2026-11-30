@@ -37,7 +37,7 @@ $availRooms=count(array_filter($rooms,fn($r)=>$r['status']==='Available'));
 @endphp
 <div class="grid grid-cols-5 gap-4 mb-6">
     @foreach([['Active Semesters',4,'📅'],['Total Slots',$totalSlots,'🗓'],['Total Hours',$totalHours,'⏱'],['Active Staff',$activeStaff,'👩‍🏫'],['Available Rooms',$availRooms,'🏫']] as $s)
-    <x-stat-card :value="$s[1]" :label="$s[0]" :symbol="$s[2]" accent="text-gray-900" />
+    
     @endforeach
 </div>
 
@@ -72,7 +72,7 @@ $availRooms=count(array_filter($rooms,fn($r)=>$r['status']==='Available'));
                 <td class="text-center font-bold text-gray-900">{{$sem['subjects']}}</td>
                 <td>
                     <div class="flex items-center gap-2">
-                        <div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="{{ $bar }} h-full rounded-full" style="width:{{$sem['progress']}}%"></div></div>
+                        
                         <span class="text-xs text-gray-500">{{$sem['progress']}}%</span>
                     </div>
                 </td>

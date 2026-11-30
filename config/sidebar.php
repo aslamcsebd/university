@@ -14,7 +14,6 @@ return [
                     'label' => 'Academic',
                     'active' => ['academic.*', 'faculties.*', 'departments.*', 'programs.*', 'courses.*', 'sessions.*', 'batches.*', 'buildings.*', 'rooms.*', 'campuses.*'],
                     'items' => [
-                        ['label' => 'Overview', 'route' => 'academic.index'],
                         ['label' => 'Faculties', 'route' => 'faculties.index'],
                         ['label' => 'Departments', 'route' => 'departments.index'],
                         ['label' => 'Programs', 'route' => 'programs.index'],
@@ -28,13 +27,12 @@ return [
                 ],
                 [
                     'label' => 'Students',
-                    'active' => ['students.*', 'enrollments.*', 'attendance.students.*', 'leave.*', 'alumni.*'],
+                    'active' => ['students.*', 'enrollments.*', 'attendance.students.*', 'leave.*'],
                     'items' => [
                         ['label' => 'Student List', 'route' => 'students.index'],
                         ['label' => 'Enrollments', 'route' => 'enrollments.index'],
                         ['label' => 'Attendance', 'route' => 'attendance.students.index'],
                         ['label' => 'Leave Management', 'route' => 'leave.index'],
-                        ['label' => 'Alumni', 'route' => 'alumni.index'],
                     ],
                     'icon' => 'users',
                 ],
@@ -45,7 +43,7 @@ return [
                         ['label' => 'Hostel List', 'route' => 'hostel.index'],
                         ['label' => 'Hostel Allocations', 'route' => 'hostel.allocations'],
                         ['label' => 'Vehicles & Routes', 'route' => 'transport.index'],
-                        ['label' => 'Transport Alloc.', 'route' => 'transport.allocations'],
+                        ['label' => 'Transport Allocations', 'route' => 'transport.allocations'],
                     ],
                     'icon' => 'office-building',
                 ],
@@ -79,7 +77,6 @@ return [
                     'active' => ['admissions.*', 'admission.*'],
                     'items' => [
                         ['label' => 'Applications', 'route' => 'admissions.index'],
-                        ['label' => 'New Registration', 'route' => 'admissions.create'],
                         ['label' => 'Transfer In/Out', 'route' => 'admissions.transfer'],
                         ['label' => 'ID Cards', 'route' => 'admissions.id-cards'],
                     ],
@@ -135,11 +132,10 @@ return [
             'groups' => [
                 [
                     'label' => 'Timetable',
-                    'active' => ['schedules.*', 'exam-schedules.*', 'timetable.*'],
+                    'active' => ['schedules.*', 'exam-schedules.*'],
                     'items' => [
                         ['label' => 'Class Schedules', 'route' => 'schedules.index'],
                         ['label' => 'Exam Schedules', 'route' => 'exam-schedules.index'],
-                        ['label' => 'Timetables', 'route' => 'timetable.index'],
                     ],
                     'icon' => 'calendar',
                 ],
@@ -194,9 +190,8 @@ return [
             'groups' => [
                 [
                     'label' => 'Staff & HR',
-                    'active' => ['staff.*', 'teachers.*', 'attendance.staff.*', 'staff-leave.*', 'designations.*', 'hr.*'],
+                    'active' => ['staff.*', 'teachers.*', 'attendance.staff.*', 'staff-leave.*', 'designations.*'],
                     'items' => [
-                        ['label' => 'HR Management', 'route' => 'hr.index'],
                         ['label' => 'Staff List', 'route' => 'staff.index'],
                         ['label' => 'Teachers', 'route' => 'teachers.index'],
                         ['label' => 'Attendance', 'route' => 'attendance.staff.index'],

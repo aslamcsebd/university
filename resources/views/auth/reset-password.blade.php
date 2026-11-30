@@ -1,5 +1,6 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('password.store') }}">
+    <h1 class="text-xl font-semibold">{{ __('Choose a new password') }}</h1>
+    <form method="POST" action="{{ route('password.store') }}" class="mt-4">
         @csrf
 
         <!-- Password Reset Token -->
@@ -30,7 +31,8 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
+            <a href="{{ route('password.request') }}" class="text-sm text-indigo-700 hover:underline">{{ __('Request a new link') }}</a>
             <x-primary-button>
                 {{ __('Reset Password') }}
             </x-primary-button>

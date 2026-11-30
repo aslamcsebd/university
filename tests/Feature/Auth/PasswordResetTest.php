@@ -30,6 +30,28 @@ class PasswordResetTest extends TestCase
         Notification::assertSentTo($user, ResetPassword::class);
     }
 
+    public function test_student_reset_email_uses_the_canonical_production_url_and_hides_account_existence(): void
+    {
+        Notification::fake();
+        config(['app.url' => 'https://university.example']);
+        $student = User::factory()->create();
+        $student->assignRole('student');
+        $inactive = User::factory()->create(['is_active' => false]);
+
+        foreach ([$student->email, $inactive->email, 'unknown@example.test'] as $email) {
+            $this->from('/forgot-password')->post('http://other.example/forgot-password', ['email' => $email])
+                ->assertRedirect()->assertSessionHas('status', 'If an active account uses this email address, you will receive a password reset link.');
+        }
+
+        Notification::assertNotSentTo($inactive, ResetPassword::class);
+        Notification::assertSentTo($student, ResetPassword::class, function (ResetPassword $notification) use ($student) {
+            $this->app['env'] = 'production';
+            $this->assertStringStartsWith('https://university.example/reset-password/', $notification->toMail($student)->actionUrl);
+
+            return true;
+        });
+    }
+
     public function test_reset_password_screen_can_be_rendered(): void
     {
         Notification::fake();

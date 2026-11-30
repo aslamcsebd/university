@@ -35,7 +35,7 @@
                     <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$member" /></td><td class="row-action-cell px-5 py-3">
                         @access('salary.edit')
                         <x-row-action :icon="$member->salaryStructure ? 'edit' : 'payment'"
-                            :label="$member->salaryStructure ? 'Edit salary' : 'Set Salary'" :show-label="! $member->salaryStructure" href="{{ route('salary.edit', $member) }}" />
+                            :label="$member->salaryStructure ? 'Edit salary' : 'Set Salary'" :show-label="! $member->salaryStructure" data-record-form-dialog="Salary structure" href="{{ route('salary.edit', $member) }}" />
                         @endaccess
                     </td>
                 </tr>

@@ -8,7 +8,6 @@ use App\Models\Item;
 use App\Models\ItemCategory;
 use App\Models\ItemIssue;
 use App\Models\Store;
-use App\Models\Supplier;
 use App\Models\Staff;
 use App\Models\Student;
 use App\Support\PermissionCatalog;
@@ -21,16 +20,25 @@ class InventoryController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Item::with(['category','store'])->latest()->orderByDesc('id');
-        if ($request->filled('search'))   { $query->where('name','like','%'.$request->search.'%'); }
-        if ($request->filled('category')) { $query->where('category_id',$request->category); }
-        $items      = $query->paginate($this->adminRowsPerPage())->withQueryString();
+        $tab = in_array($request->query('tab'), ['items', 'issues'], true) ? $request->query('tab') : 'items';
+
+        $items = $issues = null;
+        if ($tab === 'items') {
+            $query = Item::with(['category', 'store'])->latest()->orderByDesc('id');
+            if ($request->filled('search'))   { $query->where('name', 'like', '%'.$request->search.'%'); }
+            if ($request->filled('category')) { $query->where('category_id', $request->category); }
+            $items = $query->paginate($this->adminRowsPerPage())->withQueryString();
+        } else {
+            $issues = ItemIssue::with('item')->orderByDesc('issued_at')->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
+        }
+
         $categories = ItemCategory::orderBy('name')->get();
         $stores     = Store::orderBy('name')->get();
         $lowStock   = Item::whereRaw('quantity <= min_threshold')->count();
-        $issues = ItemIssue::with('item')->orderByDesc('issued_at')->orderByDesc('id')->paginate($this->adminRowsPerPage(), pageName: 'issues_page')->withQueryString();
+
         $recipients = [];
-        if (PermissionCatalog::canVisit($request->user(), 'inventory.issue')) {
+        $issuableItems = collect();
+        if ($tab === 'items' && PermissionCatalog::canVisit($request->user(), 'inventory.issue')) {
             $recipients = [
                 'student' => Student::active()->where('is_active', true)->orderBy('first_name')->get()
                     ->mapWithKeys(fn (Student $student) => [$student->id => $student->full_name.' ('.$student->student_id.')']),
@@ -38,9 +46,10 @@ class InventoryController extends Controller
                     ->mapWithKeys(fn (Staff $staff) => [$staff->id => $staff->full_name.' ('.$staff->employee_id.')']),
                 'department' => Department::where('status', 'active')->orderBy('name')->pluck('name', 'id'),
             ];
+            $issuableItems = Item::where('status', 'active')->where('quantity', '>', 0)->orderBy('name')->get();
         }
-        $issuableItems = $recipients ? Item::where('status', 'active')->where('quantity', '>', 0)->orderBy('name')->get() : collect();
-        return view('inventory.index', compact('items', 'categories', 'stores', 'lowStock', 'issues', 'recipients', 'issuableItems'));
+
+        return view('inventory.index', compact('tab', 'items', 'issues', 'categories', 'stores', 'lowStock', 'recipients', 'issuableItems'));
     }
 
     public function storeItem(Request $request)
@@ -114,26 +123,6 @@ class InventoryController extends Controller
             $item->decrement('quantity', $validated['quantity']);
         }, 3);
         return back()->with('success', 'Item issued.');
-    }
-
-    // Suppliers
-    public function suppliersIndex()
-    {
-        $suppliers = Supplier::withCount('stocks')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage());
-        return view('inventory.suppliers', compact('suppliers'));
-    }
-
-    public function storeSupplier(Request $request)
-    {
-        $validated = $request->validate([
-            'name'           => 'required|string|max:255|unique:suppliers,name',
-            'contact_person' => 'nullable|string|max:255',
-            'phone'          => 'nullable|string|max:30',
-            'email'          => 'nullable|email',
-            'address'        => 'nullable|string',
-        ]);
-        Supplier::create($validated);
-        return back()->with('success', 'Supplier added.');
     }
 
     // Stores & Categories

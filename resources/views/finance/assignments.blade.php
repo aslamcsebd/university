@@ -7,7 +7,10 @@
             <a href="{{ route('fee-assignments.due') }}" class="px-4 py-2 border border-red-300 text-red-600 rounded-lg text-sm hover:bg-red-50">Overdue Fees</a>
             @endaccess
             @access('fee-assignments.create')
-            <a href="{{ route('fee-assignments.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+            @access('fee-assignments.bulk')
+                <a href="{{ route('fee-assignments.create') }}#bulk-fee-assignment" class="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium">Bulk Assign Fees</a>
+            @endaccess
+            <a data-record-form-dialog="Assign fee" href="{{ route('fee-assignments.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Assign Fee
             </a>
             @endaccess
@@ -50,7 +53,7 @@
                         @if(in_array($a->status,['pending','partial']))
                         <div class="row-actions">
                             @access('payments.create')
-                            <x-row-action icon="payment" label="Collect" show-label href="{{ route('payments.create', ['assignment' => $a->id]) }}" />
+                            <x-row-action icon="payment" label="Collect" show-label data-record-form-dialog="Collect payment" href="{{ route('payments.create', ['assignment' => $a->id]) }}" />
                             @endaccess
                             @access('fee-assignments.waive')
                             <form data-confirm="Waive this fee?" method="POST" action="{{ route('fee-assignments.waive', $a) }}">@csrf
@@ -63,7 +66,7 @@
                 </tr>
                 @empty
                 <tr><td colspan="8" class="px-5 py-12 text-center text-gray-400">No fee assignments. @access('fee-assignments.create')
-<a href="{{ route('fee-assignments.create') }}" class="text-blue-600">Assign one →</a>
+<a data-record-form-dialog="Assign fee" href="{{ route('fee-assignments.create') }}" class="text-blue-600">Assign one →</a>
 @endaccess</td></tr>
                 @endforelse
             </tbody>

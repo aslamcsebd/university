@@ -22,7 +22,7 @@ $cancelled=count(array_filter($slots,fn($s)=>$s['status']==='Cancelled'));
 @endphp
 <div class="grid grid-cols-4 gap-4 mb-6">
     @foreach([['Total Slots',count($slots),'🗓'],['Scheduled',$scheduled,'✅'],['Cancelled',$cancelled,'❌'],['Departments',count(array_unique(array_column($slots,'dept'))),'🏛']] as $s)
-    <x-stat-card :value="$s[1]" :label="$s[0]" :symbol="$s[2]" accent="text-gray-900" />
+    
     @endforeach
 </div>
 
@@ -57,7 +57,7 @@ $cancelled=count(array_filter($slots,fn($s)=>$s['status']==='Cancelled'));
 </div>
 
 <div id="modal-add" data-modal class="modal" style="display:none;">
-    <div class="modal-backdrop" onclick="closeModal()"></div>
+    
     <div class="modal-box modal-box-lg">
         <div class="modal-header"><span>New Timetable Slot</span><button onclick="closeModal()" style="background:none;border:none;font-size:20px;cursor:pointer;color:#94a3b8;">×</button></div>
         <div class="modal-body grid grid-cols-2 gap-4">

@@ -229,10 +229,10 @@ foreach ($sections as $sec) {
             $studCount = countLeaves($sections[1]['items']);
             $advCount  = countLeaves($sections[2]['items']);
         @endphp
-        <x-stat-card :value="$grandTotal" label="Total Menu Items" symbol="📊" class="flex-1" />
-        <x-stat-card :value="$acadCount" label="Academy Dashboard" symbol="🎓" class="flex-1" />
-        <x-stat-card :value="$studCount" label="Student Panel" symbol="🧑‍🎓" class="flex-1" />
-        <x-stat-card :value="$advCount" label="Advanced Nav" symbol="🗂️" class="flex-1" />
+        
+        
+        
+        
     </div>
 
     {{-- Controls --}}
@@ -307,9 +307,9 @@ foreach ($sections as $sec) {
 ═══════════════════════════════════════════════════════════ --}}
 <div class="mt-10">
     <div class="flex items-center gap-3 mb-2">
-        <div class="flex-1 h-0.5" style="background:linear-gradient(90deg,#6366f1,#8b5cf6,#ec4899)"></div>
+        
         <span class="text-lg font-bold text-gray-900 whitespace-nowrap">🕸️ Super Relationship Tree</span>
-        <div class="flex-1 h-0.5" style="background:linear-gradient(90deg,#ec4899,#8b5cf6,#6366f1)"></div>
+        
     </div>
     <p class="text-center text-xs text-gray-400 mb-4">Drag nodes · Hover to highlight connections · Click to pin/unpin</p>
 
@@ -318,7 +318,7 @@ foreach ($sections as $sec) {
             <button onclick="stReset()" class="px-3 py-1 rounded text-xs font-bold" style="background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);cursor:pointer;">⟳ Reset</button>
             <button onclick="stFitAll()" class="px-3 py-1 rounded text-xs font-bold" style="background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);cursor:pointer;">⊡ Fit</button>
             <button onclick="stToggleLabels()" class="px-3 py-1 rounded text-xs font-bold" style="background:rgba(99,102,241,.25);color:#a5b4fc;border:1px solid rgba(99,102,241,.4);cursor:pointer;">🏷 Labels</button>
-            <div class="flex-1"></div>
+            
             <span class="text-xs font-bold text-indigo-500">● Academic</span>
             <span class="text-xs font-bold text-green-500">● Student</span>
             <span class="text-xs font-bold text-amber-500">● Advanced</span>
@@ -327,7 +327,7 @@ foreach ($sections as $sec) {
         <canvas id="superTreeCanvas" style="display:block;width:100%;cursor:grab;"></canvas>
     </div>
 
-    <div id="stTooltip" style="position:fixed;display:none;background:#1e1b4b;color:#e0e7ff;font-size:12px;font-weight:600;padding:6px 12px;border-radius:8px;border:1px solid rgba(99,102,241,.5);pointer-events:none;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.4);"></div>
+    
 </div>
 
 <script>

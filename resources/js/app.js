@@ -12,6 +12,21 @@ Alpine.data('searchableSelect', searchableSelect);
 Alpine.data('themeControl', themeControl);
 installSweetAlerts(Alpine, () => import('./sweet-alert-dialog').then(module => module.default));
 
+document.addEventListener('click', async event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const link = event.target.closest?.('a[data-record-form-dialog]');
+    if (!link || link.origin !== location.origin || !window.HTMLDialogElement?.prototype.showModal) return;
+
+    event.preventDefault();
+    try {
+        const { openRecordFormDialog } = await import('./record-form-dialog');
+        await openRecordFormDialog(link);
+    } catch {
+        location.assign(link.href);
+    }
+});
+
 window.Alpine = Alpine;
 
 const pageComponents = [

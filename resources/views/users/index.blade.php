@@ -8,13 +8,13 @@
         </div>
         @can('create.users')
         @access('users.create')
-        <button onclick="document.getElementById('createUserModal').classList.remove('hidden')"
+        <a data-record-form-dialog="Add user" href="{{ route('users.create') }}"
                 class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
             </svg>
             Add User
-        </button>
+        </a>
         @endaccess
         @endcan
     </div>
@@ -93,7 +93,7 @@
                             @endaccess
                             @can('update', $user)
                             @access('users.edit')
-                            <x-row-action icon="edit" label="Edit" href="{{ route('users.edit', $user) }}" />
+                            <x-row-action icon="edit" label="Edit" data-record-form-dialog="Edit user" href="{{ route('users.edit', $user) }}" />
                             @endaccess
                             @endcan
                             @can('delete', $user)
@@ -116,67 +116,4 @@
         </table>
         @if($users->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $users->links() }}</div>@endif
     </div>
-
-    {{-- Create User Modal --}}
-    @can('create.users')
-    @access('users.create')
-    <div id="createUserModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('createUserModal').classList.add('hidden')"></div>
-        <div class="relative bg-white rounded-xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 sticky top-0 bg-white">
-                <h2 class="text-base font-semibold text-gray-900">Add User</h2>
-                <button type="button" onclick="document.getElementById('createUserModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-            </div>
-            @access('users.store')
-            <form method="POST" action="{{ route('users.store') }}">
-                @csrf
-                <div class="px-6 py-4 space-y-4">
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name <span class="text-red-500">*</span></label>
-                        <input type="text" name="name" value="{{ old('name') }}" required
-                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-400 @enderror">
-                        @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address <span class="text-red-500">*</span></label>
-                        <input type="email" name="email" value="{{ old('email') }}" required
-                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('email') border-red-400 @enderror">
-                        @error('email')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-1">Password <span class="text-red-500">*</span></label>
-                        <input type="password" name="password" required
-                               class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('password') border-red-400 @enderror">
-                        <p class="text-xs text-gray-400 mt-1">Min 8 characters, must include uppercase, lowercase, and number.</p>
-                        @error('password')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
-                    </div>
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">Roles <span class="text-red-500">*</span></label>
-                        <div class="grid grid-cols-2 gap-2 max-h-40 overflow-y-auto">
-                            @foreach($roles as $role)
-                            <label class="flex items-center gap-2 p-2 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
-                                <input type="checkbox" name="roles[]" value="{{ $role->name }}"
-                                       {{ in_array($role->name, old('roles', [])) ? 'checked' : '' }}
-                                       class="rounded border-gray-300 text-blue-600">
-                                <span class="text-sm text-gray-700">{{ ucfirst(str_replace('_', ' ', $role->name)) }}</span>
-                            </label>
-                            @endforeach
-                        </div>
-                        @error('roles')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
-                    </div>
-                </div>
-                <div class="flex justify-between gap-3 px-6 py-4 border-t border-gray-100">
-                    <button type="button" onclick="document.getElementById('createUserModal').classList.add('hidden')"
-                            class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
-                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Create User</button>
-                </div>
-            </form>
-            @endaccess
-        </div>
-    </div>
-    @endaccess
-    @endcan
-
 </x-app-layout>

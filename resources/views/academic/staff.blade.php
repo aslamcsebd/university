@@ -34,7 +34,7 @@ $staff = [
             $depts    = count(array_unique(array_column($staff,'dept')));
         @endphp
         @foreach([['Total Staff',count($staff),'text-indigo-600'],['Active',$active,'text-green-600'],['Managers',$managers,'text-sky-500'],['Departments',$depts,'text-amber-500']] as [$l,$v,$c])
-        <x-stat-card :value="$v" :label="$l" :accent="$c" :compact="true" class="mb-2" />
+        
         @endforeach
     </div>
     <div class="bg-green-50 border border-green-200 rounded-xl p-3.5">

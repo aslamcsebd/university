@@ -20,10 +20,7 @@ $rows = [
         <div class="text-base font-bold text-white">Data Structures — CS201</div>
         <div class="text-xs text-blue-200 mt-1">Mid-Term · Jul 18, 2025 · Hall A · 09:00 AM</div>
     </div>
-    <div class="flex gap-6">
-        <x-stat-card value="4" label="Present" :compact="true" />
-        <x-stat-card value="2" label="Absent" :compact="true" />
-    </div>
+    
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>

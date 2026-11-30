@@ -11,7 +11,7 @@
         @access('fee-assignments.store')
         <div class="bg-white rounded-xl border border-gray-200 p-6">
             <h3 class="font-semibold text-gray-900 mb-4">Single Student</h3>
-            <form method="POST" action="{{ route('fee-assignments.store') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <form method="POST" data-record-form data-record-form-columns="two" action="{{ route('fee-assignments.store') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 @csrf
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Student <span class="text-red-500">*</span></label>
                     <select name="student_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
@@ -33,13 +33,13 @@
                         @foreach($semesters as $s)<option value="{{ $s->id }}" {{ $s->is_current?'selected':'' }}>{{ $s->name }}</option>@endforeach
                     </select>
                 </div>
-                <div class="sm:col-span-2 flex justify-end"><button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Assign Fee</button></div>
+                <div data-record-form-actions class="sm:col-span-2 flex justify-end"><button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Assign Fee</button></div>
             </form>
         </div>
         @endaccess
         {{-- Bulk Assignment --}}
         @access('fee-assignments.bulk')
-        <div class="bg-white rounded-xl border border-gray-200 p-6">
+        <div id="bulk-fee-assignment" class="bg-white rounded-xl border border-gray-200 p-6">
             <h3 class="font-semibold text-gray-900 mb-4">Bulk — Assign to Entire Batch</h3>
             <form data-confirm="Assign fee to all active students in this batch?" method="POST" action="{{ route('fee-assignments.bulk') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 @csrf

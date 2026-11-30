@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use App\Models\LoginAudit;
+use App\Support\StudentPortalNavigation;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -50,7 +51,9 @@ class AuthenticatedSessionController extends Controller
             'login_attempts'=> 0,
         ]);
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        $home = StudentPortalNavigation::homeFor($user);
+
+        return redirect()->intended(route($home ?? 'dashboard', absolute: false));
     }
 
     public function destroy(Request $request): RedirectResponse

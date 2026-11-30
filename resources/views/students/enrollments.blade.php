@@ -1,33 +1,27 @@
 <x-app-layout>
     <x-slot name="title">Enrollments</x-slot>
-    <div class="flex items-center justify-between mb-6">
-        <div><h1 class="text-2xl font-bold text-gray-900">Student Enrollments</h1><p class="text-sm text-gray-500 mt-1">Manage semester enrollments</p></div>
-        <div class="flex gap-2">
-            @access('enrollments.bulk')
-            <a href="{{ route('enrollments.bulk') }}" class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Bulk Enroll</a>
-            @endaccess
-            @access('enrollments.create')
-            <a href="{{ route('enrollments.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Enroll Student
-            </a>
-            @endaccess
-        </div>
-    </div>
-    <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
-        <form method="GET" class="flex flex-wrap gap-3">
-            <select name="semester" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">All Semesters</option>
-                @foreach($semesters as $s)<option value="{{ $s->id }}" {{ request('semester')==$s->id?'selected':'' }}>{{ $s->name }} ({{ $s->academicSession?->name }})</option>@endforeach
-            </select>
-            <select name="status" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">All Status</option>
-                <option value="active" {{ request('status')=='active'?'selected':'' }}>Active</option>
-                <option value="withdrawn" {{ request('status')=='withdrawn'?'selected':'' }}>Withdrawn</option>
-                <option value="completed" {{ request('status')=='completed'?'selected':'' }}>Completed</option>
-            </select>
-            <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-lg text-sm">Filter</button>
-        </form>
-    </div>
+    <x-page-header title="Student Enrollments" subtitle="Manage semester enrollments">
+        @access('enrollments.bulk')
+        <a href="{{ route('enrollments.bulk') }}" class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Bulk Enroll</a>
+        @endaccess
+        @access('enrollments.create')
+        <a data-record-form-dialog="Enroll student" href="{{ route('enrollments.create') }}" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg> Enroll Student
+        </a>
+        @endaccess
+    </x-page-header>
+    <x-filter-bar :filters="['semester','status']" placeholder="Search student name or ID...">
+        <select name="semester" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">All Semesters</option>
+            @foreach($semesters as $s)<option value="{{ $s->id }}" {{ request('semester')==$s->id?'selected':'' }}>{{ $s->name }} ({{ $s->academicSession?->name }})</option>@endforeach
+        </select>
+        <select name="status" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">All Status</option>
+            <option value="active" {{ request('status')=='active'?'selected':'' }}>Active</option>
+            <option value="withdrawn" {{ request('status')=='withdrawn'?'selected':'' }}>Withdrawn</option>
+            <option value="completed" {{ request('status')=='completed'?'selected':'' }}>Completed</option>
+        </select>
+    </x-filter-bar>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">
             <thead class="bg-gray-50 border-b border-gray-200">

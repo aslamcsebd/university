@@ -18,6 +18,8 @@ use App\Models\Room;
 use App\Models\Staff;
 use App\Models\Student;
 use App\Models\User;
+use App\Support\PermissionCatalog;
+use App\Support\StudentPortalNavigation;
 use Database\Seeders\CustomAuthorizationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Route;
@@ -72,7 +74,16 @@ class PageSmokeTest extends TestCase
             ->values();
 
         $this->assertGreaterThan(0, $uris->count());
-        $this->assertPagesAreReachable($uris);
+        [$portalUris, $otherUris] = $uris->partition(fn (string $uri) => $uri === 'student-portal' || str_starts_with($uri, 'student-portal/'));
+        $this->assertPagesAreReachable($otherUris);
+
+        $student = User::factory()->create();
+        $student->assignRole('student');
+        $student->syncPermissions(collect(StudentPortalNavigation::PAGES)->keys()
+            ->flatMap(fn (string $route) => PermissionCatalog::forRoute($route))->all());
+        Student::create(['user_id' => $student->id, 'student_id' => 'SMOKE-STUDENT', 'first_name' => 'Smoke', 'last_name' => 'Student']);
+        $this->actingAs($student);
+        $this->assertPagesAreReachable($portalUris);
     }
 
     public function test_all_parameterized_get_pages_are_reachable_with_valid_records(): void

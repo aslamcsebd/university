@@ -16,7 +16,7 @@ $faculties = [
 @endphp
 <div class="grid grid-cols-3 gap-4 mb-6">
     @foreach([['Total Faculties','5','🏛'],['Total Programs','54','📚'],['Total Students','3,700','🧑‍🎓']] as $s)
-    <x-stat-card :value="$s[1]" :label="$s[0]" :symbol="$s[2]" accent="text-gray-900" />
+    
     @endforeach
 </div>
 <div class="grid grid-cols-2 gap-4">
@@ -31,7 +31,7 @@ $faculties = [
     </div>
     <div class="grid grid-cols-3 gap-2 mb-4">
         @foreach([['Departments',$f['depts']],['Programs',$f['programs']],['Students',$f['students']]] as $stat)
-        <x-stat-card :value="$stat[1]" :label="$stat[0]" :compact="true" />
+        
         @endforeach
     </div>
     <div class="text-sm text-gray-500">Dean: <span class="font-semibold text-gray-900">{{$f['dean']}}</span></div>

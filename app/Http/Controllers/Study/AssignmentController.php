@@ -31,7 +31,7 @@ class AssignmentController extends Controller
         ]);
 
         if ($request->hasFile('attachment')) {
-            $data['attachment_path'] = $request->file('attachment')->store('assignments', 'public');
+            $data['attachment_path'] = $request->file('attachment')->store('assignments', 'local');
         }
         unset($data['attachment']);
         Assignment::create($data);

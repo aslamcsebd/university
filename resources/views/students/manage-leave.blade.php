@@ -17,7 +17,7 @@ $leaves = [
 @endphp
 <div class="grid grid-cols-4 gap-4 mb-6">
     @foreach([['Total','10','📋'],['Approved','6','✅'],['Pending','2','⏳'],['Rejected','2','❌']] as $s)
-    <x-stat-card :value="$s[1]" :label="$s[0]" :symbol="$s[2]" accent="text-gray-900" />
+    
     @endforeach
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">

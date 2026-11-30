@@ -4,6 +4,9 @@
     <div class="mb-6">
         <h1 class="text-2xl font-bold text-gray-900">General Settings</h1>
         <p class="text-sm text-gray-500 mt-1">University profile and application configuration</p>
+        @access('settings.student-panel')
+            <a href="{{ route('settings.student-panel') }}" class="mt-2 inline-block text-sm font-medium text-indigo-700 hover:underline">Student Panel</a>
+        @endaccess
     </div>
 
     <div class="w-full">

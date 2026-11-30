@@ -11,6 +11,7 @@ use App\Models\Section;
 use App\Models\Batch;
 use App\Models\SessionCourse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class EnrollmentController extends Controller
 {
@@ -20,6 +21,13 @@ class EnrollmentController extends Controller
 
         if ($request->filled('semester')) { $query->where('semester_id', $request->semester); }
         if ($request->filled('status'))   { $query->where('status', $request->status); }
+        if ($request->filled('search')) {
+            $term = (string) $request->search;
+            $query->whereHas('student', fn ($q) => $q
+                ->where('first_name', 'like', '%'.$term.'%')
+                ->orWhere('last_name', 'like', '%'.$term.'%')
+                ->orWhere('student_id', 'like', '%'.$term.'%'));
+        }
 
         $enrollments = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $semesters   = Semester::with('academicSession')->orderByDesc('created_at')->get();
@@ -47,7 +55,12 @@ class EnrollmentController extends Controller
         if (StudentEnrollment::where('student_id', $validated['student_id'])
                               ->where('semester_id', $validated['semester_id'])
                               ->exists()) {
-            return back()->with('error', 'Student is already enrolled in this semester.');
+            $message = 'Student is already enrolled in this semester.';
+            if ($request->expectsJson()) {
+                throw ValidationException::withMessages(['semester_id' => $message]);
+            }
+
+            return back()->with('error', $message);
         }
 
         StudentEnrollment::create([

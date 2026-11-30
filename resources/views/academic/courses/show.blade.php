@@ -6,7 +6,7 @@
         @endaccess
         <div><h1 class="text-2xl font-bold text-gray-900">{{ $course->name }}</h1><p class="text-sm text-gray-500">{{ $course->code }}</p></div>
         @access('courses.edit')
-        <x-row-action icon="edit" label="Edit course" show-label class="ml-auto" href="{{ route('courses.edit', $course) }}" />
+        <x-row-action icon="edit" label="Edit course" show-label class="ml-auto" data-record-form-dialog="Edit course" href="{{ route('courses.edit', $course) }}" />
         @endaccess
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">

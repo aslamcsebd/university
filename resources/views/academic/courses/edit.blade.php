@@ -8,7 +8,7 @@
     </div>
     <div class="max-w-2xl">
         @access('courses.update')
-        <form method="POST" action="{{ route('courses.update', $course) }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
+        <form method="POST" data-record-form action="{{ route('courses.update', $course) }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
             @csrf @method('PUT')
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="sm:col-span-2">
@@ -42,9 +42,9 @@
                 </div>
             </div>
             <input type="hidden" name="is_active" value="{{ old('is_active', $course->is_active) ? 1 : 0 }}">
-            <div class="flex gap-3 pt-2 border-t border-gray-100">
+            <div data-record-form-actions class="flex gap-3 pt-2 border-t border-gray-100">
                 @access('courses.index')
-                <a href="{{ route('courses.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
+                <a data-record-form-cancel href="{{ route('courses.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
                 @endaccess
                 <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Update Course</button>
             </div>

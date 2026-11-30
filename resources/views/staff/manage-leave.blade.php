@@ -13,12 +13,7 @@ $leaves = [
     ['id'=>'LV-S04','name'=>'Mr. Hargreaves','type'=>'Medical',   'from'=>'Jul 10','to'=>'Jul 12','days'=>3,'status'=>'Rejected'],
 ];
 @endphp
-<div class="grid grid-cols-4 gap-4 mb-6">
-    <x-stat-card value="4" label="Total" symbol="📋" accent="text-gray-900" />
-    <x-stat-card value="2" label="Approved" symbol="✅" accent="text-gray-900" />
-    <x-stat-card value="1" label="Pending" symbol="⏳" accent="text-gray-900" />
-    <x-stat-card value="1" label="Rejected" symbol="❌" accent="text-gray-900" />
-</div>
+
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Staff</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>

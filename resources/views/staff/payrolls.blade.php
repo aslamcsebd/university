@@ -14,12 +14,7 @@ $payrolls = [
     ['id'=>'PAY-005','name'=>'Mr. Hargreaves','designation'=>'Lecturer',      'basic'=>3500,'allowance'=>500,'deduction'=>200,'net'=>3800,'month'=>'July 2025','status'=>'Pending'],
 ];
 @endphp
-<div class="grid grid-cols-4 gap-4 mb-6">
-    <x-stat-card value="$22,150" label="Total Payroll" symbol="💰" accent="text-gray-900" />
-    <x-stat-card value="3" label="Paid" symbol="✅" accent="text-gray-900" />
-    <x-stat-card value="2" label="Pending" symbol="⏳" accent="text-gray-900" />
-    <x-stat-card value="July 2025" label="Month" symbol="📅" accent="text-gray-900" />
-</div>
+
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Name</th><th>Designation</th><th>Basic</th><th>Allowance</th><th>Deduction</th><th>Net Pay</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>

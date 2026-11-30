@@ -6,7 +6,7 @@
         @endaccess
         <h1 class="text-2xl font-bold text-gray-900">Student Profile</h1>
         @access('students.edit')
-        <x-row-action icon="edit" label="Edit student" show-label class="ml-auto" href="{{ route('students.edit', $student) }}" />
+        <x-row-action icon="edit" label="Edit student" show-label class="ml-auto" data-record-form-dialog="Edit student" href="{{ route('students.edit', $student) }}" />
         @endaccess
     </div>
 

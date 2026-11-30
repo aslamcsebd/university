@@ -7,9 +7,9 @@
         <h1 class="text-2xl font-bold text-gray-900">Add Student</h1>
     </div>
     @access('students.store')
-    <form method="POST" action="{{ route('students.store') }}" enctype="multipart/form-data" class="space-y-5 max-w-4xl">
+    <form data-record-form data-record-form-size="wide" method="POST" action="{{ route('students.store') }}" enctype="multipart/form-data" class="space-y-5 max-w-4xl">
         @csrf
-        <div class="bg-white rounded-xl border border-gray-200 p-6">
+        <div data-record-form-section class="bg-white rounded-xl border border-gray-200 p-6">
             <h3 class="font-semibold text-gray-900 mb-4">Personal Information</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">First Name <span class="text-red-500">*</span></label><input type="text" name="first_name" value="{{ old('first_name') }}" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">@error('first_name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror</div>
@@ -23,7 +23,7 @@
                 <div class="sm:col-span-2 lg:col-span-3"><label class="block text-sm font-medium text-gray-700 mb-1">Address</label><textarea name="address" rows="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('address') }}</textarea></div>
             </div>
         </div>
-        <div class="bg-white rounded-xl border border-gray-200 p-6">
+        <div data-record-form-section class="bg-white rounded-xl border border-gray-200 p-6">
             <h3 class="font-semibold text-gray-900 mb-4">Academic Information</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Program <span class="text-red-500">*</span></label><select name="program_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"><option value="">—</option>@foreach($programs as $p)<option value="{{ $p->id }}" {{ old('program_id')==$p->id?'selected':'' }}>{{ $p->name }}</option>@endforeach</select>@error('program_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror</div>
@@ -31,7 +31,7 @@
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Admission Date <span class="text-red-500">*</span></label><input type="date" name="admission_date" value="{{ old('admission_date', now()->format('Y-m-d')) }}" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
             </div>
         </div>
-        <div class="bg-white rounded-xl border border-gray-200 p-6">
+        <div data-record-form-section class="bg-white rounded-xl border border-gray-200 p-6">
             <h3 class="font-semibold text-gray-900 mb-4">Guardian Information</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Guardian Name</label><input type="text" name="guardian_name" value="{{ old('guardian_name') }}" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
@@ -39,7 +39,7 @@
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Relation</label><input type="text" name="guardian_relation" value="{{ old('guardian_relation') }}" placeholder="Father, Mother, etc." class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
             </div>
         </div>
-        <div class="bg-white rounded-xl border border-gray-200 p-6">
+        <div data-record-form-section class="bg-white rounded-xl border border-gray-200 p-6">
             <h3 class="font-semibold text-gray-900 mb-2">Login Account</h3>
             <p class="text-xs text-gray-400 mb-3">Create a login account for the student portal (optional)</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -47,9 +47,9 @@
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Password</label><input type="password" name="password" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"><p class="text-xs text-gray-400 mt-1">Default: Password@123 if left blank</p></div>
             </div>
         </div>
-        <div class="flex gap-3">
+        <div data-record-form-actions class="flex gap-3">
             @access('students.index')
-            <a href="{{ route('students.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
+            <a data-record-form-cancel href="{{ route('students.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
             @endaccess
             <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Create Student</button>
         </div>

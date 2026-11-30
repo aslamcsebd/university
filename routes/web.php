@@ -61,6 +61,20 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::prefix('student-portal')->middleware('cache.headers:private;no_store')->controller(Students\StudentPortalController::class)->group(function () {
+        Route::get('/', 'index')->name('student-portal');
+        Route::get('/courses', 'courses')->name('student-portal.courses');
+        Route::get('/schedule', 'schedule')->name('student-portal.schedule');
+        Route::get('/attendance', 'attendance')->name('student-portal.attendance');
+        Route::get('/results', 'results')->name('student-portal.results');
+        Route::get('/fees', 'fees')->name('student-portal.fees');
+        Route::get('/resources', 'resources')->name('student-portal.resources');
+        Route::get('/resources/materials/{material}', 'downloadMaterial')->whereUuid('material')->name('student-portal.resources.material');
+        Route::get('/resources/assignments/{assignment}', 'downloadAssignment')->whereUuid('assignment')->name('student-portal.resources.assignment');
+        Route::get('/services', 'services')->name('student-portal.services');
+        Route::get('/notices', 'notices')->name('student-portal.notices');
+    });
+
     // Profile (Breeze default)
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -90,7 +104,7 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
         Route::get('/sms-getaways', ComingSoonController::class)->name('sms');
         Route::get('/payment-getaways', ComingSoonController::class)->name('payment');
         Route::get('/online-application', ComingSoonController::class)->name('online-application');
-        Route::get('/student-panel', ComingSoonController::class)->name('student-panel');
+        Route::view('/student-panel', 'settings.student-panel')->name('student-panel');
     });
 
     // ─── AUDIT LOGS ───────────────────────────────────────────────────────
@@ -104,9 +118,6 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::get('/notifications', [Communication\NoticeController::class, 'notificationsIndex'])->name('notifications.index');
 
     // ─── PHASE 2 — UNIVERSITY STRUCTURE ──────────────────────────────────
-
-    // Academic Overview
-    Route::get('/academic', [Academic\AcademicController::class, 'index'])->name('academic.index');
 
     // Campuses
     Route::resource('campuses', Academic\CampusController::class)->except(['show']);
@@ -185,7 +196,6 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::post('/leave/{application}/reject', [HR\LeaveController::class, 'reject'])->name('leave.reject');
 
     // Alumni
-    Route::get('/alumni', [Students\StudentController::class, 'alumniIndex'])->name('alumni.index');
 
     // ─── PHASE 5 — ACADEMIC OPERATIONS ──────────────────────────────────
 
@@ -208,7 +218,6 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::delete('/exam-schedules/{examSchedule}', [Academic\ExamScheduleController::class, 'destroy'])->name('exam-schedules.destroy');
 
     // Timetable view
-    Route::get('/timetable', fn () => redirect()->route('schedules.index'))->name('timetable.index');
 
     // Student Attendance
     Route::get('/attendance/students', [Examination\AttendanceController::class, 'studentsIndex'])->name('attendance.students.index');
@@ -278,7 +287,6 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::post('/staff-leave/{application}/reject', [HR\LeaveController::class, 'reject'])->name('staff-leave.reject');
 
     // HR Overview
-    Route::get('/hr', fn () => redirect()->route('staff.index'))->name('hr.index');
 
     // Salary Structures
     Route::get('/salary', [Payroll\SalaryController::class, 'index'])->name('salary.index');
@@ -381,8 +389,9 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::post('/inventory/items', [Inventory\InventoryController::class, 'storeItem'])->name('inventory.items.store');
     Route::post('/inventory/stock-in', [Inventory\InventoryController::class, 'stockIn'])->name('inventory.stock-in');
     Route::post('/inventory/issue', [Inventory\InventoryController::class, 'issueItem'])->name('inventory.issue');
-    Route::get('/suppliers', [Inventory\InventoryController::class, 'suppliersIndex'])->name('suppliers.index');
-    Route::post('/suppliers', [Inventory\InventoryController::class, 'storeSupplier'])->name('inventory.suppliers.store');
+    Route::resource('suppliers', Inventory\SupplierController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update'])
+        ->names(['store' => 'inventory.suppliers.store']);
     Route::post('/inventory/categories', [Inventory\InventoryController::class, 'storeCat'])->name('inventory.categories.store');
     Route::post('/inventory/stores', [Inventory\InventoryController::class, 'storeStore'])->name('inventory.stores.store');
 

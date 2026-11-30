@@ -2,13 +2,7 @@
     <x-slot name="title">Dashboard</x-slot>
 
     @php
-        $metrics = [
-            'students' => ['label' => 'Total Students', 'tone' => 'indigo', 'icon' => 'academic-cap'],
-            'staff' => ['label' => 'Total Staff', 'tone' => 'emerald', 'icon' => 'users'],
-            'admissions' => ['label' => 'Pending Admissions', 'tone' => 'violet', 'icon' => 'clipboard-list'],
-            'payments' => ['label' => 'Payments Today', 'tone' => 'amber', 'icon' => 'currency-dollar'],
-        ];
-        $metrics = array_intersect_key($metrics, array_filter($visibleCards));
+        $groups = $groups ?? [];
     @endphp
 
     <div class="admin-dashboard">
@@ -20,17 +14,17 @@
             <time datetime="{{ today()->toDateString() }}">{{ today()->format('l, j F Y') }}</time>
         </header>
 
-        @if ($metrics)
-            <section class="dashboard-section" aria-labelledby="dashboard-overview">
-                <h2 id="dashboard-overview" class="dashboard-section-heading">Overview</h2>
+        @foreach ($groups as $group => $cards)
+            <section class="dashboard-section" aria-labelledby="dashboard-group-{{ \Illuminate\Support\Str::slug($group) }}">
+                <h2 id="dashboard-group-{{ \Illuminate\Support\Str::slug($group) }}" class="dashboard-section-heading">{{ $group }}</h2>
                 <div class="dashboard-metrics">
-                    @foreach ($metrics as $key => $metric)
-                        <x-stat-card :label="$metric['label']" :value="number_format($stats[$key])"
-                                     :tone="$metric['tone']" :icon-name="$metric['icon']" class="dashboard-metric" />
+                    @foreach ($cards as $card)
+                        <x-stat-card :label="$card['label']" :value="number_format($card['value'])"
+                                     :tone="$card['tone']" :icon-name="$card['icon']" :href="$card['href'] ?? null" class="dashboard-metric" />
                     @endforeach
                 </div>
             </section>
-        @endif
+        @endforeach
 
         @if ($visibleCards['recent-users'] || $visibleCards['system-info'])
             <div class="dashboard-panels">
@@ -88,18 +82,6 @@
                                 <dt class="dashboard-panel-label">PHP</dt>
                                 <dd class="dashboard-panel-value text-right font-semibold">{{ PHP_VERSION }}</dd>
                             </div>
-                            @if ($userCount !== null)
-                                <div class="dashboard-panel-row flex justify-between gap-3 py-2">
-                                    <dt class="dashboard-panel-label">Total Users</dt>
-                                    <dd class="dashboard-panel-value text-right font-semibold">{{ $userCount }}</dd>
-                                </div>
-                            @endif
-                            @if ($roleCount !== null)
-                                <div class="dashboard-panel-row flex justify-between gap-3 py-2">
-                                    <dt class="dashboard-panel-label">Total Roles</dt>
-                                    <dd class="dashboard-panel-value text-right font-semibold">{{ $roleCount }}</dd>
-                                </div>
-                            @endif
                         </dl>
                     </section>
                 @endif

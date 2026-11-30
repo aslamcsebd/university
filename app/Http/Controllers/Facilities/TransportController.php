@@ -18,11 +18,20 @@ use Illuminate\Validation\ValidationException;
 
 class TransportController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $vehicles = Vehicle::withCount('routes')->latest()->orderByDesc('id')->get();
-        $routes   = TransportRoute::with(['vehicle','stops'])->withCount('allocations')->latest()->orderByDesc('id')->get();
-        return view('facilities.transport', compact('vehicles','routes'));
+        $tab = in_array($request->query('tab'), ['vehicles', 'routes'], true) ? $request->query('tab') : 'vehicles';
+
+        $vehicles = $routes = null;
+        $vehicleOptions = collect();
+        if ($tab === 'vehicles') {
+            $vehicles = Vehicle::withCount('routes')->latest()->orderByDesc('id')->get();
+        } else {
+            $routes = TransportRoute::with(['vehicle', 'stops'])->withCount('allocations')->latest()->orderByDesc('id')->get();
+            $vehicleOptions = Vehicle::orderBy('plate_no')->get(['id', 'plate_no']);
+        }
+
+        return view('facilities.transport', compact('tab', 'vehicles', 'routes', 'vehicleOptions'));
     }
 
     public function storeVehicle(Request $request)

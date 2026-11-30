@@ -15,24 +15,6 @@
         @endaccess
     </div>
 
-    {{-- Stats --}}
-    <div class="grid grid-cols-4 gap-4 mb-6">
-        @foreach([
-            ['Active Allocations', $currentCounts->sum(), '🚌'],
-            ['Students', $currentCounts->get('student', 0), '🎓'],
-            ['Staff', $currentCounts->get('staff', 0), '👤'],
-            ['Active Routes', $routeCount, '🗺'],
-        ] as $s)
-        <div class="bg-white rounded-xl border border-gray-200 p-5 flex items-center justify-between">
-            <div>
-                <p class="text-2xl font-bold text-gray-900">{{ $s[1] }}</p>
-                <p class="text-sm text-gray-500 mt-0.5">{{ $s[0] }}</p>
-            </div>
-            <span class="text-3xl">{{ $s[2] }}</span>
-        </div>
-        @endforeach
-    </div>
-
     {{-- Table --}}
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <table class="w-full text-sm">

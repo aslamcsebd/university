@@ -17,7 +17,7 @@ $results = [
 @endphp
 <div class="grid grid-cols-4 gap-4 mb-6">
     @foreach([['Total Students','6','🧑‍🎓'],['Passed','5','✅'],['Failed','1','❌'],['Pass Rate','83%','📊']] as $s)
-    <x-stat-card :value="$s[1]" :label="$s[0]" :symbol="$s[2]" accent="text-gray-900" />
+    
     @endforeach
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -32,7 +32,7 @@ $results = [
             <td class="text-center font-bold text-gray-900">{{$r['total']}}</td>
             <td>
                 <div class="flex items-center gap-2">
-                    <div class="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="h-full {{ $pass ? 'bg-green-500' : 'bg-red-500' }} rounded-full" style="width:{{$r['pct']}}%"></div></div>
+                    
                     <span class="text-xs font-bold {{ $pass ? 'text-green-600' : 'text-red-500' }} w-9">{{$r['pct']}}%</span>
                 </div>
             </td>

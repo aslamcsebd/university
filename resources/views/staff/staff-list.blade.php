@@ -16,12 +16,7 @@ $staff = [
     ['id'=>'STF-005','name'=>'Mr. Hargreaves', 'dept'=>'Computer Science','designation'=>'Lecturer',       'email'=>'hargreaves@academy.edu','phone'=>'+1-555-0105','status'=>'On Leave','color'=>'text-sky-600','bg'=>'bg-sky-50'],
 ];
 @endphp
-<div class="grid grid-cols-4 gap-4 mb-6">
-    <x-stat-card value="24" label="Total Staff" symbol="👥" accent="text-gray-900" />
-    <x-stat-card value="21" label="Active" symbol="✅" accent="text-gray-900" />
-    <x-stat-card value="2" label="On Leave" symbol="🏖️" accent="text-gray-900" />
-    <x-stat-card value="6" label="Departments" symbol="🏛️" accent="text-gray-900" />
-</div>
+
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <div class="px-5 py-3.5 border-b border-gray-100 flex gap-2.5">
         <input placeholder="Search staff..." class="form-input max-w-xs">

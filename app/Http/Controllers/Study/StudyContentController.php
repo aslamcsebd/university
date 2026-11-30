@@ -32,7 +32,7 @@ class StudyContentController extends Controller
         ]);
 
         if ($request->hasFile('file')) {
-            $path            = $request->file('file')->store('study-materials', 'public');
+            $path            = $request->file('file')->store('study-materials', 'local');
             $data['file_path'] = $path;
             $data['file_size'] = $request->file('file')->getSize();
         }

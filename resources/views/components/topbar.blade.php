@@ -1,4 +1,27 @@
-@php($topbarUser = auth()->user())
+@php
+    $topbarUser = auth()->user();
+    $autoCrumb = null;
+    if (! ($studentPortal ?? false) && ! isset($breadcrumb)) {
+        $currentRoute = request()->route()?->getName();
+        foreach (config('sidebar.areas', []) as $area) {
+            foreach ($area['groups'] ?? [] as $group) {
+                foreach ($group['items'] ?? [] as $item) {
+                    if (($item['route'] ?? null) === $currentRoute) {
+                        $autoCrumb = trim(($group['label'] ?? '').' / '.($item['label'] ?? ''), ' /');
+                        break 3;
+                    }
+                }
+            }
+            foreach ($area['links'] ?? [] as $link) {
+                if (($link['route'] ?? null) === $currentRoute) {
+                    $autoCrumb = $link['label'] ?? null;
+                    break 2;
+                }
+            }
+        }
+    }
+    $crumbText = $breadcrumb ?? $autoCrumb ?? $pageTitle ?? null;
+@endphp
 
 <header data-sidebar-topbar class="admin-topbar flex shrink-0 items-center justify-between">
     <div class="admin-topbar-left flex items-center gap-2">
@@ -10,11 +33,9 @@
             </svg>
         </button>
 
-        @isset($breadcrumb)
-            <nav class="admin-topbar-title" aria-label="Breadcrumb">{{ $breadcrumb }}</nav>
-        @elseif(isset($pageTitle))
-            <span class="admin-topbar-title">{{ $pageTitle }}</span>
-        @endisset
+        @if($crumbText)
+            <nav class="admin-topbar-title" aria-label="Breadcrumb">{{ $crumbText }}</nav>
+        @endif
     </div>
 
     <div class="admin-topbar-controls flex shrink-0 items-center">
@@ -38,6 +59,7 @@
         </button>
 
         {{-- Notifications --}}
+        @unless ($studentPortal ?? false)
         @access('notifications.index')
         <a href="{{ route('notifications.index') }}"
            aria-label="Notifications" class="admin-topbar-action">
@@ -46,6 +68,7 @@
             </svg>
         </a>
         @endaccess
+        @endunless
 
         {{-- User menu --}}
         <div x-data="{ open: false }" @keydown.escape.stop="open = false; $refs.accountButton.focus()" class="admin-account relative">
@@ -76,6 +99,7 @@
                     <p class="text-xs text-gray-500 dark:text-gray-400 truncate mt-0.5">{{ $topbarUser->email }}</p>
                 </div>
 
+                @unless ($studentPortal ?? false)
                 @access('profile.edit')
                 <a href="{{ route('profile.edit') }}"
                    class="flex items-center gap-2.5 px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800">
@@ -96,7 +120,7 @@
                     Settings
                 </a>
                 @endaccess
-
+                @endunless
 
                 <div class="border-t border-gray-100 dark:border-gray-800 my-1"></div>
 

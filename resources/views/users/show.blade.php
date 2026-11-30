@@ -31,7 +31,7 @@
             <div class="mt-4 flex gap-2 justify-center">
                 @can('update', $user)
 @access('users.edit')
-<a href="{{ route('users.edit', $user) }}"
+<a data-record-form-dialog="Edit user" href="{{ route('users.edit', $user) }}"
                    class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-medium hover:bg-blue-700 transition-colors">
                     Edit
                 </a>

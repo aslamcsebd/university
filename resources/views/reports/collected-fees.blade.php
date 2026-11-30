@@ -11,12 +11,7 @@ $records = [
     ['type'=>'Hostel',     'collected'=>'$2,000', 'pending'=>'$500',  'total'=>'$2,500', 'pct'=>'80%'],
 ];
 @endphp
-<div class="grid grid-cols-4 gap-4 mb-6">
-    <x-stat-card value="$69,700" label="Total Collected" symbol="💰" accent="text-gray-900" />
-    <x-stat-card value="$12,400" label="Pending" symbol="⏳" accent="text-gray-900" />
-    <x-stat-card value="$4,800" label="Overdue" symbol="⚠️" accent="text-gray-900" />
-    <x-stat-card value="$18,200" label="This Month" symbol="📅" accent="text-gray-900" />
-</div>
+
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>Fee Type</th><th>Collected</th><th>Pending</th><th>Total</th><th>Collection %</th></tr></thead>

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 @php
+    $studentPortal = $studentPortal ?? false;
     $layoutSettings = \App\Support\AdminDisplaySettings::layout();
     $theme = session('theme', $layoutSettings['general.theme'] ?? 'light');
 @endphp
@@ -15,10 +16,21 @@
     @stack('styles')
     <meta name="sidebar-styles-end" content="">
 </head>
-<body data-sidebar-page="application" class="admin-shell antialiased" x-data="{ sidebarOpen: true }">
+<body data-sidebar-page="{{ $studentPortal ? 'student-portal' : 'application' }}" class="admin-shell antialiased"
+      @if ($studentPortal)
+          x-data="{ narrowScreen: () => !window.matchMedia('(min-width: 1024px)').matches, sidebarOpen: window.matchMedia('(min-width: 1024px)').matches }"
+          @keydown.escape.window="if (narrowScreen()) sidebarOpen = false"
+      @else
+          x-data="{ sidebarOpen: true }"
+      @endif
+>
 
     <div class="flex h-screen overflow-hidden">
         @include('components.sidebar')
+        @if ($studentPortal)
+            <button type="button" aria-label="Close sidebar" x-show="sidebarOpen" x-cloak @click="sidebarOpen = false"
+                    class="fixed inset-0 z-40 bg-black/40 lg:hidden"></button>
+        @endif
 
         <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
             @include('components.topbar', ['pageTitle' => $title ?? null])

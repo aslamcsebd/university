@@ -25,7 +25,7 @@ $depts = [
         <div class="bg-white rounded-xl border border-gray-200 p-4">
             <div class="text-xs font-bold text-indigo-950 mb-2">📊 Summary</div>
             @foreach([['Total',count($depts),'text-indigo-600'],['Active',count(array_filter($depts,fn($d)=>$d['status']==='Active')),'text-green-600'],['Inactive',count(array_filter($depts,fn($d)=>$d['status']==='Inactive')),'text-red-500']] as [$l,$v,$c])
-            <x-stat-card :value="$v" :label="$l" :accent="$c" :compact="true" class="mb-2" />
+            
             @endforeach
         </div>
         <div class="bg-green-50 border border-green-200 rounded-xl p-3.5">

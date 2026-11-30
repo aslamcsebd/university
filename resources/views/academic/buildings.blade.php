@@ -27,7 +27,7 @@ $buildings = [
             <div class="text-xs font-bold text-indigo-950 mb-2">📊 Summary</div>
             @php $total=count($buildings);$active=count(array_filter($buildings,fn($b)=>$b['status']==='Active'));$totalRooms=array_sum(array_column($buildings,'rooms')); @endphp
             @foreach([['Buildings',$total,'text-indigo-600'],['Active',$active,'text-green-600'],['Total Rooms',$totalRooms,'text-amber-500']] as [$l,$v,$c])
-            <x-stat-card :value="$v" :label="$l" :accent="$c" :compact="true" class="mb-2" />
+            
             @endforeach
         </div>
         <div class="bg-green-50 border border-green-200 rounded-xl p-3.5">

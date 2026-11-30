@@ -15,7 +15,7 @@ $sessions = [
 @endphp
 <div class="grid grid-cols-3 gap-4 mb-6">
     @foreach([['Current Session','2024-2025','📅'],['Active Semesters','2','📖'],['Total Sessions','4','🗂']] as $s)
-    <x-stat-card :value="$s[1]" :label="$s[0]" :symbol="$s[2]" accent="text-gray-900" />
+    
     @endforeach
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">

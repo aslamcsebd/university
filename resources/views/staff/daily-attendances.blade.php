@@ -19,12 +19,7 @@ $staff = [
     <select class="form-select w-48"><option>All Departments</option></select>
     <button class="btn btn-primary">Filter</button>
 </div>
-<div class="grid grid-cols-4 gap-4 mb-6">
-    <x-stat-card value="3" label="Present" symbol="✅" accent="text-gray-900" />
-    <x-stat-card value="1" label="Absent" symbol="❌" accent="text-gray-900" />
-    <x-stat-card value="1" label="Late" symbol="⏰" accent="text-gray-900" />
-    <x-stat-card value="1" label="On Leave" symbol="🏖️" accent="text-gray-900" />
-</div>
+
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
         <thead><tr><th>ID</th><th>Name</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>

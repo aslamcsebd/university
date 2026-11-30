@@ -1,0 +1,192 @@
+.record-form-dialog {
+    width: min(42rem, calc(100% - 2rem));
+    max-height: min(88dvh, 56rem);
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--admin-border);
+    border-radius: 14px;
+    background: var(--admin-surface);
+    color: var(--admin-ink);
+    box-shadow: 0 22px 64px rgb(17 19 38 / 24%);
+}
+
+.record-form-dialog[data-size="wide"] {
+    width: min(54rem, calc(100% - 2rem));
+}
+
+.record-form-dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+}
+
+.record-form-dialog::backdrop {
+    background: rgb(23 28 54 / 48%);
+}
+
+.record-form-dialog > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .875rem 1.5rem;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.record-form-dialog h2 {
+    font: 600 1.5rem / 1.2 var(--admin-serif);
+    letter-spacing: -.02em;
+}
+
+.record-form-dialog > header > button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.125rem;
+    height: 2.125rem;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+    color: var(--admin-muted);
+    font-size: 1.3rem;
+    line-height: 1;
+}
+
+.record-form-dialog > header > button:hover {
+    background: var(--admin-inset);
+    color: var(--admin-ink);
+}
+
+.record-form-dialog-body {
+    display: grid;
+    min-height: 0;
+}
+
+.record-form-dialog-body > :is([role="status"], [role="alert"]) {
+    margin: 1.5rem;
+}
+
+.record-form-dialog form[data-record-form] {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    min-width: 0;
+    min-height: 0;
+    max-width: none;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--admin-surface);
+}
+
+.record-form-dialog form[data-record-form] > :is(.record-form-dialog-fields, [data-record-form-actions]) {
+    margin: 0;
+}
+
+.record-form-dialog-fields {
+    display: grid;
+    grid-auto-rows: max-content;
+    gap: 1rem;
+    min-width: 0;
+    min-height: 0;
+    padding: 1.375rem 1.5rem 1.5rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.record-form-dialog-fields [data-record-form-section] {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: var(--admin-surface);
+}
+
+.record-form-dialog-fields [data-record-form-section] + [data-record-form-section] {
+    padding-top: 1rem;
+    border-top: 1px solid var(--admin-border);
+}
+
+.record-form-dialog-fields :is(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), select, textarea) {
+    min-width: 0;
+    min-height: 2.625rem;
+    border-color: var(--admin-border);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+.record-form-dialog-fields :is(input, select, textarea):focus {
+    --tw-ring-color: var(--admin-focus);
+    border-color: var(--admin-focus);
+}
+
+.record-form-dialog form[data-record-form] > [data-record-form-actions] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .625rem;
+    padding: .875rem 1.5rem;
+    border: 0;
+    border-top: 1px solid var(--admin-border);
+    background: var(--admin-inset);
+}
+
+.record-form-dialog [data-record-form-actions] :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    width: auto;
+    min-height: 2.5rem;
+    margin: 0;
+    padding: .5rem .95rem;
+    border: 1px solid var(--admin-border);
+    border-radius: 8px;
+    background: var(--admin-surface);
+    color: var(--admin-ink);
+    font-size: .875rem;
+    font-weight: 700;
+    letter-spacing: normal;
+    text-transform: none;
+}
+
+.record-form-dialog [data-record-form-actions] :is(a, button):hover {
+    background: var(--admin-accent-bg);
+}
+
+.record-form-dialog [data-record-form-actions] button[type="submit"] {
+    border-color: transparent;
+    background: var(--admin-accent);
+    color: white;
+}
+
+.record-form-dialog [data-record-form-actions] button[type="submit"]:hover {
+    background: var(--admin-accent-hover);
+}
+
+.record-form-dialog :is(a, button):focus-visible {
+    outline: 2px solid var(--admin-focus);
+    outline-offset: 2px;
+}
+
+.record-form-dialog button:disabled {
+    cursor: wait;
+    opacity: .6;
+}
+
+.record-form-dialog-errors {
+    grid-column: 1 / -1;
+    padding: .625rem .875rem;
+    border: 1px solid #e18d8d;
+    border-radius: 8px;
+}
+
+.record-form-dialog-errors ul {
+    padding-inline-start: 1.2rem;
+    list-style: disc;
+}
+
+@media (min-width: 640px) {
+    .record-form-dialog form[data-record-form-columns="two"] .record-form-dialog-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

@@ -10,6 +10,7 @@ use App\Policies\UserPolicy;
 use App\Services\PermissionAccess;
 use App\Support\PermissionCatalog;
 use App\Support\PagePermissionRegistry;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Gate;
@@ -32,6 +33,12 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Paginator::useTailwind();
+
+        ResetPassword::createUrlUsing(function (User $user, string $token): string {
+            $path = route('password.reset', ['token' => $token, 'email' => $user->getEmailForPasswordReset()], absolute: false);
+
+            return $this->app->isProduction() ? rtrim(config('app.url'), '/').$path : url($path);
+        });
 
         Gate::policy(User::class, UserPolicy::class);
         Gate::policy(Role::class, RolePolicy::class);

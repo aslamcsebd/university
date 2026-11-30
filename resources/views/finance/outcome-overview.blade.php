@@ -19,7 +19,7 @@ $monthly = [
 @endphp
 <div class="grid grid-cols-4 gap-4 mb-6">
     @foreach($stats as $s)
-    <x-stat-card :value="$s['value']" :label="$s['label']" :symbol="$s['icon']" accent="text-gray-900" />
+    
     @endforeach
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">

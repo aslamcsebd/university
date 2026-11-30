@@ -27,9 +27,11 @@
 - Explicitly map custom actions in `authorization.routes` or the page's `actions` map, with required data/management permissions. Unknown custom actions stay denied. Use `@access` for links/buttons so frontend and backend use the same route rules.
 - When adding/changing a page, run `php artisan config:clear`, then `php artisan permissions:sync` after migrations. Verify its page fieldset and route access. Registration is a development/deployment step, not a database write on every web request.
 - New permissions are not assigned to ordinary roles or users by sync. Super Admin automatically has every registered permission. New user-created roles start empty; an authorized administrator explicitly selects grants in Roles & Permissions. Do not copy new grants to Admin, Manager, Teacher, Student, or all users by default.
-- Dashboard cards belong in `authorization.dashboard_cards`, with a meaningful label and required data permissions. Sync creates each card permission; check both card permission and data permissions before loading its data and displaying the card. Never rely only on hiding HTML.
+- Dashboard cards belong in `authorization.dashboard_cards`, with a meaningful label and required data permissions. Cards are gated by their `requires` data permissions (the `view.dashboard-*` permission is informational and auto-granted to Super Admin). Check the data permissions before loading a card's data and displaying it; never rely only on hiding HTML.
 - Preserve stable permission keys, IDs, custom labels, role grants and direct user grants. The page-permission migration performs the existing-data conversion once; do not add legacy grant expansion to normal synchronization or runtime authorization.
 - For authorization changes, verify denied access, permitted access, page isolation, grant revocation and privilege-escalation protection. Do not run mobile/responsive browser checks unless the user requests them.
+- Permission lifecycle is mandatory in both directions. Any new page must be registered in `config/permission-pages.php`, and any new dashboard card in `authorization.dashboard_cards` with its `requires` data permissions, before the page or card is added. Never add a page or card without a permission gate.
+- When removing a page, card, route, or feature, also remove its entries from `config/permission-pages.php`, `authorization.dashboard_cards`, `authorization.routes` (and the sidebar config) in the same change, then run `php artisan config:clear` and `php artisan permissions:sync`. Do not leave orphaned permission entries behind.
 
 # Creator ownership and delegation
 
@@ -40,3 +42,11 @@
 - In the role editor, show/count only permissions the actor can delegate; hide unrelated categories/pages. My permissions is a read-only view of the actor's own active/custom permissions, including held management permissions that cannot be delegated. Super Admin can see the complete catalog. Never use the global catalog total as an ordinary actor's assignment limit.
 - Student/Teacher/Staff account creation must stamp the creator and validate default role permissions against the creator's grants before creating the account. Never let an automatic default role bypass the delegation ceiling.
 - Backfill legacy creators only from explicit creation audit events. Do not infer ownership from later editors, arbitrary administrators or permission updates. Unknown creators remain visible to Super Admin only.
+
+# Page layout: modals and URL-driven tabs
+
+- Small create/edit forms must open in a modal, never navigate to a separate create page. Use the dual-mode Alpine modal pattern (`open`/`mode`/`id`/`form`, `openCreate()`, `openEdit(id, data)`, `:action` switching `store` vs `update/{id}`, hidden `_method`), the shared `x-modal` component, or the `data-record-form-dialog` attribute. Do not add new standalone `create.blade.php` pages for small forms.
+- Any page with multiple tabs must drive the active tab from the URL query string (e.g. `?tab=materials`), not from Alpine-only state. Render the active tab server-side with `@if($tab === '...')` and load only that tab's records in the controller; never eager-load every tab's dataset on one request.
+- Tab links are real anchors to `route('page.index', ['tab' => '...'])` with an active class based on the server `$tab`. Pagination and filters use `->withQueryString()` so the tab survives paging.
+- After a create/update/delete on a tabbed page, redirect back to the same tab. `back()` preserves the `?tab=` query from the referer; when a redirect target is built explicitly, include the current tab.
+- Keep counts in tab labels only for the active tab (the only one loaded); inactive tabs show the plain label.

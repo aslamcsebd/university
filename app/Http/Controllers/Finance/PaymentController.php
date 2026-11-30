@@ -10,6 +10,7 @@ use App\Models\Expense;
 use App\Models\IncomeCategory;
 use App\Models\ExpenseCategory;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class PaymentController extends Controller
 {
@@ -47,7 +48,12 @@ class PaymentController extends Controller
         $outstanding = $assignment->outstanding;
 
         if ($validated['amount'] > $outstanding) {
-            return back()->with('error', "Amount cannot exceed outstanding balance ({$outstanding}).")->withInput();
+            $message = "Amount cannot exceed outstanding balance ({$outstanding}).";
+            if ($request->expectsJson()) {
+                throw ValidationException::withMessages(['amount' => $message]);
+            }
+
+            return back()->with('error', $message)->withInput();
         }
 
         $payment = Payment::create([

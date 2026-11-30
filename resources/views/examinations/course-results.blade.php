@@ -24,11 +24,11 @@ $courses = [
     </div>
     <div class="grid grid-cols-2 gap-2 mb-4">
         @foreach([['Students',$c['students'],'text-gray-900'],['Passed',$c['passed'],'text-green-600'],['Failed',$c['failed'],'text-red-500'],['Avg',$c['avg'].'%','text-blue-600']] as $stat)
-        <x-stat-card :value="$stat[1]" :label="$stat[0]" :compact="true" :accent="$stat[2]" />
+        
         @endforeach
     </div>
     <div class="flex items-center gap-2">
-        <div class="flex-1 h-2 bg-gray-100 rounded-full overflow-hidden"><div class="h-full bg-blue-500 rounded-full" style="width:{{$passRate}}%"></div></div>
+        
         <span class="text-xs font-bold text-blue-600">{{$passRate}}% pass</span>
     </div>
 </div>
