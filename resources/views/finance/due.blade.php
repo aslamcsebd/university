@@ -2,8 +2,8 @@
     <x-slot name="title">Overdue Fees</x-slot>
     <div class="mb-6"><h1 class="text-2xl font-bold text-gray-900">Overdue Fees</h1><p class="text-sm text-gray-500 mt-1">Pending fees past their due date</p></div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Outstanding</th><th class="text-left px-5 py-3 font-medium text-gray-600">Due Date</th><th class="text-left px-5 py-3 font-medium text-gray-600">Days Overdue</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700"><tr><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Student</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Fee Type</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Amount</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Outstanding</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Due Date</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Days Overdue</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th><th class="row-action-heading text-right px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Actions</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($assignments as $a)
                 <tr class="hover:bg-gray-50">
@@ -24,6 +24,6 @@
                 @endforelse
             </tbody>
         </table>
-        @if($assignments->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $assignments->links() }}</div>@endif
+        @if($assignments->hasPages())<div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $assignments->links() }}</div>@endif
     </div>
 </x-app-layout>

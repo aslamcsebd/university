@@ -23,16 +23,16 @@ $students = [
         <button class="btn btn-primary w-full">Load Students</button>
         <div class="border-t border-gray-100 pt-3 flex flex-col gap-2">
             <div class="text-xs font-bold text-gray-700">Quick Actions</div>
-            <button class="btn btn-secondary btn-sm w-full">✅ Mark All Present</button>
-            <button class="btn btn-secondary btn-sm w-full">❌ Mark All Absent</button>
+            <button class="btn btn-secondary btn-sm w-full">Mark All Present</button>
+            <button class="btn btn-secondary btn-sm w-full">Mark All Absent</button>
         </div>
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div class="px-5 py-3 border-b border-gray-200 flex items-center justify-between">
-            <div class="font-semibold text-gray-900 text-sm">✅ Data Structures — Section A · {{date('M d, Y')}}</div>
+            <div class="font-semibold text-gray-900 text-sm">Data Structures — Section A · {{date('M d, Y')}}</div>
             <div class="flex gap-4 text-xs font-bold">
-                <span class="text-green-600">✅ Present: 4</span>
-                <span class="text-red-500">❌ Absent: 1</span>
+                <span class="text-green-600">Present: 4</span>
+                <span class="text-red-500">Absent: 1</span>
                 <span class="text-amber-500">⏰ Late: 1</span>
             </div>
         </div>
@@ -55,7 +55,7 @@ $students = [
         </div>
         <div class="px-5 py-3 border-t border-gray-100 flex justify-end gap-3">
             <button class="btn btn-secondary">Save Draft</button>
-            <button class="btn btn-primary">✅ Submit Attendance</button>
+            <button class="btn btn-primary">Submit Attendance</button>
         </div>
     </div>
 </div>

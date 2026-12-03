@@ -65,7 +65,7 @@
                     <label for="student-card-search" class="sr-only">Search students</label>
                     <input id="student-card-search" type="search" name="search" value="{{ $search }}" maxlength="255"
                            placeholder="Search by name or student ID" class="w-full max-w-sm rounded-lg border-gray-300 text-sm focus:ring-blue-500">
-                    <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Search</button>
+                    <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>Search</button>
                     @if($search !== '')
                         <a href="{{ route('admissions.id-cards') }}" class="rounded-lg border border-[var(--admin-border)] px-4 py-2 text-sm font-semibold hover:bg-[var(--admin-inset)]">Clear</a>
                     @endif
@@ -121,7 +121,7 @@
                     <p x-show="failed" role="alert" class="py-6 text-center text-sm">Could not load the card. Close the preview and try again.</p>
                     <div x-html="cardHtml"></div>
                 </div>
-                <footer class="flex justify-end gap-2 border-t border-[var(--admin-border)] px-4 py-3">
+                <footer class="flex justify-between gap-2 border-t border-[var(--admin-border)] px-4 py-4">
                     <button type="button" autofocus x-on:click="$refs.preview.close()"
                             class="rounded-lg border border-[var(--admin-border)] px-4 py-2 text-sm font-semibold hover:bg-[var(--admin-inset)]">Close</button>
                     <a x-show="cardHtml" x-bind:href="printUrl"

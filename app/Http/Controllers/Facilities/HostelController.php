@@ -22,18 +22,25 @@ class HostelController extends Controller
     public function index(Request $request)
     {
         $perPage = $this->adminRowsPerPage();
-        $hostels = Hostel::withCount('rooms')->with('campus:id,name')->latest()->orderByDesc('id')
-            ->paginate($perPage)->withQueryString();
-        $roomTypes = HostelRoomType::latest()->orderByDesc('id')
-            ->simplePaginate($perPage, ['id', 'name', 'capacity', 'status'], 'room_types_page')
-            ->withQueryString()->fragment('room-types');
+        $tab = $request->query('tab', 'hostels');
+        abort_unless(in_array($tab, ['hostels', 'room-types'], true), 404);
+
+        $hostels = $tab === 'hostels'
+            ? Hostel::withCount('rooms')->with('campus:id,name')->latest()->orderByDesc('id')->paginate($perPage)->withQueryString()
+            : collect();
+        $roomTypes = $tab === 'room-types'
+            ? HostelRoomType::latest()->orderByDesc('id')->paginate($perPage, ['id', 'name', 'capacity', 'status'], 'room_types_page')->withQueryString()
+            : collect();
 
         $actor = $request->user();
         $campuses = PermissionCatalog::canVisit($actor, 'hostel.store') || PermissionCatalog::canVisit($actor, 'hostel.update')
             ? Campus::where('is_active', true)->orderBy('name')->get(['id', 'name'])
             : collect();
+        $wardens = PermissionCatalog::canVisit($actor, 'hostel.store') || PermissionCatalog::canVisit($actor, 'hostel.update')
+            ? Staff::active()->orderBy('first_name')->get(['id', 'first_name', 'last_name'])
+            : collect();
 
-        return view('facilities.hostel', compact('hostels', 'campuses', 'roomTypes'));
+        return view('facilities.hostel', compact('hostels', 'campuses', 'roomTypes', 'wardens', 'tab'));
     }
 
     public function store(Request $request)

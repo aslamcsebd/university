@@ -29,7 +29,6 @@ return new class extends Migration
             $table->string('name');
             $table->string('short_name', 50)->nullable();
             $table->string('code', 20)->nullable();
-            $table->enum('type', ['academic', 'hr', 'admin'])->default('academic');
             $table->string('head_id')->nullable(); // FK to staff (added later)
             $table->text('description')->nullable();
             $table->boolean('is_active')->default(true);

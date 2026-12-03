@@ -5,7 +5,7 @@
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">Exam Types</h2></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Semester</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Exam Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Semester</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($examTypes as $et)
                     <tr class="hover:bg-gray-50">
@@ -31,12 +31,7 @@
             <form method="POST" action="{{ route('exam-types.store') }}" class="space-y-3">
                 @csrf
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Name <span class="text-red-500">*</span></label><input type="text" name="name" value="{{ old('name') }}" required placeholder="e.g. Midterm, Final, Quiz" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
-                <div><label class="block text-sm font-medium text-gray-700 mb-1">Semester</label>
-                    <select name="semester_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">All Semesters</option>
-                        @foreach($semesters as $s)<option value="{{ $s->id }}" {{ old('semester_id')==$s->id || $semester?->id==$s->id ? 'selected':'' }}>{{ $s->name }}</option>@endforeach
-                    </select>
-                </div>
+                <div><x-searchable-select id="semester_id" name="semester_id" label="Semester" :options="$semesters->map(fn($s)=>['id'=>$s->id,'name'=>$s->name])" :selected="old('semester_id', $semester?->id)" /></div>
                 <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Add Exam Type</button>
             </form>
         </div>

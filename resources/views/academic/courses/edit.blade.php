@@ -8,7 +8,7 @@
     </div>
     <div class="max-w-2xl">
         @access('courses.update')
-        <form method="POST" data-record-form action="{{ route('courses.update', $course) }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
+        <form method="POST" data-record-form data-modal-unique="{{ route('modal-uniqueness', ['form' => 'courses']) }}" data-modal-record="{{ $course->id }}" action="{{ route('courses.update', $course) }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
             @csrf @method('PUT')
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="sm:col-span-2">
@@ -17,8 +17,8 @@
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Course Code <span class="text-red-500">*</span></label>
-                    <input type="text" name="code" value="{{ old('code', $course->code) }}" required maxlength="50" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    @error('code')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                    <input type="text" name="code" data-modal-unique-field value="{{ old('code', $course->code) }}" required maxlength="50" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    @error('code')<p data-modal-server-error="code" class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                 </div>
                 <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Department <span class="text-red-500">*</span></label>
@@ -46,7 +46,7 @@
                 @access('courses.index')
                 <a data-record-form-cancel href="{{ route('courses.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
                 @endaccess
-                <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Update Course</button>
+                <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Update Course</button>
             </div>
         </form>
         @endaccess

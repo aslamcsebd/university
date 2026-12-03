@@ -76,25 +76,13 @@
                 </select>
             </div>
             <div class="min-w-36 flex-1">
-                <label for="admission-program" class="{{ $label }}">Program</label>
-                <select id="admission-program" name="program" class="{{ $field }}">
-                    <option value="">All programs</option>
-                    @foreach($programs as $program)
-                        <option value="{{ $program->id }}" @selected(request('program') === $program->id)>{{ $program->name }}</option>
-                    @endforeach
-                </select>
+                <x-filter-search name="program" placeholder="Search program..." :options="$programs->map(fn($p)=>['id'=>$p->id,'name'=>$p->name])" :selected="request('program')" />
             </div>
             <div class="min-w-36 flex-1">
-                <label for="admission-session" class="{{ $label }}">Session</label>
-                <select id="admission-session" name="session" class="{{ $field }}">
-                    <option value="">All sessions</option>
-                    @foreach($sessions as $session)
-                        <option value="{{ $session->id }}" @selected(request('session') === $session->id)>{{ $session->name }}</option>
-                    @endforeach
-                </select>
+                <x-filter-search name="session" placeholder="Search session..." :options="$sessions->map(fn($s)=>['id'=>$s->id,'name'=>$s->name])" :selected="request('session')" />
             </div>
             <div class="flex gap-2">
-                <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Filter</button>
+                <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>Search</button>
                 @if($hasFilters)
                     @access('admissions.index')
                         <a href="{{ route('admissions.index') }}" class="{{ $secondary }}">Clear</a>
@@ -179,13 +167,13 @@
                 <header class="dashboard-panel-header">
                     <h2 id="new-admission-heading">New Admission Application</h2>
                 </header>
-                <form method="POST" action="{{ route('admissions.store') }}">
+                <form x-modal-form="show" data-modal-reset method="POST" action="{{ route('admissions.store') }}">
                     @csrf
                     <div class="grid gap-4 px-5 py-4 sm:grid-cols-2">
                         <div class="sm:col-span-2">
                             <label for="applicant-name" class="{{ $label }}">Applicant Name</label>
-                            <input id="applicant-name" type="text" name="applicant_name" maxlength="255" value="{{ old('applicant_name') }}" required class="{{ $field }}">
-                            <x-input-error :messages="$errors->get('applicant_name')" class="mt-1 dark:text-red-300" />
+                            <input id="applicant-name" type="text" name="applicant_name" maxlength="255" data-modal-default="" value="{{ old('applicant_name') }}" required class="{{ $field }}">
+                            <x-input-error :messages="$errors->get('applicant_name')" data-modal-server-error="applicant_name" class="mt-1 dark:text-red-300" />
                         </div>
 
                         @foreach([
@@ -197,7 +185,7 @@
                                 <label for="applicant-{{ $name }}" class="{{ $label }}">{{ $caption }}</label>
                                 <input id="applicant-{{ $name }}" type="{{ $type }}" name="{{ $name }}" value="{{ old($name) }}"
                                        @required($required) @if($name === 'phone') maxlength="30" @endif class="{{ $field }}">
-                                <x-input-error :messages="$errors->get($name)" class="mt-1 dark:text-red-300" />
+                                <x-input-error :messages="$errors->get($name)" :data-modal-server-error="$name" class="mt-1 dark:text-red-300" />
                             </div>
                         @endforeach
 
@@ -209,7 +197,7 @@
                                     <option value="{{ $program->id }}" @selected(old('program_id') === $program->id)>{{ $program->name }} ({{ $program->level }})</option>
                                 @endforeach
                             </select>
-                            <x-input-error :messages="$errors->get('program_id')" class="mt-1 dark:text-red-300" />
+                            <x-input-error :messages="$errors->get('program_id')" data-modal-server-error="program_id" class="mt-1 dark:text-red-300" />
                         </div>
                         <div>
                             <label for="applicant-session" class="{{ $label }}">Academic Session</label>
@@ -219,18 +207,18 @@
                                     <option value="{{ $session->id }}" @selected(old('academic_session_id') === $session->id)>{{ $session->name }}</option>
                                 @endforeach
                             </select>
-                            <x-input-error :messages="$errors->get('academic_session_id')" class="mt-1 dark:text-red-300" />
+                            <x-input-error :messages="$errors->get('academic_session_id')" data-modal-server-error="academic_session_id" class="mt-1 dark:text-red-300" />
                         </div>
 
                         @foreach(['address' => 'Address', 'remarks' => 'Remarks'] as $name => $caption)
                             <div class="sm:col-span-2">
                                 <label for="applicant-{{ $name }}" class="{{ $label }}">{{ $caption }}</label>
-                                <textarea id="applicant-{{ $name }}" name="{{ $name }}" rows="2" class="{{ $field }}">{{ old($name) }}</textarea>
-                                <x-input-error :messages="$errors->get($name)" class="mt-1 dark:text-red-300" />
+                                <textarea id="applicant-{{ $name }}" name="{{ $name }}" rows="2" class="{{ $field }}" data-modal-default="">{{ old($name) }}</textarea>
+                                <x-input-error :messages="$errors->get($name)" :data-modal-server-error="$name" class="mt-1 dark:text-red-300" />
                             </div>
                         @endforeach
                     </div>
-                    <footer class="flex justify-end gap-2 border-t border-[var(--admin-border)] px-5 py-4">
+                    <footer data-modal-actions class="flex justify-end gap-2 border-t border-[var(--admin-border)] px-5 py-4">
                         <button type="button" x-on:click="$dispatch('close-modal', 'create-admission')" class="{{ $secondary }}">Cancel</button>
                         <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Submit Application</button>
                     </footer>

@@ -39,14 +39,14 @@
             <div class="px-4 py-3 border-b border-gray-100">
                 <p class="font-semibold text-gray-900 text-sm">Recently Issued</p>
             </div>
-            <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200">
+            <table class="w-full text-[15px]">
+                <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                     <tr>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Book</th>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Member</th>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Issue Date</th>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Due Date</th>
-                        <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Book</th>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Member</th>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Issue Date</th>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Due Date</th>
+                        <th class="px-4 py-3 text-center text-base font-bold text-blue-900 dark:text-blue-200">Status</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">

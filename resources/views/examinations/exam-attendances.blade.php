@@ -24,7 +24,7 @@ $rows = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Roll No</th><th>Name</th><th>Seat</th><th>Status</th><th>Time In</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>Roll No</th><th>Student</th><th>Seat</th><th>Status</th><th>Time In</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($rows as $r)
         <tr>

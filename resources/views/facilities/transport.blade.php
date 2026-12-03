@@ -57,16 +57,16 @@
             <div class="absolute inset-0 bg-black/40" @click="modal = null"></div>
             <div class="relative w-full max-w-lg rounded-xl bg-white shadow-xl">
                 <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-                    <h2 class="text-base font-semibold text-gray-900">Add Vehicle</h2>
+                    <h2 class="text-lg font-semibold text-gray-900">Add Vehicle</h2>
                     <button type="button" @click="modal = null" class="text-gray-400 hover:text-gray-600">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
-                <form method="POST" action="{{ route('transport.vehicles.store') }}" class="space-y-3 px-6 py-4">
+                <form x-modal-form="modal === 'vehicle'" data-modal-reset data-modal-unique="{{ route('modal-uniqueness', ['form' => 'vehicles']) }}" method="POST" action="{{ route('transport.vehicles.store') }}" class="space-y-3 px-6 py-4">
                     @csrf
                     <input type="hidden" name="form_key" value="add-vehicle">
                     @include('facilities.transport-vehicle-fields', ['submitted' => false])
-                    <div class="flex justify-end gap-2 border-t border-gray-100 pt-3">
+                    <div data-modal-actions class="flex justify-end gap-2 border-t border-gray-100 pt-3">
                         <button type="button" @click="modal = null" class="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
                         <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Add Vehicle</button>
                     </div>
@@ -166,16 +166,16 @@
             <div class="absolute inset-0 bg-black/40" @click="modal = null"></div>
             <div class="relative w-full max-w-lg rounded-xl bg-white shadow-xl">
                 <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-                    <h2 class="text-base font-semibold text-gray-900">Add Route</h2>
+                    <h2 class="text-lg font-semibold text-gray-900">Add Route</h2>
                     <button type="button" @click="modal = null" class="text-gray-400 hover:text-gray-600">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
-                <form method="POST" action="{{ route('transport.routes.store') }}" class="space-y-3 px-6 py-4">
+                <form x-modal-form="modal === 'route'" data-modal-reset method="POST" action="{{ route('transport.routes.store') }}" class="space-y-3 px-6 py-4">
                     @csrf
                     <input type="hidden" name="form_key" value="add-route">
                     @include('facilities.transport-route-fields', ['vehicles' => $vehicleOptions, 'submitted' => false])
-                    <div class="flex justify-end gap-2 border-t border-gray-100 pt-3">
+                    <div data-modal-actions class="flex justify-end gap-2 border-t border-gray-100 pt-3">
                         <button type="button" @click="modal = null" class="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
                         <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Add Route</button>
                     </div>

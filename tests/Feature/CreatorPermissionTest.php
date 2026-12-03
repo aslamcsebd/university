@@ -175,16 +175,18 @@ class CreatorPermissionTest extends TestCase
         $this->get('/roles/'.$legacyRole->id.'/edit')->assertOk();
     }
 
-    public function test_dashboard_user_and_role_records_and_counts_use_creator_scope(): void
+    public function test_dashboard_user_and_role_counts_use_creator_scope(): void
     {
-        $actor = $this->manager(['view.users', 'view.roles', 'view.students', 'view.dashboard-recent-users', 'view.dashboard-system-info']);
+        $actor = $this->manager(['view.users', 'view.roles']);
         $other = $this->manager([]);
         $role = $this->roleFor($actor, ['view.students']);
         $own = $this->userFor($actor, $role);
         $foreignRole = $this->roleFor($other);
         $foreign = $this->userFor($other, $foreignRole);
-        $this->actingAs($actor)->get('/dashboard')->assertOk()->assertSee($own->email)->assertDontSee($foreign->email)
-            ->assertViewHas('userCount', 1)->assertViewHas('roleCount', 1);
+        $this->actingAs($actor)->get('/dashboard')->assertOk()
+            ->assertDontSee($own->email)->assertDontSee($foreign->email)
+            ->assertDontSee('Recent Users')->assertDontSee('System Info')
+            ->assertViewHas('groups', fn ($groups) => array_column($groups['Administration'], 'value', 'key') === ['users' => 1, 'roles' => 1]);
     }
 
     public function test_legacy_creator_backfill_uses_creation_events_not_edit_events(): void

@@ -13,13 +13,35 @@ class FacultyController extends Controller
         $query = Faculty::withCount(['departments', 'programs'])->latest()->orderByDesc('id');
         if ($request->filled('search')) { $query->where('name', 'like', '%'.$request->search.'%'); }
         $faculties = $query->paginate($this->adminRowsPerPage())->withQueryString();
-        return view('academic.faculties.index', compact('faculties'));
+        $allFaculties = Faculty::orderBy('name')->get(['id', 'name']);
+        return view('academic.faculties.index', compact('faculties', 'allFaculties'));
+    }
+
+    public function check(Request $request)
+    {
+        $id = $request->query('id');
+        $exists = function (string $field, string $value) use ($id) {
+            if ($value === '') { return false; }
+            return Faculty::where($field, $value)
+                ->when($id, fn ($query) => $query->where('id', '!=', $id))
+                ->exists();
+        };
+
+        return response()->json([
+            'name' => $exists('name', trim((string) $request->query('name'))),
+            'short_name' => $exists('short_name', trim((string) $request->query('short_name'))),
+            'code' => $exists('code', trim((string) $request->query('code'))),
+        ]);
     }
 
     public function create() { return view('academic.faculties.create'); }
 
     public function store(Request $request)
     {
+        $shortName = $request->input('short_name');
+        if (! $request->filled('code') && is_string($shortName) && $shortName !== '') {
+            $request->merge(['code' => strtoupper($shortName)]);
+        }
         $validated = $request->validate([
             'name'        => 'required|string|max:255|unique:faculties,name',
             'short_name'  => 'required|string|max:10|unique:faculties,short_name',
@@ -28,9 +50,6 @@ class FacultyController extends Controller
             'is_active'   => 'boolean',
         ]);
         $validated['is_active'] = $request->boolean('is_active', true);
-        if (empty($validated['code']) && $validated['short_name']) {
-            $validated['code'] = strtoupper($validated['short_name']);
-        }
         Faculty::create($validated);
         return redirect()->route('faculties.index')->with('success', 'Faculty created successfully.');
     }

@@ -7,9 +7,13 @@ use App\Models\Book;
 use App\Models\BookCategory;
 use App\Models\BookIssue;
 use App\Models\LibraryMember;
-use App\Models\Student;
 use App\Models\Staff;
+use App\Models\Student;
+use App\Support\PermissionCatalog;
+use App\Support\PersonOptions;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class LibraryController extends Controller
 {
@@ -61,28 +65,60 @@ class LibraryController extends Controller
     // Members
     public function membersIndex(Request $request)
     {
-        $members = LibraryMember::latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
-        $students = Student::active()->orderBy('first_name')->get();
-        $staff    = Staff::where('is_active', true)->orderBy('first_name')->get();
-        return view('library.members', compact('members', 'students', 'staff'));
+        if ($request->has('person_options')) {
+            $type = $request->validate(['person_options' => 'required|in:student,staff'])['person_options'];
+            return PersonOptions::search($request, $this->memberCandidates($type), 'library.members.store');
+        }
+
+        $search = $request->query('search');
+        $search = is_string($search) ? trim($search) : '';
+        $type = $request->query('type');
+        $type = in_array($type, ['student', 'staff', 'outsider'], true) ? $type : '';
+        $members = LibraryMember::query()
+            ->when($search !== '', fn (Builder $query) => $query->whereLike('member_no', $search.'%'))
+            ->when($type !== '', fn (Builder $query) => $query->where('person_type', $type))
+            ->latest()->orderByDesc('id')
+            ->paginate($this->adminRowsPerPage(), ['id', 'member_no', 'person_type', 'valid_until', 'max_books', 'is_active', 'status'])
+            ->withQueryString();
+
+        $formType = $request->old('person_type') === 'staff' ? 'staff' : 'student';
+        $person = $request->old('person_id');
+        $options = [];
+        if (PermissionCatalog::canVisit($request->user(), 'library.members.store') && is_string($person) && $person !== '') {
+            $options = PersonOptions::initial($this->memberCandidates($formType)->whereKey($person))->all();
+        }
+        $selectedPerson = $options[0]['id'] ?? null;
+
+        return view('library.members', compact('members', 'search', 'type', 'formType', 'options', 'selectedPerson'));
     }
 
     public function storeMember(Request $request)
     {
-        $request->validate([
-            'person_id'   => 'required|string',
+        $data = $request->validateWithBag('libraryMember', [
+            'person_id'   => 'required|uuid',
             'person_type' => 'required|in:student,staff',
             'valid_until' => 'nullable|date|after:today',
             'max_books'   => 'nullable|integer|min:1|max:10',
         ]);
+
+        if (! $this->memberCandidates($data['person_type'])->whereKey($data['person_id'])->exists()) {
+            throw ValidationException::withMessages(['person_id' => 'Choose an active person of the selected type.'])
+                ->errorBag('libraryMember');
+        }
+
         LibraryMember::create([
-            'person_id'   => $request->person_id,
-            'person_type' => $request->person_type,
-            'member_no'   => LibraryMember::generateMemberNo($request->person_type),
-            'valid_until' => $request->valid_until,
-            'max_books'   => $request->max_books ?? 3,
+            'person_id'   => $data['person_id'],
+            'person_type' => $data['person_type'],
+            'member_no'   => LibraryMember::generateMemberNo($data['person_type']),
+            'valid_until' => $data['valid_until'] ?? null,
+            'max_books'   => $data['max_books'] ?? 3,
         ]);
         return back()->with('success', 'Library member added.');
+    }
+
+    private function memberCandidates(string $type): Builder
+    {
+        return $type === 'staff' ? Staff::active() : Student::active();
     }
 
     // Issue & Return

@@ -40,14 +40,14 @@
             <div class="px-4 py-3 border-b border-gray-100">
                 <p class="font-semibold text-gray-900 text-sm">Recent Issues</p>
             </div>
-            <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200">
+            <table class="w-full text-[15px]">
+                <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                     <tr>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Item</th>
-                        <th class="px-4 py-3 text-center font-medium text-gray-600">Qty</th>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Purpose</th>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Issued At</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Item</th>
+                        <th class="px-4 py-3 text-center text-base font-bold text-blue-900 dark:text-blue-200">Qty</th>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Purpose</th>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Issued At</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th></tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($recent as $issue)

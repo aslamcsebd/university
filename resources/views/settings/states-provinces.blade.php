@@ -16,7 +16,7 @@ $states = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Name</th><th>Code</th><th>Country</th><th>Districts</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>State / Province</th><th>Code</th><th>Country</th><th>Districts</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($states as $s)
         <tr>

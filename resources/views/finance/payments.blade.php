@@ -8,8 +8,8 @@
         </a>
         @endaccess
     </div>
-    <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
-        <form method="GET" class="flex flex-wrap gap-3">
+    <div class="bg-white rounded-xl border border-gray-200 p-3 mb-4">
+        <form method="GET" class="flex gap-3">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Search student..." class="flex-1 min-w-48 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             <select name="method" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="">All Methods</option>
@@ -18,12 +18,12 @@
                 <option value="online" {{ request('method')=='online'?'selected':'' }}>Online</option>
                 <option value="cheque" {{ request('method')=='cheque'?'selected':'' }}>Cheque</option>
             </select>
-            <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-lg text-sm">Filter</button>
+            <x-search-button />
         </form>
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Receipt</th><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Method</th><th class="text-left px-5 py-3 font-medium text-gray-600">Date</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700"><tr><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Receipt</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Student</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Fee Type</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Amount</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Method</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Date</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($payments as $p)
                 <tr class="hover:bg-gray-50">
@@ -39,6 +39,6 @@
                 @endforelse
             </tbody>
         </table>
-        @if($payments->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $payments->links() }}</div>@endif
+        @if($payments->hasPages())<div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $payments->links() }}</div>@endif
     </div>
 </x-app-layout>

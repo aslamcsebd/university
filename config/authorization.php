@@ -2,7 +2,7 @@
 
 // Explicit module/action catalog. Unknown routes are denied.
 $authorization = [
-    'personal_routes' => ['dashboard', 'profile.edit', 'profile.update', 'profile.destroy', 'notifications.index', 'theme.save'],
+    'personal_routes' => ['dashboard', 'manual', 'profile.edit', 'profile.update', 'profile.destroy', 'notifications.index', 'theme.save'],
     'categories' => [
         'dashboard' => 'Dashboard',
         'academic' => 'Academic',
@@ -103,8 +103,6 @@ $authorization = [
         'frontweb-news' => ['label' => 'News', 'group' => 'Front Website', 'icon' => 'document-text', 'tone' => 'cyan', 'requires' => ['view.frontweb-news']],
         'frontweb-sliders' => ['label' => 'Sliders', 'group' => 'Front Website', 'icon' => 'collection', 'tone' => 'pink', 'requires' => ['view.frontweb-sliders']],
         'audit' => ['label' => 'Audit Logs', 'group' => 'Administration', 'icon' => 'clipboard-list', 'tone' => 'gray', 'requires' => ['view.audit']],
-        'recent-users' => ['label' => 'Recent users', 'requires' => ['view.users']],
-        'system-info' => ['label' => 'System information', 'requires' => []],
     ],
     'permissions' => [
         'apply.scholarships' => [
@@ -721,6 +719,7 @@ $authorization = [
         'courses.subjects.store' => ['create.academic'],
         'courses.update' => ['edit.academic'],
         'dashboard' => [],
+        'manual' => [],
         'departments.create' => ['create.academic'],
         'departments.destroy' => ['delete.academic'],
         'departments.edit' => ['edit.academic'],
@@ -752,6 +751,9 @@ $authorization = [
         'exam-types.destroy' => ['delete.exams'],
         'exam-types.index' => ['view.exams'],
         'exam-types.store' => ['create.exams'],
+        // The controller checks the mapped store or update permission and record scope.
+        'modal-uniqueness' => [],
+        'faculties.check' => ['view.academic'],
         'faculties.create' => ['create.academic'],
         'faculties.destroy' => ['delete.academic'],
         'faculties.edit' => ['edit.academic'],

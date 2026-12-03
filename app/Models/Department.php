@@ -12,7 +12,7 @@ class Department extends ApplicationModel
 
     protected $fillable = [
         'faculty_id', 'name', 'short_name', 'code',
-        'type', 'head_id', 'description', 'is_active',
+        'head_id', 'description', 'is_active',
     ];
 
     protected function casts(): array { return ['is_active' => 'boolean']; }
@@ -23,7 +23,4 @@ class Department extends ApplicationModel
     public function faculty()     { return $this->belongsTo(Faculty::class); }
     public function programs()    { return $this->hasMany(Program::class); }
     public function courses()     { return $this->hasMany(Course::class); }
-
-    public function scopeAcademic($q) { return $q->where('type', 'academic'); }
-    public function scopeHr($q)       { return $q->where('type', 'hr'); }
 }

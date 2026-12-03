@@ -16,7 +16,8 @@ class CampusController extends Controller
             $query->where('name', 'like', '%'.$request->search.'%');
         }
         $campuses = $query->paginate($this->adminRowsPerPage())->withQueryString();
-        return view('academic.campuses.index', compact('campuses'));
+        $allCampuses = Campus::orderBy('name')->get(['id', 'name']);
+        return view('academic.campuses.index', compact('campuses', 'allCampuses'));
     }
 
     public function create()

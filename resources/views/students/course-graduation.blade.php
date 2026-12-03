@@ -21,7 +21,7 @@ $students = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th><input type="checkbox"></th><th>ID</th><th>Name</th><th>Course</th><th>Batch</th><th>CGPA</th><th>Credits</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th><input type="checkbox"></th><th>ID</th><th>Student</th><th>Course</th><th>Batch</th><th>CGPA</th><th>Credits</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($students as $s)
         <tr>

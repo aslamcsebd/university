@@ -16,7 +16,7 @@
 
     <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
         @access('profile.destroy')
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
+        <form x-modal-form="show" data-modal-reset method="post" action="{{ route('profile.destroy') }}" class="p-6">
             @csrf
             @method('delete')
 
@@ -35,14 +35,15 @@
                     id="password"
                     name="password"
                     type="password"
+                    required
                     class="mt-1 block w-3/4"
                     placeholder="{{ __('Password') }}"
                 />
 
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
+                <x-input-error :messages="$errors->userDeletion->get('password')" data-modal-server-error="password" class="mt-2" />
             </div>
 
-            <div class="mt-6 flex justify-end">
+            <div data-modal-actions class="mt-6 border-t border-gray-200">
                 <x-secondary-button x-on:click="$dispatch('close')">
                     {{ __('Cancel') }}
                 </x-secondary-button>

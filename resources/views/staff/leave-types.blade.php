@@ -14,8 +14,8 @@
         <tr>
             <td><span class="px-2.5 py-0.5 rounded-full text-xs font-bold {{$t[6]}} {{$t[5]}}">{{$t[1]}}</span></td>
             <td class="text-center font-bold">{{$t[2]}}</td>
-            <td class="text-center"><span class="text-base">{{$t[3]?'✅':'❌'}}</span></td>
-            <td class="text-center"><span class="text-base">{{$t[4]?'✅':'❌'}}</span></td>
+            <td class="text-center"><span class="text-base">{{$t[3]?'Yes':'No'}}</span></td>
+            <td class="text-center"><span class="text-base">{{$t[4]?'Yes':'No'}}</span></td>
             <td class="row-action-cell flex gap-2">
                 <x-row-action icon="edit" label="Edit" href="#" />
                 <x-row-action icon="delete" label="Delete" href="#" />

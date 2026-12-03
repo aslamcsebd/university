@@ -3,8 +3,8 @@
     <div class="mb-6"><h1 class="text-2xl font-bold text-gray-900">Income Records</h1></div>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
-            <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Date</th><th class="text-left px-5 py-3 font-medium text-gray-600">Title</th><th class="text-left px-5 py-3 font-medium text-gray-600">Category</th><th class="text-right px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
+            <table class="w-full text-[15px]">
+                <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700"><tr><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Date</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Title</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Category</th><th class="text-right px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Amount</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($incomes as $income)
                     <tr class="hover:bg-gray-50"><td class="px-5 py-2 text-gray-500">{{ $income->date->format('d M Y') }}</td><td class="px-5 py-2 font-medium text-gray-900">{{ $income->title }}</td><td class="px-5 py-2 text-gray-500">{{ $income->category?->name }}</td><td class="px-5 py-2 text-right font-semibold text-green-700">{{ number_format($income->amount,2) }}</td><td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$income" /></td></tr>

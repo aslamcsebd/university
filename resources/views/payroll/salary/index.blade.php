@@ -1,23 +1,23 @@
 <x-app-layout>
     <x-slot name="title">Salary Structures</x-slot>
     <div class="mb-6"><h1 class="text-2xl font-bold text-gray-900">Salary Structures</h1><p class="text-sm text-gray-500 mt-1">Configure salary for each staff member</p></div>
-    <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
+    <div class="bg-white rounded-xl border border-gray-200 p-3 mb-4">
         <form method="GET" class="flex gap-3">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Search staff..." class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-lg text-sm">Search</button>
+            <x-search-button />
         </form>
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200">
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                 <tr>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Staff</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Department</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Designation</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Basic Salary</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Gross</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Effective From</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading px-5 py-3 font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Staff</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Department</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Designation</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Basic Salary</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Gross</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Effective From</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th><th class="row-action-heading px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -44,6 +44,6 @@
                 @endforelse
             </tbody>
         </table>
-        @if($staff->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $staff->links() }}</div>@endif
+        @if($staff->hasPages())<div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $staff->links() }}</div>@endif
     </div>
 </x-app-layout>

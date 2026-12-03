@@ -14,36 +14,28 @@
     </div>
 
 
-    <form method="GET" class="flex gap-3 mb-4">
+    <div class="bg-white rounded-xl border border-gray-200 p-3 mb-4">
+    <form method="GET" class="flex gap-3">
         <input type="text" name="search" value="{{ request('search') }}" placeholder="Search name or code..."
                class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-        <select name="category" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="">All Categories</option>
-            @foreach($categories as $cat)
-                <option value="{{ $cat->id }}" {{ request('category') == $cat->id ? 'selected' : '' }}>{{ $cat->name }}</option>
-            @endforeach
-        </select>
-        <select name="store" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <option value="">All Stores</option>
-            @foreach($stores as $store)
-                <option value="{{ $store->id }}" {{ request('store') == $store->id ? 'selected' : '' }}>{{ $store->name }}</option>
-            @endforeach
-        </select>
-        <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-lg text-sm">Filter</button>
+        <x-filter-search name="category" placeholder="Search category..." :options="$categories->map(fn($c)=>['id'=>$c->id,'name'=>$c->name])" :selected="request('category')" />
+        <x-filter-search name="store" placeholder="Search store..." :options="$stores->map(fn($s)=>['id'=>$s->id,'name'=>$s->name])" :selected="request('store')" />
+        <x-search-button />
     </form>
+    </div>
 
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200">
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                 <tr>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Name</th>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Code</th>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Category</th>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Store</th>
-                    <th class="px-4 py-3 text-center font-medium text-gray-600">Qty</th>
-                    <th class="px-4 py-3 text-center font-medium text-gray-600">Unit</th>
-                    <th class="px-4 py-3 text-center font-medium text-gray-600">Type</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Item</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Code</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Category</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Store</th>
+                    <th class="px-4 py-3 text-center text-base font-bold text-blue-900 dark:text-blue-200">Qty</th>
+                    <th class="px-4 py-3 text-center text-base font-bold text-blue-900 dark:text-blue-200">Unit</th>
+                    <th class="px-4 py-3 text-center text-base font-bold text-blue-900 dark:text-blue-200">Type</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th><th class="row-action-heading px-4 py-3 text-right text-base font-bold text-blue-900 dark:text-blue-200">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">

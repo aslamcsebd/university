@@ -7,7 +7,7 @@
         openCreate() { this.mode = 'create'; this.id = null; this.form = { name: '', short_name: '', code: '', description: '' }; this.open = true; },
         openEdit(id, data) { this.mode = 'edit'; this.id = id; this.form = Object.assign({ name: '', short_name: '', code: '', description: '' }, data); this.open = true; }
     }">
-    <div class="flex items-center justify-between mb-6">
+    <div class="flex items-center justify-between mb-4">
         <div>
             <h1 class="text-2xl font-bold text-gray-900">Faculties</h1>
             <p class="text-sm text-gray-500 mt-1">Manage university faculties</p>
@@ -20,11 +20,9 @@
         @endaccess
     </div>
 
-    <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
+    <div class="bg-white rounded-xl border border-gray-200 p-3 mb-4">
         <form method="GET" class="flex gap-3">
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Search faculties..."
-                   class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-            <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-lg text-sm">Search</button>
+            <x-filter-search name="search" value="label" placeholder="Search faculties..." :options="$allFaculties->map(fn($f)=>['id'=>$f->id,'name'=>$f->name])" :selected="request('search')" />
             @if(request('search'))@access('faculties.index')
 <a href="{{ route('faculties.index') }}" class="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Clear</a>
         @endaccess
@@ -33,16 +31,16 @@
     </div>
 
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200">
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                 <tr>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Name</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Short Name</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Code</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Departments</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Programs</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
-                    <th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Faculty</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Short Name</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Code</th>
+                    <th scope="col" class="text-center px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Departments</th>
+                    <th scope="col" class="text-center px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Programs</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Status</th>
+                    <th class="row-action-heading text-right px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -51,8 +49,24 @@
                     <td class="px-5 py-3 font-medium text-gray-900">{{ $faculty->name }}</td>
                     <td class="px-5 py-3 text-gray-600">{{ $faculty->short_name }}</td>
                     <td class="px-5 py-3 text-gray-500">{{ $faculty->code ?? '—' }}</td>
-                    <td class="px-5 py-3 text-gray-700">{{ $faculty->departments_count }}</td>
-                    <td class="px-5 py-3 text-gray-700">{{ $faculty->programs_count }}</td>
+                    <td class="px-5 py-3 text-center text-gray-700">
+                        @access('departments.index')
+                            <a href="{{ route('departments.index', ['faculty' => $faculty->id]) }}"
+                               aria-label="View departments for {{ $faculty->name }} ({{ $faculty->departments_count }})"
+                               class="font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-300">{{ $faculty->departments_count }}</a>
+                        @else
+                            {{ $faculty->departments_count }}
+                        @endaccess
+                    </td>
+                    <td class="px-5 py-3 text-center text-gray-700">
+                        @access('programs.index')
+                            <a href="{{ route('programs.index', ['faculty' => $faculty->id]) }}"
+                               aria-label="View programs for {{ $faculty->name }} ({{ $faculty->programs_count }})"
+                               class="font-semibold text-blue-600 hover:text-blue-800 dark:text-blue-300">{{ $faculty->programs_count }}</a>
+                        @else
+                            {{ $faculty->programs_count }}
+                        @endaccess
+                    </td>
                     <td class="px-5 py-3"><x-record-status-switch :record="$faculty" /></td>
                     <td class="row-action-cell px-5 py-3 text-right">
                         <div class="row-actions">
@@ -78,65 +92,64 @@
                 @endforelse
             </tbody>
         </table>
-        @if($faculties->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $faculties->links() }}</div>@endif
+        @if($faculties->hasPages())<div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $faculties->links() }}</div>@endif
     </div>
 
     {{-- Create / Edit Faculty Modal --}}
-    @access('faculties.create')
-    <div :class="open ? '' : 'hidden'" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+    @if(\App\Support\PermissionCatalog::canVisit(auth()->user(), 'faculties.store') || \App\Support\PermissionCatalog::canVisit(auth()->user(), 'faculties.update'))
+    <div x-cloak :class="open ? '' : 'hidden'" class="fixed inset-0 z-50 flex items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/40" @click="open = false"></div>
-        <div class="relative bg-white rounded-xl shadow-xl w-full max-w-lg">
-            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-                <h2 class="text-base font-semibold text-gray-900" x-text="mode === 'edit' ? 'Edit Faculty' : 'Add Faculty'"></h2>
+        <div :key="modalKey" data-modal-panel class="relative bg-white rounded-xl shadow-xl w-full max-w-lg">
+            <div class="flex items-center justify-between px-6 py-4">
+                <h2 class="text-lg font-semibold text-gray-900" x-text="mode === 'edit' ? 'Edit Faculty' : 'Add Faculty'"></h2>
                 <button type="button" @click="open = false" class="text-gray-400 hover:text-gray-600">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
-            @access('faculties.update')
-            <form :action="mode === 'edit' ? '{{ url('/faculties') }}/' + id : '{{ route('faculties.store') }}'" method="POST">
+            <hr class="border-gray-200">
+
+            <form x-modal-form="open" data-modal-unique="{{ route('modal-uniqueness', ['form' => 'faculties']) }}" :data-modal-record="id" :action="mode === 'edit' ? '{{ url('/faculties') }}/' + id : '{{ route('faculties.store') }}'" method="POST">
                 @csrf
                 <input type="hidden" name="_method" :value="mode === 'edit' ? 'PUT' : 'POST'">
                 <div class="px-6 py-4 space-y-4">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="sm:col-span-2">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Faculty Name <span class="text-red-500">*</span></label>
-                            <input type="text" name="name" x-model="form.name" required
-                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-400 @enderror">
-                            @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            <input type="text" name="name" data-modal-unique-field maxlength="255" x-model="form.name" autocomplete="off" required
+                                   class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            @error('name')<p data-modal-server-error="name" class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Short Name <span class="text-red-500">*</span></label>
-                            <input type="text" name="short_name" x-model="form.short_name" required maxlength="10"
-                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('short_name') border-red-400 @enderror">
+                            <input type="text" name="short_name" data-modal-unique-field x-model="form.short_name" autocomplete="off" required maxlength="10"
+                                   class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <p class="text-xs text-gray-400 mt-1">Max 10 characters (e.g. FCS, FBE)</p>
-                            @error('short_name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                            @error('short_name')<p data-modal-server-error="short_name" class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 mb-1">Code</label>
-                            <input type="text" name="code" x-model="form.code" maxlength="20"
-                                   class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <input type="text" name="code" data-modal-unique-field x-model="form.code" autocomplete="off" maxlength="20"
+                                   class="w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <p class="text-xs text-gray-400 mt-1">Auto-generated if left blank</p>
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                            <textarea name="description" x-model="form.description" rows="3"
+                            <textarea name="description" x-model="form.description" rows="2"
                                       class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
                         </div>
                     </div>
                 </div>
-                <div class="flex justify-between gap-3 px-6 py-4 border-t border-gray-100">
+                <div data-modal-actions class="flex justify-between gap-3 px-6 py-4 border-t border-gray-200">
                     <button type="button" @click="open = false"
                             class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
-                    <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
-                        <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-5 py-2 text-white rounded-lg text-sm font-medium">
                         <span x-text="mode === 'edit' ? 'Update Faculty' : 'Create Faculty'"></span>
                     </button>
                 </div>
             </form>
-            @endaccess
         </div>
     </div>
-    @endaccess
+    @endif
     </div>
 
 </x-app-layout>

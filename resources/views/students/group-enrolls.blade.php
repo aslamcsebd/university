@@ -24,10 +24,10 @@ $students = [
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <div class="px-5 py-3.5 border-b border-gray-100 flex items-center justify-between">
         <div class="text-sm font-bold text-slate-800">5 students found</div>
-        <button class="btn btn-primary btn-sm">✅ Enroll All Selected</button>
+        <button class="btn btn-primary btn-sm">Enroll All Selected</button>
     </div>
     <table>
-        <thead><tr><th><input type="checkbox"></th><th>ID</th><th>Name</th><th>Email</th><th>Status</th></tr></thead>
+        <thead><tr><th><input type="checkbox"></th><th>ID</th><th>Student</th><th>Email</th><th>Status</th></tr></thead>
         <tbody>
         @foreach($students as $s)
         <tr>

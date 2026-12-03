@@ -13,7 +13,7 @@ $records = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Total Leaves</th><th>Used</th><th>Remaining</th><th>This Month</th></tr></thead>
+        <thead><tr><th>ID</th><th>Staff Member</th><th>Department</th><th>Total Leaves</th><th>Used</th><th>Remaining</th><th>This Month</th></tr></thead>
         <tbody>
         @foreach($records as $r)
         <tr>

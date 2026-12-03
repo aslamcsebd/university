@@ -5,7 +5,7 @@
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">All Shifts</h2></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Start</th><th class="text-left px-5 py-2 font-medium text-gray-600">End</th><th class="text-left px-5 py-2 font-medium text-gray-600">Grace</th><th class="text-left px-5 py-2 font-medium text-gray-600">Staff</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Work Shift</th><th class="text-left px-5 py-2 font-medium text-gray-600">Start</th><th class="text-left px-5 py-2 font-medium text-gray-600">End</th><th class="text-left px-5 py-2 font-medium text-gray-600">Grace</th><th class="text-left px-5 py-2 font-medium text-gray-600">Staff</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($shifts as $shift)
                     <tr class="hover:bg-gray-50">

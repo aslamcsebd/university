@@ -15,7 +15,7 @@ $testimonials = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Name</th><th>Role</th><th>Rating</th><th>Quote</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>Author</th><th>Role</th><th>Rating</th><th>Quote</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($testimonials as $t)
         <tr>

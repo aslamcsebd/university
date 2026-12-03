@@ -13,7 +13,7 @@ $marksheets = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Student ID</th><th>Name</th><th>Course</th><th>Semester</th><th>GPA</th><th>Grade</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>Student ID</th><th>Student</th><th>Course</th><th>Semester</th><th>GPA</th><th>Grade</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($marksheets as $m)
         <tr>

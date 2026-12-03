@@ -21,7 +21,7 @@ $students = [
         <select class="form-select" style="width:160px;"><option>All Courses</option></select>
     </div>
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Semester</th><th>Batch</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Semester</th><th>Batch</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($students as $s)
         <tr>

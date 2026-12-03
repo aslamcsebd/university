@@ -45,7 +45,7 @@ $availRooms=count(array_filter($rooms,fn($r)=>$r['status']==='Available'));
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div class="px-5 py-3 border-b border-gray-200"><span class="font-semibold text-gray-900 text-sm">👩‍🏫 Staff Workload</span></div>
         <table>
-            <thead><tr><th>Name</th><th>Department</th><th class="text-center">Slots</th><th class="text-center">Hours</th><th>Status</th></tr></thead>
+            <thead><tr><th>Staff Member</th><th>Department</th><th class="text-center">Slots</th><th class="text-center">Hours</th><th>Status</th></tr></thead>
             <tbody>
             @foreach($staffList as $s)
             <tr>

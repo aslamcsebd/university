@@ -152,12 +152,12 @@
             <div class="absolute inset-0 bg-black/40" @click="modal = null"></div>
             <div class="relative w-full max-w-lg rounded-xl bg-white shadow-xl">
                 <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-                    <h2 class="text-base font-semibold text-gray-900">Upload Material</h2>
+                    <h2 class="text-lg font-semibold text-gray-900">Upload Material</h2>
                     <button type="button" @click="modal = null" class="text-gray-400 hover:text-gray-600">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
-                <form method="POST" action="{{ route('study-materials.contents.store') }}" enctype="multipart/form-data" class="space-y-3 px-6 py-4">
+                <form x-modal-form="modal === 'material'" data-modal-reset method="POST" action="{{ route('study-materials.contents.store') }}" enctype="multipart/form-data" class="space-y-3 px-6 py-4">
                     @csrf
                     <div>
                         <label for="material-title" class="{{ $label }}">Title *</label>
@@ -189,7 +189,7 @@
                                class="block w-full min-w-0 rounded-lg border border-dashed border-[var(--admin-border)] px-2 py-2 text-xs text-[var(--admin-muted)] file:mr-2 file:rounded-md file:border-0 file:bg-[var(--admin-accent-bg)] file:px-2.5 file:py-1 file:font-semibold file:text-[var(--admin-accent-text)]">
                         <p class="mt-1 text-xs text-[var(--admin-muted)]">PDF, Word, PowerPoint, ZIP, or MP4. Up to 50 MB.</p>
                     </div>
-                    <div class="flex justify-end gap-2 border-t border-gray-100 pt-3">
+                    <div data-modal-actions class="flex justify-end gap-2 border-t border-gray-100 pt-3">
                         <button type="button" @click="modal = null" class="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
                         <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Upload Material</button>
                     </div>
@@ -204,12 +204,12 @@
             <div class="absolute inset-0 bg-black/40" @click="modal = null"></div>
             <div class="relative w-full max-w-lg rounded-xl bg-white shadow-xl">
                 <div class="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-                    <h2 class="text-base font-semibold text-gray-900">Create Assignment</h2>
+                    <h2 class="text-lg font-semibold text-gray-900">Create Assignment</h2>
                     <button type="button" @click="modal = null" class="text-gray-400 hover:text-gray-600">
                         <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
-                <form method="POST" action="{{ route('study-materials.assignments.store') }}" class="space-y-3 px-6 py-4">
+                <form x-modal-form="modal === 'assignment'" data-modal-reset method="POST" action="{{ route('study-materials.assignments.store') }}" class="space-y-3 px-6 py-4">
                     @csrf
                     <div>
                         <label for="assignment-title" class="{{ $label }}">Title *</label>
@@ -234,7 +234,7 @@
                             <input id="assignment-marks" name="max_marks" type="number" min="0" step="0.5" class="{{ $field }}">
                         </div>
                     </div>
-                    <div class="flex justify-end gap-2 border-t border-gray-100 pt-3">
+                    <div data-modal-actions class="flex justify-end gap-2 border-t border-gray-100 pt-3">
                         <button type="button" @click="modal = null" class="rounded-lg border border-gray-300 px-4 py-2 text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
                         <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Create Assignment</button>
                     </div>

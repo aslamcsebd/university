@@ -14,8 +14,8 @@
                     </select>
                 </form>
             </div>
-            <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Name</th><th class="text-left px-5 py-3 font-medium text-gray-600">Program</th><th class="text-left px-5 py-3 font-medium text-gray-600">Source</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-right px-5 py-3 font-medium text-gray-600">Update</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
+            <table class="w-full text-[15px]">
+                <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700"><tr><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Enquirer</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Program</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Source</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Status</th><th class="text-right px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Update</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($enquiries as $e)
                     <tr class="hover:bg-gray-50">

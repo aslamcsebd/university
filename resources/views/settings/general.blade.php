@@ -7,6 +7,7 @@
         @access('settings.student-panel')
             <a href="{{ route('settings.student-panel') }}" class="mt-2 inline-block text-sm font-medium text-indigo-700 hover:underline">Student Panel</a>
         @endaccess
+        <a href="{{ route('manual') }}" class="mt-2 ml-4 inline-block text-sm font-medium text-indigo-700 hover:underline">📘 User Manual</a>
     </div>
 
     <div class="w-full">

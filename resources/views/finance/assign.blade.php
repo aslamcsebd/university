@@ -13,12 +13,7 @@
             <h3 class="font-semibold text-gray-900 mb-4">Single Student</h3>
             <form method="POST" data-record-form data-record-form-columns="two" action="{{ route('fee-assignments.store') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 @csrf
-                <div><label class="block text-sm font-medium text-gray-700 mb-1">Student <span class="text-red-500">*</span></label>
-                    <select name="student_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select Student —</option>
-                        @foreach($students as $s)<option value="{{ $s->id }}">{{ $s->full_name }} ({{ $s->student_id }})</option>@endforeach
-                    </select>
-                </div>
+                <div><x-searchable-select id="student_id" name="student_id" label="Student" :options="$students->map(fn($s)=>['id'=>$s->id,'name'=>$s->full_name.' ('.$s->student_id.')'])" required /></div>
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Fee Type <span class="text-red-500">*</span></label>
                     <select name="fee_type_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">— Select Type —</option>
@@ -43,12 +38,7 @@
             <h3 class="font-semibold text-gray-900 mb-4">Bulk — Assign to Entire Batch</h3>
             <form data-confirm="Assign fee to all active students in this batch?" method="POST" action="{{ route('fee-assignments.bulk') }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 @csrf
-                <div><label class="block text-sm font-medium text-gray-700 mb-1">Batch <span class="text-red-500">*</span></label>
-                    <select name="batch_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select Batch —</option>
-                        @foreach(\App\Models\Batch::with('program')->where('is_active',true)->get() as $b)<option value="{{ $b->id }}">{{ $b->name }} ({{ $b->program?->name }})</option>@endforeach
-                    </select>
-                </div>
+                <div><x-searchable-select id="batch_id" name="batch_id" label="Batch" :options="\App\Models\Batch::with('program')->where('is_active',true)->get()->map(fn($b)=>['id'=>$b->id,'name'=>$b->name.' ('.$b->program?->name.')'])" required /></div>
                 <div><label class="block text-sm font-medium text-gray-700 mb-1">Fee Type <span class="text-red-500">*</span></label>
                     <select name="fee_type_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">— Select Type —</option>

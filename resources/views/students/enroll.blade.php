@@ -13,24 +13,9 @@
             <h3 class="font-semibold text-gray-900 mb-4">Single Student Enrollment</h3>
             <form method="POST" data-record-form action="{{ route('enrollments.store') }}" class="space-y-4">
                 @csrf
-                <div><label class="block text-sm font-medium text-gray-700 mb-1">Student <span class="text-red-500">*</span></label>
-                    <select name="student_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select Student —</option>
-                        @foreach($students as $s)<option value="{{ $s->id }}">{{ $s->full_name }} ({{ $s->student_id }})</option>@endforeach
-                    </select>
-                </div>
-                <div><label class="block text-sm font-medium text-gray-700 mb-1">Semester <span class="text-red-500">*</span></label>
-                    <select name="semester_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select Semester —</option>
-                        @foreach($semesters as $s)<option value="{{ $s->id }}" {{ $s->is_current ? 'selected' : '' }}>{{ $s->name }} ({{ $s->academicSession?->name }}) {{ $s->is_current ? '★ Current' : '' }}</option>@endforeach
-                    </select>
-                </div>
-                <div><label class="block text-sm font-medium text-gray-700 mb-1">Section</label>
-                    <select name="section_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select Section (optional) —</option>
-                        @foreach($sections as $s)<option value="{{ $s->id }}">{{ $s->batch?->name }} — Section {{ $s->name }}</option>@endforeach
-                    </select>
-                </div>
+                <div><x-searchable-select id="student_id" name="student_id" label="Student" :options="$students->map(fn($s)=>['id'=>$s->id,'name'=>$s->full_name.' ('.$s->student_id.')'])" required /></div>
+                <div><x-searchable-select id="semester_id" name="semester_id" label="Semester" :options="$semesters->map(fn($s)=>['id'=>$s->id,'name'=>$s->name.' ('.$s->academicSession?->name.')'.($s->is_current ? ' ★ Current' : '')])" :selected="old('semester_id', $semesters->firstWhere('is_current', true)?->id)" required /></div>
+                <div><x-searchable-select id="section_id" name="section_id" label="Section" :options="$sections->map(fn($s)=>['id'=>$s->id,'name'=>$s->batch?->name.' — Section '.$s->name])" /></div>
                 <div data-record-form-actions>
                     <button type="submit" class="w-full py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Enroll Student</button>
                 </div>

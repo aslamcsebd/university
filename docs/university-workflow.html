@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart University · Workflow verification guide</title>
+<style>
+    :root {
+        color-scheme: light;
+        --paper: #f5f6f2;
+        --surface: #fff;
+        --ink: #182923;
+        --muted: #515f57;
+        --border: #d8e0d8;
+        --accent: #165944;
+        --soft: #eaf3ec;
+        --warning: #fff4da;
+        --warning-border: #d3ab55;
+        font: 16px/1.6 Inter, "Instrument Sans", system-ui, sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: var(--accent); text-underline-offset: .17em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    header.hero { background: #15382e; color: #fff; padding: 3.5rem max(1.5rem, calc((100% - 86rem) / 2)) 3.8rem; }
+    .hero p { color: #e0eee5; max-width: 44rem; margin-bottom: 0; }
+    .identity { font-weight: 700; color: #bfe2cc; letter-spacing: .09em; text-transform: uppercase; font-size: .78rem; }
+    h1, h2, h3, h4 { line-height: 1.18; letter-spacing: -.025em; }
+    h1 { font-size: clamp(2.25rem, 5.7vw, 4.65rem); max-width: 14ch; margin: .55rem 0 .75rem; }
+    h2 { margin: 0 0 .75rem; font-size: clamp(1.65rem, 3vw, 2.45rem); }
+    h3 { margin: 0 0 .65rem; font-size: 1.36rem; }
+    h4 { margin: 0; font-size: 1.03rem; }
+    .layout { max-width: 90rem; margin: 0 auto; padding: 2.5rem clamp(1rem, 3.2vw, 2rem) 3.5rem; display: grid; grid-template-columns: 14rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); }
+    nav { position: sticky; top: 1.5rem; align-self: start; max-height: calc(100vh - 3rem); overflow: auto; padding: .2rem .75rem .5rem 0; }
+    nav a { display: block; padding: .28rem 0; color: var(--ink); text-decoration: none; line-height: 1.35; }
+    nav a:hover { text-decoration: underline; color: var(--accent); }
+    nav h2 { font-size: .76rem; color: var(--muted); text-transform: uppercase; letter-spacing: .09em; margin: 1rem 0 .4rem; }
+    nav h2:first-child { margin-top: 0; }
+    nav div + div { margin-top: .8rem; }
+    section[id], article[id] { scroll-margin-top: 1.4rem; }
+    main > section { margin-bottom: 3.7rem; }
+    main p { margin: .55rem 0 1rem; }
+    .subhead { color: var(--muted); }
+    .timeline { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; counter-reset: stage; }
+    .timeline li { counter-increment: stage; position: relative; }
+    .timeline li:not(:last-child)::after { content: "→"; position: absolute; right: -1.04rem; top: 50%; transform: translateY(-50%); color: var(--accent); font-weight: 750; }
+    .node { display: flex; flex-direction: column; height: 100%; padding: .9rem 1rem; border: 1px solid var(--border); border-top: 3px solid var(--accent); border-radius: .65rem; background: var(--surface); color: var(--ink); text-decoration: none; line-height: 1.35; }
+    .node:hover { background: var(--soft); }
+    .sequence { font-size: .74rem; color: var(--accent); font-weight: 700; }
+    .timeline .sequence::before { content: counter(stage, decimal-leading-zero); }
+    .node strong { margin: .28rem 0; display: block; }
+    .node span:last-child { color: var(--muted); font-size: .85rem; }
+    .connector { color: var(--accent); text-align: center; margin: .45rem 0; font-size: .9rem; font-weight: 720; }
+    .connector::before { display: block; content: "↓"; font-size: 1.28rem; line-height: 1.2; }
+    .parallel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: .6rem; }
+    .outcome { max-width: 25rem; margin: .4rem auto 0; }
+    .flow-card { border: 1px solid var(--border); border-radius: .7rem; margin: .95rem 0; padding: 1.2rem clamp(1rem, 2vw, 1.5rem); background: var(--surface); }
+    .flow-card ol { padding-left: 1.35rem; margin: .65rem 0 0; }
+    .flow-card li { padding-left: .17rem; margin: .46rem 0; }
+    .flow-card li::marker { color: var(--accent); font-weight: 700; }
+    .flow-card p:last-child { margin-bottom: 0; }
+    .flow-card .checks > li { margin: 0; padding: .8rem 0 .8rem .2rem; }
+    .checks > li + li { border-top: 1px solid var(--border); }
+    .verify { display: block; margin-top: .35rem; color: var(--muted); }
+    .verify strong { color: var(--accent); }
+    .callout { border-inline-start: 3px solid var(--warning-border); background: var(--warning); padding: .68rem .9rem; border-radius: .25rem; margin: .85rem 0; }
+    .example { background: var(--soft); border-inline-start-color: var(--accent); }
+    code { color: #254b3c; background: #edf2ed; border-radius: .2rem; padding: .1rem .3rem; font-size: .9em; overflow-wrap: anywhere; }
+    .directory-area { margin: 1.7rem 0 2.4rem; }
+    .menu-group { margin: .95rem 0 1.2rem; border: 1px solid var(--border); background: var(--surface); border-radius: .55rem; }
+    .menu-group h4 { background: var(--soft); padding: .65rem .85rem; border-radius: .5rem .5rem 0 0; }
+    .menu-entries { margin: 0; padding: 0 .9rem 0 2.45rem; }
+    .menu-entries li { padding: .63rem .1rem .63rem .18rem; }
+    .menu-entries li + li { border-top: 1px solid var(--border); }
+    .menu-entries li::marker { color: var(--accent); font-size: .9rem; font-weight: 700; }
+    .menu-entry { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 2.25fr); gap: .7rem; }
+    .menu-entry code { width: fit-content; display: block; font-size: .76rem; margin-top: .15rem; }
+    .menu-entry span { color: var(--muted); }
+    .sources { border-top: 1px solid var(--border); color: var(--muted); padding-top: 1rem; font-size: .9rem; }
+    .skip { position: absolute; top: -5rem; left: 1rem; background: white; padding: .45rem .75rem; }
+    .skip:focus { top: .5rem; }
+    @media (max-width: 880px) {
+        .layout { grid-template-columns: minmax(0, 1fr); }
+        nav { position: static; max-height: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1rem; }
+        nav h2, nav div + div { margin-top: 0; }
+    }
+    @media (max-width: 610px) {
+        .timeline { grid-template-columns: minmax(0, 1fr); gap: 1.05rem; }
+        .timeline li:not(:last-child)::after { content: "↓"; top: auto; bottom: -1.15rem; right: 50%; transform: translateX(50%); }
+        .parallel, .menu-entry { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+        .outcome { max-width: none; }
+    }
+    @media print {
+        @page { margin: 14mm; }
+        :root { font-size: 10pt; background: white; }
+        header.hero { padding: 0 0 1.2rem; background: white; color: var(--ink); }
+        .hero p, .identity { color: var(--ink); }
+        h1 { font-size: 31pt; max-width: none; }
+        .layout { display: block; padding: 0; }
+        nav, .skip { display: none; }
+        .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .parallel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .menu-entry { grid-template-columns: minmax(9rem, 1fr) minmax(0, 2.25fr); }
+        h2, h3, h4 { break-after: avoid; }
+        .flow-card, .menu-entries li, .node { break-inside: avoid; }
+        .flow-card:has(.checks) { break-inside: auto; }
+        .checks > li { break-inside: avoid; }
+        main > section { margin-bottom: 2rem; }
+    }
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to the guide</a>
+<header class="hero">
+    <div class="identity">Smart University</div>
+    <h1>Workflow verification guide</h1>
+    <p>Follow one test student from application to the Student Portal. Each step gives you the screen to open, the values to enter and the result you should see.</p>
+</header>
+
+<div class="layout">
+<nav aria-label="Guide chapters">
+    <div>
+        <h2>Verification</h2>
+        <a href="#flow">University flowchart</a>
+        <a href="#before-you-start">Before you start</a>
+        <a href="#access">1. Access and settings</a>
+        <a href="#academic-setup">2. Faculties, departments and programs</a>
+        <a href="#terms-and-rooms">3. Terms, sections, courses and rooms</a>
+        <a href="#admission-workflow">4. Application and admission</a>
+        <a href="#enrollment-workflow">5. Enrollment and student sign-in</a>
+        <a href="#fees-workflow">6. Fees and payments</a>
+        <a href="#exam-workflow">7. Classes and attendance</a>
+        <a href="#results-workflow">8. Exams and results</a>
+        <a href="#services-workflow">9. Hostel, transport and library</a>
+        <a href="#office-workflow">10. Office operations</a>
+        <a href="#review-workflow">11. Reports and audit</a>
+        <a href="#verification-record">Record your results</a>
+    </div>
+    <div>
+        <h2>Sidebar order</h2>
+        <a href="#menu-dashboard">Dashboard</a>
+        <a href="#menu-student">Student Management</a>
+        <a href="#menu-admission">Admission Management</a>
+        <a href="#menu-accounting">Accounting Management</a>
+        <a href="#menu-examination">Examination Management</a>
+        <a href="#menu-library">Library Management</a>
+        <a href="#menu-admin">Super Admin</a>
+        <a href="#menu-portal">Student Portal</a>
+        <a href="#related-pages">Related pages</a>
+    </div>
+</nav>
+
+<main id="main">
+<section id="flow" aria-labelledby="flow-heading">
+    <h2 id="flow-heading">University flowchart</h2>
+    <p class="subhead">Open any step for the menu paths and actions. After enrollment, the finance, teaching and service teams can work in parallel.</p>
+    <ol class="timeline">
+        <li><a class="node" href="#access"><span class="sequence" aria-hidden="true"></span><strong>Set up access</strong><span>Super Admin configures settings, roles and users.</span></a></li>
+        <li><a class="node" href="#academic-setup"><span class="sequence" aria-hidden="true"></span><strong>Build academic records</strong><span>Faculty, department, programme, term, batch and courses.</span></a></li>
+        <li><a class="node" href="#admission-workflow"><span class="sequence" aria-hidden="true"></span><strong>Admit a student</strong><span>The applicant contacts Admissions. Staff review and convert the application.</span></a></li>
+        <li><a class="node" href="#enrollment-workflow"><span class="sequence" aria-hidden="true"></span><strong>Enroll the student</strong><span>Set the semester and section, then confirm portal sign-in.</span></a></li>
+    </ol>
+    <div class="connector">Teams work in parallel</div>
+    <div class="parallel">
+        <a class="node" href="#fees-workflow"><strong>Fees and payments</strong><span>Assign fees, record payments, check balances and receipts.</span></a>
+        <a class="node" href="#exam-workflow"><strong>Classes and attendance</strong><span>Schedule classes, record attendance and share course materials.</span></a>
+        <a class="node" href="#services-workflow"><strong>University services</strong><span>Allocate a hostel room or transport stop and register library membership.</span></a>
+    </div>
+    <div class="connector">Activity feeds into reporting</div>
+    <div class="outcome">
+        <a class="node" href="#review-workflow"><strong>Review and report</strong><span>Review operations, generate documents, and inspect audit records.</span></a>
+    </div>
+</section>
+
+<section id="workflows" aria-labelledby="workflows-heading">
+    <h2 id="workflows-heading">Step-by-step verification</h2>
+
+    <article class="flow-card" id="before-you-start">
+        <h3>Before you start</h3>
+        <p>Use a test or staging copy for steps that create accounts, record payments or publish results. Keep Super Admin in one browser profile and use another for the test operator and student. Paths such as <code>/faculties</code> start at your application address.</p>
+        <p>Follow one test student, <strong>Amina QA</strong>, from admission to the portal. Choose an unused email you control. Where names and codes must be unique, add a suffix if you repeat the run. Record the application URL, student ID, receipt numbers and document number so you can match them across pages.</p>
+        <p>For each check, record <strong>Pass</strong>, <strong>Fail</strong> or <strong>Blocked</strong>, plus the signed-in role, page address and what you observed. Resolve a failed prerequisite before using its record later.</p>
+    </article>
+
+    <article class="flow-card" id="access">
+        <h3>1. Sign in, check settings and verify access</h3>
+        <ol class="checks">
+            <li>In a signed-out browser, visit <code>/faculties</code>. Sign in with Super Admin and open <strong>Dashboard</strong>.
+                <span class="verify"><strong>Check.</strong> The signed-out visit sends you to <code>/login</code>. After sign-in, Dashboard and the authenticated sidebar load.</span></li>
+            <li>Open <strong>Super Admin → Settings</strong> (<code>/settings/general</code>). Check University Name, Timezone, Currency and Currency Symbol. If testing a change, save it and reload.
+                <span class="verify"><strong>Check.</strong> The settings show the saved values after reload.</span></li>
+            <li>Open <strong>Roles &amp; Permissions</strong> (<code>/roles</code>). Click <strong>Create role</strong> and name it <strong>QA Faculty Viewer</strong>. Open the role, click <strong>Edit permissions</strong>, select only View for Faculties, and save permissions.
+                <span class="verify"><strong>Check.</strong> The new role starts with no grants. After saving and reopening it, only Faculties View is selected.</span></li>
+            <li>Open <strong>Users</strong> (<code>/users</code>) → <strong>Add User</strong>. Enter a test name, email and password, and select the QA Faculty Viewer role. Sign in as that user in the second browser profile.
+                <span class="verify"><strong>Check.</strong> Faculties opens. Add Faculty, Edit and Delete are absent, and the status is read-only. Opening <code>/departments</code> directly returns 403.</span></li>
+            <li>While the operator stays signed in, use Super Admin to add Departments View to the test role. Reload the operator page. Remove Departments View and reload again.
+                <span class="verify"><strong>Check.</strong> Departments appears and opens after the grant. After revocation, the link disappears and a fresh request to <code>/departments</code> returns 403.</span></li>
+            <li>If your institution delegates user and role administration, compare a delegated administrator’s Users and Roles lists with Super Admin’s. Use one record created by each administrator and check <strong>My permissions</strong> at <code>/roles</code>.
+                <span class="verify"><strong>Check.</strong> The delegated administrator sees only users and roles they created. The role editor offers only the permissions they can delegate. My permissions separately shows their effective grants in a read-only view.</span></li>
+        </ol>
+    </article>
+
+    <article class="flow-card" id="academic-setup">
+        <h3>2. Verify Faculties, Departments and Programs</h3>
+        <p>Open <strong>Student Management → Academic</strong>. Use Super Admin or an academic operator with the relevant view and action permissions.</p>
+        <ol class="checks">
+            <li>Open <strong>Faculties</strong> (<code>/faculties</code>) → <strong>Add Faculty</strong>. Focus <strong>Faculty Name</strong> and leave it empty as you move to the next field. Repeat for <strong>Short Name</strong>.
+                <span class="verify"><strong>Check.</strong> The form opens over the list. Each empty field shows its required message after it loses focus. <strong>Create Faculty</strong> stays disabled.</span></li>
+            <li>Enter <strong>QA Faculty of Science</strong> and Short Name <code>QASCI</code>. Leave Code blank and click <strong>Create Faculty</strong>.
+                <span class="verify"><strong>Check.</strong> The list shows one new Active row with Code <code>QASCI</code> and centered Departments and Programs counts of 0. Search for the faculty by name, then select <strong>Clear</strong> and check that the search is removed.</span></li>
+            <li>Click <strong>Add Faculty</strong> again. Type the saved Faculty Name and Short Name and wait for the duplicate check. Replace both with unique values, then cancel. Open the saved row’s <strong>Edit</strong> button, change the Description and click <strong>Update Faculty</strong>.
+                <span class="verify"><strong>Check.</strong> The Add form starts blank, duplicates show “already exists” and disable submission, and valid replacements clear the errors. Edit prefills the saved values. Reopen the edit form and confirm the new description persisted.</span></li>
+            <li>Compare the list and modal with the <a href="../planning/04-faculty/UI-RULES.md">Faculty UI rules</a>. If there are enough records for another page, search for a term that matches multiple pages and go to page 2.
+                <span class="verify"><strong>Check.</strong> The desktop table has bold column headings, a blue tint on the light-mode header and pagination footer, and centered count columns. The modal has separate header and footer dividers, a two-row Description field and a text submit button. Pagination retains the search term.</span></li>
+            <li>Switch the faculty to <strong>Inactive</strong> and reload. Open <strong>Departments → Add Department</strong> and inspect the Faculty selector. Close the form and switch the faculty back to Active.
+                <span class="verify"><strong>Check.</strong> The faculty stays in the list with the saved status. Its name is absent from the selector while inactive and is selectable again once reactivated.</span></li>
+            <li>In <strong>Departments</strong> (<code>/departments</code>) → <strong>Add Department</strong>, select QA Faculty of Science. Enter <strong>QA Computer Science</strong>, choose type <strong>Academic</strong> and save.
+                <span class="verify"><strong>Check.</strong> The row shows the selected faculty. Back on Faculties, click the Departments count of 1. The destination URL contains <code>?faculty=</code> and the list shows the QA department.</span></li>
+            <li>In <strong>Programs</strong> (<code>/programs</code>) → <strong>Add Program</strong>, choose QA Computer Science, enter <strong>QA BSc Computer Science</strong>, Short Name <code>QABSC</code>, level <strong>Bachelor</strong> and duration <strong>4</strong> years. Save.
+                <span class="verify"><strong>Check.</strong> The program row shows the parent department. The Programs count on the faculty is now 1. Click it to see the list filtered to the QA faculty. For the Faculty Viewer from step 1, the two counts are plain numbers while destination View grants are absent.</span></li>
+            <li>As Super Admin, click Delete for the QA faculty with its linked department and confirm. For the successful deletion check, use a separate temporary faculty that has no departments.
+                <span class="verify"><strong>Check.</strong> The linked faculty stays in the list with “Cannot delete faculty with departments.” The unlinked temporary faculty disappears from the list after deletion.</span></li>
+        </ol>
+    </article>
+
+    <article class="flow-card" id="terms-and-rooms">
+        <h3>3. Set up the term, section, course and room</h3>
+        <ol class="checks">
+            <li>Open <strong>Academic Sessions</strong> (<code>/sessions</code>) → <strong>Add Session</strong>. Enter <strong>QA Academic Session</strong>, a start date and a later end date. In the test copy, enable <strong>Set as Current Session</strong> and save.
+                <span class="verify"><strong>Check.</strong> The session has the selected dates and a Current badge.</span></li>
+            <li>Open <code>/sessions/{session-id}/edit</code>. The list Edit button opens a shorter modal. The full edit page contains <strong>Add Semester</strong>. Enter <strong>QA Semester 1</strong>, choose <strong>Term 1</strong>, enter dates if needed, enable <strong>Set Current</strong>, and click <strong>Add</strong>.
+                <span class="verify"><strong>Check.</strong> The term is listed under the session with the Current badge. The Sessions list shows one semester for the QA session.</span></li>
+            <li>Open <strong>Batches &amp; Sections</strong> (<code>/batches</code>) → <strong>Add Batch</strong>. Enter <strong>QA Intake</strong> and select the QA program and session. Save. Open <code>/batches/{batch-id}/edit</code> → <strong>Add Section</strong> and add <strong>A</strong> with capacity <strong>30</strong>.
+                <span class="verify"><strong>Check.</strong> The batch lists the QA program and session. Its full edit page shows Section A with capacity 30. The batch list shows one section.</span></li>
+            <li>Open <strong>Courses</strong> (<code>/courses</code>) → <strong>Add Course</strong>. Choose QA Computer Science. Enter <strong>QA Introduction to Computing</strong>, code <code>QACSC101</code>, <strong>3</strong> credit hours and type <strong>Core</strong>. Save and open the details. Add a subject there if your course uses one.
+                <span class="verify"><strong>Check.</strong> The catalogue shows the code, name, department and credits. Any added subject appears under the matching course.</span></li>
+            <li>Open <strong>Campuses</strong> (<code>/campuses</code>) → <strong>Add Campus</strong> and save <strong>QA Main Campus</strong>. In <strong>Buildings &amp; Rooms</strong> (<code>/buildings</code>) → <strong>Add Building</strong>, select that campus and save <strong>QA Science Building</strong>. In <code>/rooms</code> → <strong>Add Room</strong>, select that building and save <strong>QA Lab 101</strong> with capacity <strong>30</strong>.
+                <span class="verify"><strong>Check.</strong> The building shows the QA campus. The room shows the QA building and capacity and is available on the class scheduling form.</span></li>
+        </ol>
+        <p class="callout"><strong>Finding the session or batch ID.</strong> Open its Edit modal. In the browser’s Elements panel, inspect the form’s <code>action</code> and copy the ID at the end of the action URL. Use it in the full edit path above. The full page and the child form require their own permissions.</p>
+        <p class="callout"><strong>Course offering required for steps 7 and 8.</strong> The catalogue entry and the semester course offering are separate records. The current sidebar has no course-offering creation screen. Use an existing test offering with its matching semester and section, or have the test environment administrator provide one for QACSC101, QA Semester 1 and Section A. If the matching offering is unavailable, mark those steps Blocked and continue with fees and services.</p>
+    </article>
+
+    <article class="flow-card" id="admission-workflow">
+        <h3>4. Submit, review and convert an application</h3>
+        <p>Use Super Admin or an admissions operator with the applicable grants. Conversion checks whether the operator can delegate the default Student role’s grants.</p>
+        <ol class="checks">
+            <li>In a signed-out browser, open <code>/study</code>, <code>/apply</code> and <code>/contact</code>.
+                <span class="verify"><strong>Check.</strong> Study shows programme information. Apply shows instructions and a contact link. Staff enter the application in the next steps.</span></li>
+            <li>At <code>/admission-statuses</code>, check that the first status in order is a review status such as Pending. If the list is empty, use <strong>Add Status Type</strong> to create Pending at order <strong>0</strong> and Approved at order <strong>1</strong>. Enable <strong>Approval Trigger (converts to student)</strong> on Approved.
+                <span class="verify"><strong>Check.</strong> The list identifies the review order and the status that permits conversion.</span></li>
+            <li>Open <strong>Admission Management → Admission → Applications</strong> (<code>/admissions</code>) → <strong>New Application</strong>. Enter Amina QA, the unused test email, the QA program and session. Click <strong>Submit Application</strong>.
+                <span class="verify"><strong>Check.</strong> The detail page shows the applicant and program, the initial status, and an “Application submitted” history entry. Convert to Student is unavailable while the application is pending.</span></li>
+            <li>In <strong>Update Status</strong>, select the approval-trigger status, enter <strong>QA documents reviewed</strong> as the note, and click <strong>Update Status</strong>.
+                <span class="verify"><strong>Check.</strong> The selected status and note appear in history and <strong>Convert to Student</strong> becomes available.</span></li>
+            <li>Click <strong>Convert to Student</strong> once and copy the generated student ID from the resulting page. Find the matching row in <strong>Student Management → Students → Student List</strong> and check the linked email and role in <strong>Users</strong>. Edit the student to select <strong>QA Intake</strong> as the batch and complete any required fields, including Gender if blank.
+                <span class="verify"><strong>Check.</strong> One active student record and one linked Student account use the same email. After reopening the student, the QA program and batch are saved. If conversion reports a duplicate email, check Users before retrying.</span></li>
+            <li>To check direct registration separately, use <strong>Add Student</strong> with a different first name, last name and email. Select gender, program and batch, enter the admission date and supply login details if a second portal account is needed.
+                <span class="verify"><strong>Check.</strong> A separate student ID is generated and the new record shows the selected program and batch.</span></li>
+        </ol>
+    </article>
+
+    <article class="flow-card" id="enrollment-workflow">
+        <h3>5. Enroll the student and verify the Student Portal</h3>
+        <ol class="checks">
+            <li>Open <strong>Student Management → Students → Enrollments</strong> (<code>/enrollments</code>) → <strong>Enroll Student</strong>. Select Amina by student ID, choose <strong>QA Semester 1</strong> and <strong>Section A</strong>, and save.
+                <span class="verify"><strong>Check.</strong> Search by student ID. The row shows the QA program, semester and section. If you are using an existing offering, the semester and section must match that offering.</span></li>
+            <li>Try enrolling the same student in the same semester again.
+                <span class="verify"><strong>Check.</strong> The app reports “Student is already enrolled in this semester.” There is still exactly one row for that student and semester.</span></li>
+            <li>Open <strong>Admission Management → Admission → ID Cards</strong> (<code>/admissions/id-cards</code>). Filter by the student ID and preview the card.
+                <span class="verify"><strong>Check.</strong> The card shows the same student ID and name as the enrolled record.</span></li>
+            <li>As Super Admin in the test copy, grant View for the relevant Student Portal pages on the Student role. Set a test password for the linked account through an authorized administrator, or use password recovery if configured. In the second browser profile, sign in as that student.
+                <span class="verify"><strong>Check.</strong> The first permitted portal page opens. <strong>My profile</strong> shows Amina’s student ID and <strong>Courses</strong> shows the semester and section. Section courses appear once an eligible offering exists.</span></li>
+            <li>In the student browser, request <code>/users</code>. Then sign out and revisit <code>/student-portal/courses</code>. Sign back in before the later portal checks.
+                <span class="verify"><strong>Check.</strong> The signed-in student gets 403 on Users. After sign-out, a fresh request to Courses goes to sign-in. If a second student is available, compare the accounts and confirm each sees their own course, fee and result records.</span></li>
+        </ol>
+    </article>
+
+    <article class="flow-card" id="fees-workflow">
+        <h3>6. Assign a fee, record payments and reconcile the balance</h3>
+        <p>Use a finance operator and the same enrolled student. The amounts below are in the configured currency.</p>
+        <ol class="checks">
+            <li>Open <strong>Accounting Management → Finance → Fee Types</strong> (<code>/fee-types</code>). Add <strong>QA Tuition</strong> and choose a frequency. In <strong>Fee Assignments</strong> (<code>/fee-assignments</code>) → <strong>Assign Fee</strong>, choose Amina, QA Tuition and QA Semester 1. Enter <strong>1,000</strong> and select a due date.
+                <span class="verify"><strong>Check.</strong> The correct student’s assignment is Pending with 1,000 outstanding. Student Portal → <strong>Fees</strong> shows the same amount due.</span></li>
+            <li>Open <strong>Payments</strong> (<code>/payments</code>) → <strong>Collect Payment</strong>. Select that assignment, record a Cash payment of <strong>400</strong> and copy the receipt number.
+                <span class="verify"><strong>Check.</strong> Payments shows the student, amount and receipt. Fee Assignments shows Partial with 600 outstanding. The student’s Fees page shows the same receipt and balance after refresh.</span></li>
+            <li>Try collecting <strong>601</strong>. After the rejection, collect exactly <strong>600</strong>.
+                <span class="verify"><strong>Check.</strong> The first attempt shows a balance error and creates no payment. The valid payment creates a second receipt. The assignment shows Paid with zero outstanding and disappears from <strong>Due Fees</strong> (<code>/fee-assignments/due</code>).</span></li>
+            <li>If checking scholarships, create a QA award in <strong>Scholarships</strong>, then use <strong>View Applications</strong>. Create an application for Amina and review it with the approved decision and amount.
+                <span class="verify"><strong>Check.</strong> The application and decision appear in the staff list and the student’s Fees page. Check any separate fee adjustment in Fee Assignments.</span></li>
+        </ol>
+    </article>
+
+    <article class="flow-card" id="exam-workflow">
+        <h3>7. Schedule classes, record attendance and share materials</h3>
+        <p>Use the course offering identified in step 3, the matching enrollment, a room, and an authorized teaching account.</p>
+        <ol class="checks">
+            <li>Open <strong>Examination Management → Timetable → Class Schedules</strong> (<code>/schedules</code>). Add a class for QACSC101 on Monday, <strong>09:00–10:00</strong>, in QA Lab 101.
+                <span class="verify"><strong>Check.</strong> The course, time and room match the saved slot. The student’s <strong>Schedule</strong> shows the class for the current semester. Try a second overlapping slot in the same room and check that the conflict message appears and the original booking remains.</span></li>
+            <li>Open <strong>Student Management → Students → Attendance</strong> (<code>/attendance/students</code>). Choose the offering and a class date on or before today. When the roster loads, mark Amina <strong>Present</strong> and save.
+                <span class="verify"><strong>Check.</strong> Reload the same course and date. The mark is retained, and Student Portal → <strong>Attendance</strong> shows the same course, date and status.</span></li>
+            <li>Open <strong>Study Materials</strong> (<code>/study-materials?tab=materials</code>) → <strong>Upload Material</strong>. Select the offering, enter <strong>QA Week 1 Notes</strong>, attach a small test PDF and submit. Open <strong>Assignments</strong> → <strong>Create Assignment</strong> and add <strong>QA Exercise 1</strong> for the same offering with a future due date.
+                <span class="verify"><strong>Check.</strong> Each record appears in its own tab. Reloading <code>?tab=assignments</code> restores Assignments. In Student Portal → <strong>Resources</strong>, Amina sees both published items and can open the PDF.</span></li>
+        </ol>
+    </article>
+
+    <article class="flow-card" id="results-workflow">
+        <h3>8. Schedule an exam, enter marks and publish results</h3>
+        <p>Use a fresh test semester and offering for the numerical example. For an offering with existing distributions, calculate the expected result using its weights and recorded marks.</p>
+        <ol class="checks">
+            <li>Open <strong>Examination Management → Examinations → Exam Types</strong> (<code>/exam-types</code>) and add <strong>QA Final</strong>. In <strong>Mark Distribution</strong> (<code>/mark-distributions</code>), select the offering and QA Final. Enter total marks <strong>100</strong>, pass marks <strong>40</strong> and weightage <strong>100</strong>.
+                <span class="verify"><strong>Check.</strong> The saved row shows the selected course, assessment and marks. Use that row on Mark Entry.</span></li>
+            <li>Open <strong>Timetable → Exam Schedules</strong> (<code>/exam-schedules</code>). Add the same offering for a future date, <strong>10:00–12:00</strong>, in QA Lab 101. Before publishing, open <strong>Admit Cards</strong> and select the offering.
+                <span class="verify"><strong>Check.</strong> The schedule is Draft. There is no printable admit card for the unpublished schedule, and the exam is absent from the student’s Schedule.</span></li>
+            <li>Publish the row in Exam Schedules. Open <strong>Admit Cards</strong> (<code>/admit-cards</code>) again and select the course and section. Preview Amina’s card.
+                <span class="verify"><strong>Check.</strong> Amina is eligible. The card and Student Portal → Schedule show the same exam date, time and room.</span></li>
+            <li>Open <strong>Mark Entry</strong> (<code>/marks</code>), select the offering and QA Final distribution, enter <strong>80</strong> for Amina and save. In <strong>Grading System</strong> (<code>/grading</code>), open the default scale and identify the rule covering 80%.
+                <span class="verify"><strong>Check.</strong> Reloading the same mark entry selection shows 80. The grading scale has a rule covering the expected percentage.</span></li>
+            <li>Open <strong>Process Results</strong> (<code>/results</code>), choose QA Semester 1 and click <strong>Process Results</strong>. Review the same semester in <strong>Mark Ledger</strong>.
+                <span class="verify"><strong>Check.</strong> The single-distribution example produces 80.0%, the configured grade and Draft status. Student Portal → Results omits the draft.</span></li>
+            <li>Return to Process Results. Choose the same semester in the publish control and click <strong>Publish Results</strong>. Open <strong>Transcripts &amp; Certificates</strong> (<code>/transcripts</code>) and generate a transcript for the same student and semester.
+                <span class="verify"><strong>Check.</strong> The Published result appears in Amina’s portal with the expected grade. The transcript has a document number and shows the correct student and marks. The issued document appears under <strong>Student services</strong>.</span></li>
+        </ol>
+    </article>
+
+    <article class="flow-card" id="services-workflow">
+        <h3>9. Allocate hostel and transport, then issue a library loan</h3>
+        <ol class="checks">
+            <li>Open <strong>Student Management → Facilities → Hostel List</strong> (<code>/hostel</code>). Under Room Types, add <strong>QA Single</strong> with capacity <strong>1</strong>. Create <strong>QA Residence</strong> with <strong>Add Hostel</strong> and choose type <strong>Mixed</strong>. Click <strong>Manage Rooms</strong> on its row and add <strong>QA H101</strong> with the QA room type and capacity <strong>1</strong>.
+                <span class="verify"><strong>Check.</strong> The room appears under QA Residence with one available bed.</span></li>
+            <li>Open <strong>Hostel Allocations</strong> (<code>/hostel/allocations</code>). Select Student, Amina’s student ID, QA H101 and a move-in date, then save. Check Student services before using <strong>Vacate</strong>.
+                <span class="verify"><strong>Check.</strong> Staff and student pages show the room. Its available beds drop to zero. Vacate closes the stay and restores one available bed.</span></li>
+            <li>Open <strong>Vehicles &amp; Routes</strong> (<code>/transport?tab=vehicles</code>). Add a vehicle with a unique plate number, type <strong>Bus</strong> and capacity <strong>30</strong>. Click <strong>Routes</strong>, add <strong>QA Campus Loop</strong> with that vehicle, and add <strong>QA Main Gate</strong> as a pickup stop.
+                <span class="verify"><strong>Check.</strong> The route shows the vehicle and the stop belongs to the correct route. Reloading <code>?tab=routes</code> keeps Routes selected.</span></li>
+            <li>Open <strong>Transport Allocations</strong> (<code>/transport/allocations</code>) → <strong>Add Allocation</strong>. Select Student, Amina, the route, stop and start date, then click <strong>Allocate</strong>. Check the portal before ending the allocation.
+                <span class="verify"><strong>Check.</strong> The staff and Student services pages show the same route and stop. Ending the allocation retains the history entry.</span></li>
+            <li>Open <strong>Library Management → Library → Book List</strong> (<code>/library</code>). Add a category if needed, then <strong>Add Book</strong> for <strong>QA Computing Handbook</strong> with <strong>1</strong> copy. In <strong>Library Members</strong> (<code>/library/members</code>) → <strong>Add Member</strong>, choose Student and Amina.
+                <span class="verify"><strong>Check.</strong> The catalogue shows one available copy and the member list shows the matching student and member number.</span></li>
+            <li>Open <strong>Issue Book</strong> (<code>/library/issue</code>), select the book and member, choose a due date after today, and submit. Check Student services before using <strong>Return</strong> on the loan. Use an existing late unreturned test loan to check <strong>Book Return Due</strong>.
+                <span class="verify"><strong>Check.</strong> The loan and the portal show the same due date. Copies available drop to zero and return to one after the return. The late unreturned loan appears in the overdue list.</span></li>
+            <li>In <strong>Student Management → Students → Leave Management</strong> (<code>/leave</code>), submit a request for Amina with a configured leave type and a start and end date. Approve it as a reviewer.
+                <span class="verify"><strong>Check.</strong> The request changes from Pending to Approved. The student’s Student services page shows the decision. The request belongs to the student leave list.</span></li>
+        </ol>
+    </article>
+
+    <article class="flow-card" id="office-workflow">
+        <h3>10. Check HR, payroll, inventory and the front desk</h3>
+        <ol class="checks">
+            <li>In <strong>Super Admin → Staff &amp; HR</strong> → <strong>Designations</strong>, add a QA designation. In <strong>Staff List</strong>, create a QA employee with a name, unique employee ID, gender, department, designation, employment type and joining date. Enable <strong>Create Login Account</strong> with a test email and password for the leave check. In <strong>Attendance</strong> select a date on or before today and record a status. In <strong>Leave</strong>, submit and approve a QA request using a configured leave type.
+                <span class="verify"><strong>Check.</strong> The employee has the selected designation, attendance retains the date and status, and the leave row shows Approved.</span></li>
+            <li>Open <strong>Teachers</strong> (<code>/teachers</code>) and add a QA teacher. Enter the staff details above, a different employee ID, and a test email and password. As Super Admin, check the linked account in Users.
+                <span class="verify"><strong>Check.</strong> The teacher appears on the Teachers page under the selected department. The linked account has the Teacher role and can sign in with its granted teaching pages.</span></li>
+            <li>Open <strong>Accounting Management → Payroll → Salary Structures</strong> (<code>/salary</code>). Set the QA employee’s salary. In <strong>Payroll</strong> (<code>/payroll</code>), generate an unused test month and year. Generation runs for eligible staff with a salary structure. Approve the QA row and mark it paid.
+                <span class="verify"><strong>Check.</strong> The row matches the employee, month and salary components. The status progresses from Draft to Approved to Paid.</span></li>
+            <li>Open <strong>Accounting Management → Inventory → Suppliers</strong> and save a QA supplier. In <strong>Items &amp; Stock</strong> (<code>/inventory?tab=items</code>), use <strong>Category / Store</strong> to create a category and store if needed. Add <strong>QA Lab Notebook</strong> with the category, store and unit <code>pcs</code>. On the item row choose <strong>Stock In</strong>, enter <strong>10</strong> and the purchase date, then click <strong>Add</strong>.
+                <span class="verify"><strong>Check.</strong> The Items tab shows the QA notebook with quantity 10 after refresh.</span></li>
+            <li>Click <strong>Issue Stock</strong>, select the notebook, choose the QA employee and issue <strong>3</strong>. Open <strong>Issue History</strong>, then return to Items and try issuing more than 7.
+                <span class="verify"><strong>Check.</strong> The issue history shows quantity 3. Items shows 7 remaining. The excess request is rejected and stock stays at 7. Reloading <code>/inventory?tab=issues</code> restores the history tab.</span></li>
+            <li>In <strong>Super Admin → Front Desk → Visitor Log</strong>, save a check-in for <strong>QA Visitor</strong> with a purpose and then use <strong>Check Out</strong>. Add a QA enquiry in <strong>Enquiries</strong> and set it to <strong>In Progress</strong>. Add a QA complaint in <strong>Complaints</strong> and set it to <strong>Resolved</strong>.
+                <span class="verify"><strong>Check.</strong> The visitor row has both timestamps. The enquiry and complaint retain their new statuses after refresh.</span></li>
+        </ol>
+    </article>
+
+    <article class="flow-card" id="review-workflow">
+        <h3>11. Verify communications, reports, website and audit records</h3>
+        <ol class="checks">
+            <li>Open <strong>Student Management → Communicate → Notices</strong>. Publish <strong>QA Class Notice</strong> for Students with a publication time at or before now and a future expiry. Open <strong>Events</strong> and add a QA event with a future date.
+                <span class="verify"><strong>Check.</strong> Student Portal → Notices shows the notice. The staff Events list shows the event and its dates after reload.</span></li>
+            <li>Open <strong>Accounting Management → Finance → Incomes</strong> and record <strong>QA Income</strong> for <strong>500</strong> against a test category, dated today. Record <strong>QA Expense</strong> for <strong>200</strong> in <strong>Expenses</strong> on the same date. Open <strong>Finance Overview</strong> and <strong>Super Admin → Reports → All Reports</strong>.
+                <span class="verify"><strong>Check.</strong> Finance totals reflect the new entries. Filter an available report to your QA records or dates and reconcile its figures with the source screens.</span></li>
+            <li>Under <strong>Super Admin → Front Website</strong>, inspect the public page list in <strong>Pages</strong>. In <strong>News</strong>, add a published QA story and open <code>/news</code> in the signed-out browser. In <strong>Sliders</strong>, add a QA slider with a test image.
+                <span class="verify"><strong>Check.</strong> The public news list and detail show the story. The slider’s title, image and status appear on its admin page.</span></li>
+            <li>Open <strong>Super Admin → Audit Logs</strong> (<code>/audit</code>). Find the application creation or status change from step 4. Open the detail when available.
+                <span class="verify"><strong>Check.</strong> The entry shows the action, actor, time and subject. Match it with the QA application and the operator used for the test.</span></li>
+            <li>On a separate QA student with no active checks pending, open <strong>Admission Management → Admission → Transfer In/Out</strong> (<code>/admissions/transfer</code>). Record a transfer out and then a transfer in. Check Student List after each change.
+                <span class="verify"><strong>Check.</strong> The student becomes Transferred on the way out and Active after the return. Both actions appear in transfer history.</span></li>
+            <li>Use the <a href="#sidebar-directory">sidebar directory</a> to open any remaining pages granted to the test account. Sign out and revisit a protected URL in the same tab.
+                <span class="verify"><strong>Check.</strong> Granted pages show the intended screen, records or appropriate empty state. The protected URL redirects to sign-in. Review your evidence against the same student ID and record any unresolved failures, blocked checks or skipped modules before signing off.</span></li>
+        </ol>
+    </article>
+</section>
+
+<section id="verification-record" aria-labelledby="verification-record-heading">
+    <h2 id="verification-record-heading">Record your results</h2>
+    <div class="flow-card">
+        <p>Record the application address, run date and tester. For each check, save the observed result and the record identifier. This sample shows what a completed entry looks like.</p>
+        <dl>
+            <dt><strong>Step and account</strong></dt>
+            <dd>6.2, finance operator, <code>/payments</code></dd>
+            <dt><strong>Expected and observed</strong></dt>
+            <dd>Payment of 400 recorded. Fee assignment shows Partial with 600 due. The student’s Fees page shows the same receipt number and balance.</dd>
+            <dt><strong>Evidence and result</strong></dt>
+            <dd>Student ID and receipt number from the test run, with both page addresses. Mark Pass once the records match.</dd>
+        </dl>
+        <p><strong>Local automated check on 2 December 2026.</strong> Two focused Laravel checks passed with 41 assertions on disposable SQLite, covering faculty creation and validation, relationship counts, view-only access and the 1,000 → 600 → 0 fee example. The full suite recorded 151 passes out of 157, with two assertion failures and four errors in operational workflows, pagination and sidebar permissions. The manual checks above are for the application address and accounts used in your run.</p>
+    </div>
+</section>
+
+<section id="sidebar-directory" aria-labelledby="sidebar-heading">
+    <h2 id="sidebar-heading">Every sidebar item in menu order</h2>
+    <p class="subhead">The route below each label is relative to your university application address. Each group follows the order in the application.</p>
+<article class="directory-area" id="menu-dashboard">
+    <h3>Dashboard</h3>
+    <div class="menu-group">
+        <h4>Overview</h4>
+        <ol class="menu-entries" start="1">
+            <li id="route-dashboard" data-route="dashboard"><div class="menu-entry">
+                <div><strong>Dashboard</strong><code>/dashboard</code></div>
+                <span>Start here to see the overview counts available to your role. Use the sidebar to open the working lists.</span>
+            </div></li>
+        </ol>
+    </div>
+</article>
+
+<article class="directory-area" id="menu-student">
+    <h3>Student Management</h3>
+    <div class="menu-group">
+        <h4>Academic</h4>
+        <ol class="menu-entries" start="1">
+            <li id="route-faculties.index" data-route="faculties.index"><div class="menu-entry">
+                <div><strong>Faculties</strong><code>/faculties</code></div>
+                <span>Create the faculty that will group academic departments.</span>
+            </div></li>
+            <li id="route-departments.index" data-route="departments.index"><div class="menu-entry">
+                <div><strong>Departments</strong><code>/departments</code></div>
+                <span>Create the department, select its faculty where applicable, and choose its type.</span>
+            </div></li>
+            <li id="route-programs.index" data-route="programs.index"><div class="menu-entry">
+                <div><strong>Programs</strong><code>/programs</code></div>
+                <span>Add the degree or programme under its department. Applications and student records use this programme.</span>
+            </div></li>
+            <li id="route-batches.index" data-route="batches.index"><div class="menu-entry">
+                <div><strong>Batches &amp; Sections</strong><code>/batches</code></div>
+                <span>After the program and academic session exist, create the intake batch. Add sections on the full batch edit page described in <a href="#terms-and-rooms">step 3</a>.</span>
+            </div></li>
+            <li id="route-courses.index" data-route="courses.index"><div class="menu-entry">
+                <div><strong>Courses</strong><code>/courses</code></div>
+                <span>Create a department-owned course with its code, credits, and type. Open the course details to manage its subjects.</span>
+            </div></li>
+            <li id="route-sessions.index" data-route="sessions.index"><div class="menu-entry">
+                <div><strong>Academic Sessions</strong><code>/sessions</code></div>
+                <span>Create the academic session, then add semesters from the full session edit page described in <a href="#terms-and-rooms">step 3</a>. Set the relevant semester as current.</span>
+            </div></li>
+            <li id="route-buildings.index" data-route="buildings.index"><div class="menu-entry">
+                <div><strong>Buildings &amp; Rooms</strong><code>/buildings</code></div>
+                <span>Add buildings to an existing campus. Open <code>/rooms</code> to add classrooms or exam venues and enter their capacities.</span>
+            </div></li>
+            <li id="route-campuses.index" data-route="campuses.index"><div class="menu-entry">
+                <div><strong>Campuses</strong><code>/campuses</code></div>
+                <span>Set up campuses before adding buildings.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Students</h4>
+        <ol class="menu-entries" start="9">
+            <li id="route-students.index" data-route="students.index"><div class="menu-entry">
+                <div><strong>Student List</strong><code>/students</code></div>
+                <span>Find students by ID, name, or filters. Open a student to see the programme, batch, status history, or linked login. Use Add Student for direct registration.</span>
+            </div></li>
+            <li id="route-enrollments.index" data-route="enrollments.index"><div class="menu-entry">
+                <div><strong>Enrollments</strong><code>/enrollments</code></div>
+                <span>Enroll a student in a semester and optionally a section. Use bulk enrollment for an active batch, or withdraw an existing enrollment.</span>
+            </div></li>
+            <li id="route-attendance.students.index" data-route="attendance.students.index"><div class="menu-entry">
+                <div><strong>Attendance</strong><code>/attendance/students</code></div>
+                <span>Choose a course offering and date, load eligible students, record their attendance and save.</span>
+            </div></li>
+            <li id="route-leave.index" data-route="leave.index"><div class="menu-entry">
+                <div><strong>Leave Management</strong><code>/leave</code></div>
+                <span>Record or review student leave. Select a student, leave type and dates, then approve or reject as authorized.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Facilities</h4>
+        <ol class="menu-entries" start="13">
+            <li id="route-hostel.index" data-route="hostel.index"><div class="menu-entry">
+                <div><strong>Hostel List</strong><code>/hostel</code></div>
+                <span>Create the hostel and room types, then open its Rooms list and enter room capacities.</span>
+            </div></li>
+            <li id="route-hostel.allocations" data-route="hostel.allocations"><div class="menu-entry">
+                <div><strong>Hostel Allocations</strong><code>/hostel/allocations</code></div>
+                <span>Choose an eligible student or staff member and a room with space. Vacate the allocation when they leave.</span>
+            </div></li>
+            <li id="route-transport.index" data-route="transport.index"><div class="menu-entry">
+                <div><strong>Vehicles &amp; Routes</strong><code>/transport</code></div>
+                <span>Add vehicles, set up routes, and add pickup stops with times.</span>
+            </div></li>
+            <li id="route-transport.allocations" data-route="transport.allocations"><div class="menu-entry">
+                <div><strong>Transport Allocations</strong><code>/transport/allocations</code></div>
+                <span>Assign an eligible student or staff member to a route and pickup stop. End the allocation when service stops.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Study Materials</h4>
+        <ol class="menu-entries" start="17">
+            <li id="route-study-materials.index" data-route="study-materials.index"><div class="menu-entry">
+                <div><strong>Materials</strong><code>/study-materials</code></div>
+                <span>Use Materials, Assignments, and Types to manage files and tasks for course offerings.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Communicate</h4>
+        <ol class="menu-entries" start="18">
+            <li id="route-notices.index" data-route="notices.index"><div class="menu-entry">
+                <div><strong>Notices</strong><code>/notices</code></div>
+                <span>Create a category if needed, choose the audience, and publish or schedule the notice.</span>
+            </div></li>
+            <li id="route-events.index" data-route="events.index"><div class="menu-entry">
+                <div><strong>Events</strong><code>/events</code></div>
+                <span>Create a university event and verify its date, audience or public visibility as applicable.</span>
+            </div></li>
+        </ol>
+    </div>
+</article>
+
+<article class="directory-area" id="menu-admission">
+    <h3>Admission Management</h3>
+    <div class="menu-group">
+        <h4>Admission</h4>
+        <ol class="menu-entries" start="1">
+            <li id="route-admissions.index" data-route="admissions.index"><div class="menu-entry">
+                <div><strong>Applications</strong><code>/admissions</code></div>
+                <span>Create or filter applications, open a record, review its status history and convert an approved applicant when ready.</span>
+            </div></li>
+            <li id="route-admissions.transfer" data-route="admissions.transfer"><div class="menu-entry">
+                <div><strong>Transfer In/Out</strong><code>/admissions/transfer</code></div>
+                <span>Record a transfer out for an active student or a return for a transferred student. Check the transfer history.</span>
+            </div></li>
+            <li id="route-admissions.id-cards" data-route="admissions.id-cards"><div class="menu-entry">
+                <div><strong>ID Cards</strong><code>/admissions/id-cards</code></div>
+                <span>Find eligible active students, select one or more and preview or print their university ID cards.</span>
+            </div></li>
+        </ol>
+    </div>
+</article>
+
+<article class="directory-area" id="menu-accounting">
+    <h3>Accounting Management</h3>
+    <div class="menu-group">
+        <h4>Finance</h4>
+        <ol class="menu-entries" start="1">
+            <li id="route-finance.overview" data-route="finance.overview"><div class="menu-entry">
+                <div><strong>Overview</strong><code>/finance/overview</code></div>
+                <span>Review recorded income, expenses and the resulting balance, with links to the underlying finance records.</span>
+            </div></li>
+            <li id="route-fee-types.index" data-route="fee-types.index"><div class="menu-entry">
+                <div><strong>Fee Types</strong><code>/fee-types</code></div>
+                <span>Define a fee category and frequency before assigning it to students.</span>
+            </div></li>
+            <li id="route-fee-assignments.index" data-route="fee-assignments.index"><div class="menu-entry">
+                <div><strong>Fee Assignments</strong><code>/fee-assignments</code></div>
+                <span>Assign a fee individually or in bulk, review balances and due fees, and use a waiver where authorized.</span>
+            </div></li>
+            <li id="route-payments.index" data-route="payments.index"><div class="menu-entry">
+                <div><strong>Payments</strong><code>/payments</code></div>
+                <span>Review the payment log. Open Collect Payment to select a pending or partly paid assignment, record the amount and generate a receipt number.</span>
+            </div></li>
+            <li id="route-scholarships.index" data-route="scholarships.index"><div class="menu-entry">
+                <div><strong>Scholarships</strong><code>/scholarships</code></div>
+                <span>Create scholarship terms. Open View Applications to record or review applications and approve or reject them.</span>
+            </div></li>
+            <li id="route-finance.incomes.index" data-route="finance.incomes.index"><div class="menu-entry">
+                <div><strong>Incomes</strong><code>/finance/incomes</code></div>
+                <span>Create an income category if needed, then record an amount, date and reference for an income entry.</span>
+            </div></li>
+            <li id="route-finance.expenses.index" data-route="finance.expenses.index"><div class="menu-entry">
+                <div><strong>Expenses</strong><code>/finance/expenses</code></div>
+                <span>Create an expense category if needed, then record an amount, date and reference for an expense entry.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Payroll</h4>
+        <ol class="menu-entries" start="8">
+            <li id="route-salary.index" data-route="salary.index"><div class="menu-entry">
+                <div><strong>Salary Structures</strong><code>/salary</code></div>
+                <span>Set up the salary structure for each staff member before generating payroll.</span>
+            </div></li>
+            <li id="route-payroll.index" data-route="payroll.index"><div class="menu-entry">
+                <div><strong>Payroll</strong><code>/payroll</code></div>
+                <span>Generate payroll for the pay period, review it, approve it and record it as paid after disbursement.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Inventory</h4>
+        <ol class="menu-entries" start="10">
+            <li id="route-inventory.index" data-route="inventory.index"><div class="menu-entry">
+                <div><strong>Items &amp; Stock</strong><code>/inventory</code></div>
+                <span>Set up categories, stores and items. Record stock-in and issue available quantities to authorized recipients.</span>
+            </div></li>
+            <li id="route-suppliers.index" data-route="suppliers.index"><div class="menu-entry">
+                <div><strong>Suppliers</strong><code>/suppliers</code></div>
+                <span>Add or update supplier details before recording purchases or stock-in where a supplier is applicable.</span>
+            </div></li>
+        </ol>
+    </div>
+</article>
+
+<article class="directory-area" id="menu-examination">
+    <h3>Examination Management</h3>
+    <div class="menu-group">
+        <h4>Timetable</h4>
+        <ol class="menu-entries" start="1">
+            <li id="route-schedules.index" data-route="schedules.index"><div class="menu-entry">
+                <div><strong>Class Schedules</strong><code>/schedules</code></div>
+                <span>Select a course offering, time and optional room. Review conflicts before saving a class slot.</span>
+            </div></li>
+            <li id="route-exam-schedules.index" data-route="exam-schedules.index"><div class="menu-entry">
+                <div><strong>Exam Schedules</strong><code>/exam-schedules</code></div>
+                <span>Create dated exam slots for course offerings. Publish the schedule to make eligible upcoming exams visible to students.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Examinations</h4>
+        <ol class="menu-entries" start="3">
+            <li id="route-exam-types.index" data-route="exam-types.index"><div class="menu-entry">
+                <div><strong>Exam Types</strong><code>/exam-types</code></div>
+                <span>Define assessment types such as Midterm and Final before setting mark distributions.</span>
+            </div></li>
+            <li id="route-mark-distributions.index" data-route="mark-distributions.index"><div class="menu-entry">
+                <div><strong>Mark Distribution</strong><code>/mark-distributions</code></div>
+                <span>Choose the course offering and exam type, then enter total marks, passing marks where used, and weight.</span>
+            </div></li>
+            <li id="route-marks.index" data-route="marks.index"><div class="menu-entry">
+                <div><strong>Mark Entry</strong><code>/marks</code></div>
+                <span>Choose the course offering and mark distribution, enter marks or mark absences, and save.</span>
+            </div></li>
+            <li id="route-admit-cards.index" data-route="admit-cards.index"><div class="menu-entry">
+                <div><strong>Admit Cards</strong><code>/admit-cards</code></div>
+                <span>Select an active course offering in the current semester with a published exam schedule. Print cards for eligible enrolled students.</span>
+            </div></li>
+            <li id="route-results.index" data-route="results.index"><div class="menu-entry">
+                <div><strong>Process Results</strong><code>/results</code></div>
+                <span>Select the semester, process results, review them, then publish them when ready for students.</span>
+            </div></li>
+            <li id="route-mark-ledger.index" data-route="mark-ledger.index"><div class="menu-entry">
+                <div><strong>Mark Ledger</strong><code>/mark-ledger</code></div>
+                <span>Review the semester’s grade and mark records. Use it to check results before sharing them.</span>
+            </div></li>
+            <li id="route-grading.index" data-route="grading.index"><div class="menu-entry">
+                <div><strong>Grading System</strong><code>/grading</code></div>
+                <span>Create a grading system and grade bands. Make sure a default grading system is available before processing results.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Transcripts</h4>
+        <ol class="menu-entries" start="10">
+            <li id="route-transcripts.index" data-route="transcripts.index"><div class="menu-entry">
+                <div><strong>Transcripts &amp; Certificates</strong><code>/transcripts</code></div>
+                <span>Select the student, document type and semester where needed, then generate and open the document.</span>
+            </div></li>
+        </ol>
+    </div>
+</article>
+
+<article class="directory-area" id="menu-library">
+    <h3>Library Management</h3>
+    <div class="menu-group">
+        <h4>Library</h4>
+        <ol class="menu-entries" start="1">
+            <li id="route-library.index" data-route="library.index"><div class="menu-entry">
+                <div><strong>Book List</strong><code>/library</code></div>
+                <span>Create book categories and add books with their copy counts.</span>
+            </div></li>
+            <li id="route-library.issue" data-route="library.issue"><div class="menu-entry">
+                <div><strong>Issue Book</strong><code>/library/issue</code></div>
+                <span>Select a member, book and due date to issue a copy. Use the return action on eligible issue records.</span>
+            </div></li>
+            <li id="route-library.overdue" data-route="library.overdue"><div class="menu-entry">
+                <div><strong>Book Return Due</strong><code>/library/overdue</code></div>
+                <span>Review loans past their due date and follow up with the borrower.</span>
+            </div></li>
+            <li id="route-library.members" data-route="library.members"><div class="menu-entry">
+                <div><strong>Library Members</strong><code>/library/members</code></div>
+                <span>Create a library member for a student or staff member before issuing books to them.</span>
+            </div></li>
+        </ol>
+    </div>
+</article>
+
+<article class="directory-area" id="menu-admin">
+    <h3>Super Admin</h3>
+    <div class="menu-group">
+        <h4>Staff &amp; HR</h4>
+        <ol class="menu-entries" start="1">
+            <li id="route-staff.index" data-route="staff.index"><div class="menu-entry">
+                <div><strong>Staff List</strong><code>/staff</code></div>
+                <span>Create and maintain staff records, with a login where needed. Confirm department, designation and employment details.</span>
+            </div></li>
+            <li id="route-teachers.index" data-route="teachers.index"><div class="menu-entry">
+                <div><strong>Teachers</strong><code>/teachers</code></div>
+                <span>Create a teacher with a department, designation and login. The Teacher role controls their available teaching actions.</span>
+            </div></li>
+            <li id="route-attendance.staff.index" data-route="attendance.staff.index"><div class="menu-entry">
+                <div><strong>Attendance</strong><code>/attendance/staff</code></div>
+                <span>Select a date and record staff attendance before reviewing HR records or running any related checks.</span>
+            </div></li>
+            <li id="route-staff-leave.index" data-route="staff-leave.index"><div class="menu-entry">
+                <div><strong>Leave</strong><code>/staff-leave</code></div>
+                <span>Create or review staff leave and approve or reject it as authorized.</span>
+            </div></li>
+            <li id="route-designations.index" data-route="designations.index"><div class="menu-entry">
+                <div><strong>Designations</strong><code>/designations</code></div>
+                <span>Create job titles before creating staff or teachers who require them.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Front Desk</h4>
+        <ol class="menu-entries" start="6">
+            <li id="route-visitors.index" data-route="visitors.index"><div class="menu-entry">
+                <div><strong>Visitor Log</strong><code>/visitors</code></div>
+                <span>Configure visit purposes as needed, record check-ins, and check out visitors when they leave.</span>
+            </div></li>
+            <li id="route-enquiries.index" data-route="enquiries.index"><div class="menu-entry">
+                <div><strong>Enquiries</strong><code>/enquiries</code></div>
+                <span>Record the enquiry and its source, then update the follow-up status.</span>
+            </div></li>
+            <li id="route-complaints.index" data-route="complaints.index"><div class="menu-entry">
+                <div><strong>Complaints</strong><code>/complaints</code></div>
+                <span>Record the complaint, select its type and update its status as it is handled.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Reports</h4>
+        <ol class="menu-entries" start="9">
+            <li id="route-reports.index" data-route="reports.index"><div class="menu-entry">
+                <div><strong>All Reports</strong><code>/reports</code></div>
+                <span>Open the Student, Fee, Finance, Library or Salary report to review records from the relevant module.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Front Website</h4>
+        <ol class="menu-entries" start="10">
+            <li id="route-frontweb.pages.index" data-route="frontweb.pages.index"><div class="menu-entry">
+                <div><strong>Pages</strong><code>/frontweb/pages</code></div>
+                <span>Open the website content dashboard for links such as Sliders, News and Events.</span>
+            </div></li>
+            <li id="route-frontweb.news.index" data-route="frontweb.news.index"><div class="menu-entry">
+                <div><strong>News</strong><code>/frontweb/news</code></div>
+                <span>Create and manage news stories, then check the public News page for visible content.</span>
+            </div></li>
+            <li id="route-frontweb.sliders.index" data-route="frontweb.sliders.index"><div class="menu-entry">
+                <div><strong>Sliders</strong><code>/frontweb/sliders</code></div>
+                <span>Manage slider images, display order and activity in the CMS. The current public home page uses its own slides.</span>
+            </div></li>
+        </ol>
+    </div>
+    <div class="menu-group">
+        <h4>Administration links</h4>
+        <ol class="menu-entries" start="13">
+            <li id="route-settings.general" data-route="settings.general"><div class="menu-entry">
+                <div><strong>Settings</strong><code>/settings/general</code></div>
+                <span>Configure university identity, regional and display preferences. Open Student Panel at <code>/settings/student-panel</code> for portal access guidance.</span>
+            </div></li>
+            <li id="route-users.index" data-route="users.index"><div class="menu-entry">
+                <div><strong>Users</strong><code>/users</code></div>
+                <span>Manage login accounts and assign roles where authorized. Student and teacher records have their own creation workflows.</span>
+            </div></li>
+            <li id="route-roles.index" data-route="roles.index"><div class="menu-entry">
+                <div><strong>Roles &amp; Permissions</strong><code>/roles</code></div>
+                <span>Select or create a role, grant only the needed page and action permissions, and save. Use My permissions to review your own grants.</span>
+            </div></li>
+            <li id="route-audit.index" data-route="audit.index"><div class="menu-entry">
+                <div><strong>Audit Logs</strong><code>/audit</code></div>
+                <span>Review audit records and sign-in activity where available when investigating a reported action.</span>
+            </div></li>
+        </ol>
+    </div>
+</article>
+
+<article class="directory-area" id="menu-portal">
+    <h3>Student Portal</h3>
+    <div class="menu-group">
+        <h4>Student navigation</h4>
+        <ol class="menu-entries" start="1">
+            <li id="route-student-portal" data-route="student-portal"><div class="menu-entry">
+                <div><strong>My profile</strong><code>/student-portal</code></div>
+                <span>Check your student ID, programme, batch, and the profile information recorded by staff.</span>
+            </div></li>
+            <li id="route-student-portal.courses" data-route="student-portal.courses"><div class="menu-entry">
+                <div><strong>Courses</strong><code>/student-portal/courses</code></div>
+                <span>Review semester enrollments, registered courses and eligible courses offered to your section.</span>
+            </div></li>
+            <li id="route-student-portal.schedule" data-route="student-portal.schedule"><div class="menu-entry">
+                <div><strong>Schedule</strong><code>/student-portal/schedule</code></div>
+                <span>See current class times and published upcoming exams for your eligible course offerings.</span>
+            </div></li>
+            <li id="route-student-portal.attendance" data-route="student-portal.attendance"><div class="menu-entry">
+                <div><strong>Attendance</strong><code>/student-portal/attendance</code></div>
+                <span>Review attendance already recorded by staff or teachers.</span>
+            </div></li>
+            <li id="route-student-portal.results" data-route="student-portal.results"><div class="menu-entry">
+                <div><strong>Results</strong><code>/student-portal/results</code></div>
+                <span>See published grades, GPA, and semester summaries.</span>
+            </div></li>
+            <li id="route-student-portal.fees" data-route="student-portal.fees"><div class="menu-entry">
+                <div><strong>Fees</strong><code>/student-portal/fees</code></div>
+                <span>See fee assignments, recorded payments, receipts and scholarship application status. Arrange payment with Accounting.</span>
+            </div></li>
+            <li id="route-student-portal.resources" data-route="student-portal.resources"><div class="menu-entry">
+                <div><strong>Study resources</strong><code>/student-portal/resources</code></div>
+                <span>Open or download published course materials and assignment attachments.</span>
+            </div></li>
+            <li id="route-student-portal.services" data-route="student-portal.services"><div class="menu-entry">
+                <div><strong>Student services</strong><code>/student-portal/services</code></div>
+                <span>Review book loans, hostel rooms, transport stops, leave records and issued documents.</span>
+            </div></li>
+            <li id="route-student-portal.notices" data-route="student-portal.notices"><div class="menu-entry">
+                <div><strong>Notices</strong><code>/student-portal/notices</code></div>
+                <span>Read current notices published for students or all users.</span>
+            </div></li>
+            <li id="route-profile.edit" data-route="profile.edit"><div class="menu-entry">
+                <div><strong>Account settings</strong><code>/profile</code></div>
+                <span>Manage account details and password.</span>
+            </div></li>
+        </ol>
+    </div>
+</article>
+</section>
+
+<section id="related-pages" aria-labelledby="related-heading">
+    <h2 id="related-heading">Related pages and shortcuts</h2>
+    <div class="flow-card">
+        <h3>Admission, academic and office setup</h3>
+        <ul>
+            <li><strong>Admission Statuses</strong> <code>/admission-statuses</code> sets review order and which status permits conversion.</li>
+            <li><strong>Rooms</strong> <code>/rooms</code> is a separate page for room setup. Use an existing building for each room.</li>
+            <li><strong>Work Shifts</strong> <code>/shifts</code> configures attendance shifts. <strong>Leave Types</strong> <code>/leave-types</code> supplies choices for student and staff leave.</li>
+            <li><strong>Scholarship Applications</strong> <code>/scholarships/applications</code> records and reviews awards. <strong>Due Fees</strong> <code>/fee-assignments/due</code> tracks unpaid charges.</li>
+            <li><strong>Report pages</strong> are available from All Reports. Student <code>/reports/students</code>, Fee <code>/reports/fees</code>, Finance <code>/reports/finance</code>, Library <code>/reports/library</code> and Salary <code>/reports/salary</code>.</li>
+            <li><strong>Permission catalogue</strong> <code>/permissions</code> manages permission definitions and categories for authorized administrators. Use Roles &amp; Permissions to grant access.</li>
+            <li><strong>Settings → Student Panel</strong> <code>/settings/student-panel</code> explains student access and password recovery. States &amp; Provinces, Districts &amp; Cities, Mail Settings, SMS Settings, Payment Gateways and Online Application currently open Coming Soon screens.</li>
+        </ul>
+    </div>
+    <div class="flow-card">
+        <h3>Public website and account actions</h3>
+        <ul>
+            <li><strong>University website</strong> <code>/</code> links to About, Study, Apply, Campus Life, Research, News and Contact. Study and News open individual programme and story pages.</li>
+            <li><strong>Account access</strong> starts at <code>/login</code>. The Forgot password form is at <code>/forgot-password</code>. Signed-in users open Account settings from their navigation and use the profile menu to sign out.</li>
+        </ul>
+    </div>
+</section>
+
+<footer class="sources">
+    Matched to the current
+    <a href="../config/sidebar.php">sidebar configuration</a>,
+    <a href="../app/Support/StudentPortalNavigation.php">Student Portal navigation</a>,
+    <a href="../routes/web.php">application routes</a> and
+    <a href="../routes/auth.php">account routes</a>.
+</footer>
+</main>
+</div>
+</body>
+</html>

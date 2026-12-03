@@ -1,0 +1,32 @@
+[data-modal-actions] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding-block: 1rem;
+}
+
+[data-modal-actions] > button[type="submit"] {
+    margin-inline-start: auto;
+}
+
+form[x-modal-form] button[type="submit"]:disabled,
+.record-form-dialog button[type="submit"]:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.modal-field-error {
+    display: block;
+    margin-top: .25rem;
+    color: #b91c1c;
+    font-size: .75rem;
+}
+
+.dark .modal-field-error {
+    color: #fca5a5;
+}
+
+form :is(input, select, textarea)[data-modal-invalid] {
+    border-color: #ef4444;
+}

@@ -18,12 +18,56 @@ export default function searchableSelect(searchUrl, initialOptions = [], selecte
         selectedId: selected ?? null,
         options: normalize(initialOptions),
         matches: normalize(initialOptions),
+        dropdownStyle: {},
         init() {
             const chosen = this.options.find((option) => String(option.id) === String(selected));
             if (chosen) {
                 this.selectedId = chosen.id;
                 this.query = this.labelFor(chosen);
             }
+            this.syncHidden();
+            this.$nextTick(() => {
+                window.addEventListener('scroll', this.reposition, true);
+                window.addEventListener('resize', this.reposition);
+            });
+        },
+        syncHidden() {
+            const hidden = this.$el.querySelector('input[type="hidden"]');
+            if (hidden) hidden.value = this.selectedId ?? '';
+        },
+        destroy() {
+            window.removeEventListener('scroll', this.reposition, true);
+            window.removeEventListener('resize', this.reposition);
+        },
+        reposition() {
+            if (!this.open) return;
+            const trigger = this.$refs.input;
+            if (!trigger) return;
+            const rect = trigger.getBoundingClientRect();
+            const gap = 4;
+            const minH = 160;
+            const maxH = 288;
+            const spaceBelow = window.innerHeight - rect.bottom - gap - 8;
+            const spaceAbove = rect.top - gap - 8;
+            const openUp = spaceBelow < minH && spaceAbove > spaceBelow;
+            const available = openUp ? spaceAbove : spaceBelow;
+            const height = Math.max(minH, Math.min(maxH, available));
+            let left = rect.left;
+            const width = rect.width;
+            if (left + width > window.innerWidth - 8) left = Math.max(8, window.innerWidth - width - 8);
+            const style = {
+                position: 'fixed',
+                left: `${left}px`,
+                width: `${width}px`,
+                maxHeight: `${height}px`,
+                overflowY: 'auto',
+            };
+            if (openUp) {
+                style.bottom = `${window.innerHeight - rect.top + gap}px`;
+            } else {
+                style.top = `${rect.bottom + gap}px`;
+            }
+            this.dropdownStyle = style;
         },
         labelFor(option) {
             return option.code ? `${option.label} (${option.code})` : option.label;
@@ -39,10 +83,12 @@ export default function searchableSelect(searchUrl, initialOptions = [], selecte
             this.query = this.labelFor(option);
             this.open = false;
             this.message = '';
+            this.syncHidden();
         },
         onFocus() {
             this.open = true;
             this.visibleCount = 10;
+            this.$nextTick(() => this.reposition());
             if (this.selectedId) {
                 this.matches = this.options;
             } else {
@@ -53,6 +99,8 @@ export default function searchableSelect(searchUrl, initialOptions = [], selecte
             this.selectedId = null;
             this.open = true;
             this.visibleCount = 10;
+            this.syncHidden();
+            this.$nextTick(() => this.reposition());
             clearTimeout(timer);
             timer = setTimeout(() => this.filter(), 200);
         },
@@ -70,6 +118,10 @@ export default function searchableSelect(searchUrl, initialOptions = [], selecte
                 `${option.label} ${option.code}`.toLowerCase().includes(query.toLowerCase()),
             );
             this.matches = local;
+            if (!searchUrl) {
+                this.message = '';
+                return;
+            }
 
             pending = new AbortController();
             const { signal } = pending;

@@ -12,14 +12,14 @@
 
 
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200">
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                 <tr>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Name</th>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Location</th>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Incharge</th>
-                    <th class="px-4 py-3 text-center font-medium text-gray-600">Items</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Store</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Location</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Incharge</th>
+                    <th class="px-4 py-3 text-center text-base font-bold text-blue-900 dark:text-blue-200">Items</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th><th class="row-action-heading px-4 py-3 text-right text-base font-bold text-blue-900 dark:text-blue-200">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -44,7 +44,7 @@
                 @endforelse
             </tbody>
         </table>
-        @if($stores->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $stores->links() }}</div>@endif
+        @if($stores->hasPages())<div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $stores->links() }}</div>@endif
     </div>
 
     <div id="add-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center z-50">

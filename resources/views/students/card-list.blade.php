@@ -10,7 +10,7 @@
             <thead class="bg-gray-50">
                 <tr>
                     @if($canPrint)<th class="px-4 py-3"><span class="sr-only">Select</span></th>@endif
-                    <th class="px-4 py-3">Student ID</th><th class="px-4 py-3">Name</th>
+                    <th class="px-4 py-3">Student ID</th><th class="px-4 py-3">Student</th>
                     <th class="px-4 py-3">Program</th><th class="px-4 py-3">Batch</th>
                     @if($canPrint)<th class="px-4 py-3"><span class="sr-only">Actions</span></th>@endif
                 </tr>

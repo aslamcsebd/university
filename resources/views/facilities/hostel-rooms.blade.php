@@ -17,16 +17,16 @@
         </div>
 
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-            <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200">
+            <table class="w-full text-[15px]">
+                <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                     <tr>
-                        <th class="text-left px-5 py-3 font-medium text-gray-600">Room</th>
-                        <th class="text-left px-5 py-3 font-medium text-gray-600">Type</th>
-                        <th class="text-left px-5 py-3 font-medium text-gray-600">Floor</th>
-                        <th class="text-left px-5 py-3 font-medium text-gray-600">Capacity</th>
-                        <th class="text-left px-5 py-3 font-medium text-gray-600">Occupants</th>
-                        <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
-                        <th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Room</th>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Type</th>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Floor</th>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Capacity</th>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Occupants</th>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Status</th>
+                        <th class="row-action-heading text-right px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Actions</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
@@ -66,34 +66,33 @@
                     @endforelse
                 </tbody>
             </table>
-            @if($rooms->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $rooms->links() }}</div>@endif
+            @if($rooms->hasPages())<div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $rooms->links() }}</div>@endif
         </div>
 
         {{-- Create / Edit Room Modal --}}
         @if(\App\Support\PermissionCatalog::canVisit(auth()->user(), 'hostel.rooms.update') || \App\Support\PermissionCatalog::canVisit(auth()->user(), 'hostel.rooms.store'))
-        <div :class="open ? '' : 'hidden'" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div x-cloak :class="open ? '' : 'hidden'" class="fixed inset-0 z-50 flex items-center justify-center p-4">
             <div class="absolute inset-0 bg-black/40" @click="open = false"></div>
             <div class="relative bg-white rounded-xl shadow-xl w-full max-w-lg">
                 <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-                    <h2 class="text-base font-semibold text-gray-900" x-text="mode === 'edit' ? 'Edit Room' : 'Add Room'"></h2>
+                    <h2 class="text-lg font-semibold text-gray-900" x-text="mode === 'edit' ? 'Edit Room' : 'Add Room'"></h2>
                     <button type="button" @click="open = false" class="text-gray-400 hover:text-gray-600">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
-                <form :action="mode === 'edit' ? '{{ url('/hostel/'.$hostel->id.'/rooms') }}/' + id : '{{ route('hostel.rooms.store', $hostel) }}'" method="POST">
+                <form x-modal-form="open" data-modal-unique="{{ route('modal-uniqueness', ['form' => 'hostel-rooms']) }}" :data-modal-record="id" data-modal-parent="{{ $hostel->id }}" :action="mode === 'edit' ? '{{ url('/hostel/'.$hostel->id.'/rooms') }}/' + id : '{{ route('hostel.rooms.store', $hostel) }}'" method="POST">
                     @csrf
                     <input type="hidden" name="_method" :value="mode === 'edit' ? 'PUT' : 'POST'">
                     <div class="px-6 py-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="sm:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Room number <span class="text-red-500">*</span></label><input type="text" name="room_number" x-model="form.room_number" required maxlength="50" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">@error('room_number')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror</div>
+                        <div class="sm:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Room number <span class="text-red-500">*</span></label><input type="text" name="room_number" data-modal-unique-field x-model="form.room_number" required maxlength="50" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">@error('room_number')<p data-modal-server-error="room_number" class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror</div>
                         <div class="sm:col-span-2"><label class="block text-sm font-medium text-gray-700 mb-1">Room type</label><select name="room_type_id" x-model="form.room_type_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"><option value="">Choose a type (optional)</option>@foreach($roomTypes as $type)<option value="{{ $type->id }}">{{ $type->name }}</option>@endforeach</select></div>
                         <div><label class="block text-sm font-medium text-gray-700 mb-1">Floor <span class="text-red-500">*</span></label><input type="number" name="floor" x-model="form.floor" required min="0" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                         <div><label class="block text-sm font-medium text-gray-700 mb-1">Capacity <span class="text-red-500">*</span></label><input type="number" name="capacity" x-model="form.capacity" required min="1" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                     </div>
-                    <div class="flex justify-between gap-3 px-6 py-4 border-t border-gray-100">
+                    <div data-modal-actions class="flex justify-between gap-3 px-6 py-4 border-t border-gray-100">
                         <button type="button" @click="open = false"
                                 class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
                         <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">
-                            <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                             <span x-text="mode === 'edit' ? 'Update Room' : 'Create Room'"></span>
                         </button>
                     </div>

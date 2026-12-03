@@ -8,7 +8,7 @@
     <x-slot name="title">{{ $title }}</x-slot>
     <h1 class="mb-6 text-2xl font-bold text-gray-900">{{ $title }}</h1>
     @access($action)
-        <form data-record-form method="POST" action="{{ route($action, $editing ? [$supplier] : []) }}" class="max-w-2xl space-y-4 rounded-xl border border-gray-200 bg-white p-5">
+        <form data-record-form data-modal-unique="{{ route('modal-uniqueness', ['form' => 'suppliers']) }}" data-modal-record="{{ $supplier->getKey() }}" method="POST" action="{{ route($action, $editing ? [$supplier] : []) }}" class="max-w-2xl space-y-4 rounded-xl border border-gray-200 bg-white p-5">
             @csrf
             @if ($editing)
                 @method('PUT')
@@ -18,7 +18,8 @@
                     <div>
                         <x-input-label :for="'supplier-'.$field" :value="$label" />
                         <x-text-input :id="'supplier-'.$field" :name="$field" :type="$field === 'email' ? 'email' : 'text'"
-                            :value="old($field, $supplier->{$field})" :required="$field === 'name'" class="mt-1 w-full" />
+                            :value="old($field, $supplier->{$field})" :required="$field === 'name'"
+                            :data-modal-unique-field="$field === 'name' ? 'true' : null" class="mt-1 w-full" />
                         <x-input-error :messages="$errors->get($field)" class="mt-1" />
                     </div>
                 @endforeach

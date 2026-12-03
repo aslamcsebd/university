@@ -15,15 +15,15 @@
 
 
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200">
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                 <tr>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Staff</th>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Route</th>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Boarding Stop</th>
-                    <th class="px-4 py-3 text-left font-medium text-gray-600">Start Date</th>
-                    <th class="px-4 py-3 text-center font-medium text-gray-600">Status</th>
-                    <th class="row-action-heading px-4 py-3 text-right font-medium text-gray-600">Actions</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Staff</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Route</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Boarding Stop</th>
+                    <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Start Date</th>
+                    <th class="px-4 py-3 text-center text-base font-bold text-blue-900 dark:text-blue-200">Status</th>
+                    <th class="row-action-heading px-4 py-3 text-right text-base font-bold text-blue-900 dark:text-blue-200">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">

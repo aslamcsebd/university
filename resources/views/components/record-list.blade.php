@@ -1,13 +1,13 @@
 @props(['records', 'columns', 'empty' => 'No records found.', 'actionsView' => null, 'actionData' => []])
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-    <table class="w-full text-sm">
-        <thead class="bg-gray-50 border-b border-gray-200">
+    <table class="w-full text-[15px]">
+        <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
             <tr>
                 @foreach($columns as $label => $field)
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">{{ $label }}</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">{{ $label }}</th>
                 @endforeach
-                <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th>
-                @if($actionsView)<th class="row-action-heading px-5 py-3 font-medium text-gray-600">Actions</th>@endif
+                <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th>
+                @if($actionsView)<th class="row-action-heading px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Actions</th>@endif
             </tr>
         </thead>
         <tbody class="divide-y divide-gray-100">
@@ -26,6 +26,6 @@
         </tbody>
     </table>
     @if(method_exists($records, 'hasPages') && $records->hasPages())
-        <div class="px-5 py-4 border-t border-gray-100">{{ $records->links() }}</div>
+        <div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $records->links() }}</div>
     @endif
 </div>

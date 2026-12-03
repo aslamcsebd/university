@@ -14,6 +14,7 @@ use App\Http\Controllers\FrontWeb;
 use App\Http\Controllers\HR;
 use App\Http\Controllers\Inventory;
 use App\Http\Controllers\Library;
+use App\Http\Controllers\ModalUniquenessController;
 use App\Http\Controllers\Payroll;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecordStatusController;
@@ -49,6 +50,8 @@ Route::name('university.')->group(function () {
 
 // Authenticated routes
 Route::middleware(['auth', AuthorizeModule::class])->group(function () {
+    Route::post('/modal-uniqueness/{form}', ModalUniquenessController::class)
+        ->middleware('throttle:120,1')->name('modal-uniqueness');
 
     // Theme toggle
     Route::post('/theme', function (Request $request) {
@@ -60,6 +63,9 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
 
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // User manual (personal page, visible to every authenticated user)
+    Route::get('/user-manual', [\App\Http\Controllers\ManualController::class, 'index'])->name('manual');
 
     Route::prefix('student-portal')->middleware('cache.headers:private;no_store')->controller(Students\StudentPortalController::class)->group(function () {
         Route::get('/', 'index')->name('student-portal');
@@ -129,6 +135,7 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::resource('rooms', Academic\RoomController::class)->except(['show']);
 
     // Faculties
+    Route::get('faculties/check', [Academic\FacultyController::class, 'check'])->name('faculties.check');
     Route::resource('faculties', Academic\FacultyController::class)->except(['show']);
 
     // Departments

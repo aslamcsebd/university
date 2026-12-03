@@ -78,7 +78,7 @@
                 <header class="dashboard-panel-header">
                     <h2 id="create-event-heading">Create Event</h2>
                 </header>
-                <form method="POST" action="{{ route('events.store') }}">
+                <form x-modal-form="show" data-modal-reset method="POST" action="{{ route('events.store') }}">
                     @csrf
                     @php
                         $field = 'mt-1 block w-full min-w-0 rounded-lg border-gray-300 text-sm focus:border-[var(--admin-focus)] focus:ring-blue-500';
@@ -88,26 +88,26 @@
                     <div class="space-y-4 px-5 py-4">
                         <div>
                             <label for="event-title" class="{{ $label }}">Title</label>
-                            <input id="event-title" type="text" name="title" maxlength="500" required value="{{ old('title') }}" class="{{ $field }}">
-                            <x-input-error :messages="$errors->get('title')" class="mt-1 dark:text-red-300" />
+                            <input id="event-title" type="text" name="title" maxlength="500" required data-modal-default="" value="{{ old('title') }}" class="{{ $field }}">
+                            <x-input-error :messages="$errors->get('title')" data-modal-server-error="title" class="mt-1 dark:text-red-300" />
                         </div>
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div>
                                 <label for="event-start" class="{{ $label }}">Starts</label>
-                                <input id="event-start" type="datetime-local" name="start_at" required value="{{ old('start_at') }}" class="{{ $field }}">
-                                <x-input-error :messages="$errors->get('start_at')" class="mt-1 dark:text-red-300" />
+                                <input id="event-start" type="datetime-local" name="start_at" required data-modal-default="" value="{{ old('start_at') }}" class="{{ $field }}">
+                                <x-input-error :messages="$errors->get('start_at')" data-modal-server-error="start_at" class="mt-1 dark:text-red-300" />
                             </div>
                             <div>
                                 <label for="event-end" class="{{ $label }}">Ends</label>
-                                <input id="event-end" type="datetime-local" name="end_at" required value="{{ old('end_at') }}" class="{{ $field }}">
-                                <x-input-error :messages="$errors->get('end_at')" class="mt-1 dark:text-red-300" />
+                                <input id="event-end" type="datetime-local" name="end_at" data-modal-at-or-after="start_at" required data-modal-default="" value="{{ old('end_at') }}" class="{{ $field }}">
+                                <x-input-error :messages="$errors->get('end_at')" data-modal-server-error="end_at" class="mt-1 dark:text-red-300" />
                             </div>
                         </div>
                         <div class="grid gap-4 sm:grid-cols-2">
                             <div>
                                 <label for="event-location" class="{{ $label }}">Location</label>
-                                <input id="event-location" type="text" name="location" maxlength="500" value="{{ old('location') }}" class="{{ $field }}">
-                                <x-input-error :messages="$errors->get('location')" class="mt-1 dark:text-red-300" />
+                                <input id="event-location" type="text" name="location" maxlength="500" data-modal-default="" value="{{ old('location') }}" class="{{ $field }}">
+                                <x-input-error :messages="$errors->get('location')" data-modal-server-error="location" class="mt-1 dark:text-red-300" />
                             </div>
                             <div>
                                 <label for="event-audience" class="{{ $label }}">Audience</label>
@@ -116,13 +116,13 @@
                                         <option value="{{ $value }}" @selected(old('audience', 'all') === $value)>{{ $option }}</option>
                                     @endforeach
                                 </select>
-                                <x-input-error :messages="$errors->get('audience')" class="mt-1 dark:text-red-300" />
+                                <x-input-error :messages="$errors->get('audience')" data-modal-server-error="audience" class="mt-1 dark:text-red-300" />
                             </div>
                         </div>
                         <div>
                             <label for="event-description" class="{{ $label }}">Description</label>
-                            <textarea id="event-description" name="description" rows="3" class="{{ $field }}">{{ old('description') }}</textarea>
-                            <x-input-error :messages="$errors->get('description')" class="mt-1 dark:text-red-300" />
+                            <textarea id="event-description" name="description" rows="2" class="{{ $field }}" data-modal-default="">{{ old('description') }}</textarea>
+                            <x-input-error :messages="$errors->get('description')" data-modal-server-error="description" class="mt-1 dark:text-red-300" />
                         </div>
                         <div>
                             <input type="hidden" name="is_published" value="0">
@@ -130,10 +130,10 @@
                                 <input name="is_published" type="checkbox" value="1" @checked(old('is_published', true)) class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
                                 Publish immediately
                             </label>
-                            <x-input-error :messages="$errors->get('is_published')" class="mt-1 dark:text-red-300" />
+                            <x-input-error :messages="$errors->get('is_published')" data-modal-server-error="is_published" class="mt-1 dark:text-red-300" />
                         </div>
                     </div>
-                    <footer class="flex justify-end gap-2 border-t border-[var(--admin-border)] px-5 py-4">
+                    <footer data-modal-actions class="flex justify-end gap-2 border-t border-[var(--admin-border)] px-5 py-4">
                         <button type="button" x-on:click="$dispatch('close-modal', 'create-event')"
                                 class="rounded-lg border border-[var(--admin-border)] px-4 py-2 text-sm font-semibold hover:bg-[var(--admin-inset)]">Cancel</button>
                         <button type="submit" class="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Create Event</button>

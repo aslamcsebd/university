@@ -13,8 +13,8 @@
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
-            <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Visitor</th><th class="text-left px-5 py-3 font-medium text-gray-600">Purpose</th><th class="text-left px-5 py-3 font-medium text-gray-600">Check In</th><th class="text-left px-5 py-3 font-medium text-gray-600">Check Out</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
+            <table class="w-full text-[15px]">
+                <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700"><tr><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Visitor</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Purpose</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Check In</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Check Out</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th><th class="row-action-heading text-right px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($visitors as $v)
                     <tr class="hover:bg-gray-50">

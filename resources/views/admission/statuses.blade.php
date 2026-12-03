@@ -10,13 +10,13 @@
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">Status List</h2></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Order</th><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Approval</th><th class="text-left px-5 py-2 font-medium text-gray-600">Apps</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Order</th><th class="text-left px-5 py-2 font-medium text-gray-600">Admission Status</th><th class="text-left px-5 py-2 font-medium text-gray-600">Approval</th><th class="text-left px-5 py-2 font-medium text-gray-600">Apps</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($statuses as $st)
                     <tr class="hover:bg-gray-50">
                         <td class="px-5 py-2 text-gray-400">{{ $st->order }}</td>
                         <td class="px-5 py-2"><span class="px-2 py-0.5 rounded-full text-xs text-white" style="background-color: {{ $st->color }}">{{ $st->name }}</span></td>
-                        <td class="px-5 py-2">{{ $st->is_approval_trigger ? '✅ Yes' : '—' }}</td>
+                        <td class="px-5 py-2">{{ $st->is_approval_trigger ? 'Yes' : '—' }}</td>
                         <td class="px-5 py-2 text-gray-500">{{ $st->applications_count }}</td>
                         <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$st" /></td><td class="row-action-cell px-5 py-2 text-right">
                             @access('admission.statuses.destroy')

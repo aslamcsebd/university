@@ -14,7 +14,7 @@ $sc = ['Excellent'=>'bg-green-100 text-green-800','Good'=>'bg-blue-100 text-blue
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Course</th><th>Semester</th><th>Attendance</th><th>GPA</th><th>Assignments</th><th>Status</th></tr></thead>
+        <thead><tr><th>ID</th><th>Student</th><th>Course</th><th>Semester</th><th>Attendance</th><th>GPA</th><th>Assignments</th><th>Status</th></tr></thead>
         <tbody>
         @foreach($students as $s)
         <tr>

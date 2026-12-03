@@ -3,8 +3,11 @@
 namespace Tests\Feature;
 
 use App\Http\Middleware\AuthorizeModule;
+use App\Models\Department;
+use App\Models\Faculty;
 use App\Models\Permission;
 use App\Models\PermissionPage;
+use App\Models\Program;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\PermissionCatalog;
@@ -39,15 +42,50 @@ class PagePermissionTest extends TestCase
         $this->get('/faculties')->assertForbidden();
     }
 
-    public function test_dashboard_cards_require_both_card_and_data_permission_before_querying(): void
+    public function test_faculty_counts_link_to_filtered_lists_only_with_destination_permissions(): void
+    {
+        $faculty = Faculty::create(['name' => 'Science', 'short_name' => 'SCI']);
+        $otherFaculty = Faculty::create(['name' => 'Arts', 'short_name' => 'ART']);
+        $department = Department::create(['name' => 'Physics', 'faculty_id' => $faculty->id]);
+        $otherDepartment = Department::create(['name' => 'History', 'faculty_id' => $otherFaculty->id]);
+        $program = Program::create(['name' => 'Physics degree', 'short_name' => 'PHY', 'department_id' => $department->id]);
+        Program::create(['name' => 'History degree', 'short_name' => 'HIS', 'department_id' => $otherDepartment->id]);
+
+        $departmentsUrl = route('departments.index', ['faculty' => $faculty->id]);
+        $programsUrl = route('programs.index', ['faculty' => $faculty->id]);
+        $reader = $this->userWith(['view.faculties']);
+        $role = $reader->roles()->firstOrFail();
+
+        $this->actingAs($reader)->get('/faculties')->assertOk()
+            ->assertDontSee('href="'.$departmentsUrl.'"', false)->assertDontSee('href="'.$programsUrl.'"', false);
+        $this->get($departmentsUrl)->assertForbidden();
+        $this->get($programsUrl)->assertForbidden();
+
+        $role->syncPermissions(['view.faculties', 'view.departments', 'view.programs']);
+        $this->get('/faculties')->assertOk()
+            ->assertSee('href="'.$departmentsUrl.'"', false)->assertSee('href="'.$programsUrl.'"', false);
+        $this->get($departmentsUrl)->assertOk()
+            ->assertViewHas('departments', fn ($page) => $page->pluck('id')->all() === [$department->id]);
+        $this->get($programsUrl)->assertOk()
+            ->assertViewHas('programs', fn ($page) => $page->pluck('id')->all() === [$program->id])
+            ->assertSee('name="faculty" value="'.$faculty->id.'"', false);
+        $this->get($programsUrl.'&department='.$otherDepartment->id)->assertOk()
+            ->assertViewHas('programs', fn ($page) => $page->isEmpty());
+
+        $role->syncPermissions(['view.faculties', 'view.departments']);
+        $this->get('/faculties')->assertOk()
+            ->assertSee('href="'.$departmentsUrl.'"', false)->assertDontSee('href="'.$programsUrl.'"', false);
+        $this->get($programsUrl)->assertForbidden();
+    }
+
+    public function test_dashboard_cards_require_data_permission_before_querying(): void
     {
         $reader = $this->userWith(['view.dashboard-students']);
         $queries = [];
         DB::listen(function ($query) use (&$queries) { $queries[] = $query->sql; });
-        $this->actingAs($reader)->get('/dashboard')->assertOk()->assertDontSee('Total Students')
-            ->assertViewHas('stats', fn ($stats) => $stats['students'] === null);
+        $this->actingAs($reader)->get('/dashboard')->assertOk()->assertDontSee('Total Students');
         $this->assertFalse(collect($queries)->contains(fn ($sql) => str_contains($sql, 'from "students"')));
-        $reader->syncPermissions(['view.students']);
+        $reader->roles()->first()->syncPermissions(['view.students']);
         $this->get('/dashboard')->assertOk()->assertSee('Total Students');
         $reader->roles()->first()->syncPermissions([]);
         $this->get('/dashboard')->assertOk()->assertDontSee('Total Students');

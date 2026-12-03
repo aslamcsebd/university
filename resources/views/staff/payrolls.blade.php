@@ -17,7 +17,7 @@ $payrolls = [
 
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Designation</th><th>Basic</th><th>Allowance</th><th>Deduction</th><th>Net Pay</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>ID</th><th>Staff Member</th><th>Designation</th><th>Basic</th><th>Allowance</th><th>Deduction</th><th>Net Pay</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($payrolls as $p)
         <tr>

@@ -25,14 +25,6 @@
                     <input type="text" name="code" value="{{ old('code') }}" maxlength="20" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
                 <div>
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Type <span class="text-red-500">*</span></label>
-                    <select name="type" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="academic" {{ old('type') == 'academic' ? 'selected' : '' }}>Academic</option>
-                        <option value="hr" {{ old('type') == 'hr' ? 'selected' : '' }}>HR</option>
-                        <option value="admin" {{ old('type') == 'admin' ? 'selected' : '' }}>Admin</option>
-                    </select>
-                </div>
-                <div>
                     <label class="block text-sm font-medium text-gray-700 mb-1">Faculty</label>
                     <select name="faculty_id" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                         <option value="">— Select Faculty —</option>
@@ -48,7 +40,7 @@
                 @access('departments.index')
                 <a href="{{ route('departments.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
                 @endaccess
-                <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Create Department</button>
+                <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Create Department</button>
             </div>
         </form>
         @endaccess

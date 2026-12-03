@@ -17,29 +17,29 @@
 
     <div class="max-w-2xl">
         @access('users.store')
-        <form method="POST" data-record-form action="{{ route('users.store') }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
+        <form method="POST" data-record-form data-modal-unique="{{ route('modal-uniqueness', ['form' => 'users']) }}" action="{{ route('users.store') }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
             @csrf
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Full Name <span class="text-red-500">*</span></label>
                 <input type="text" name="name" value="{{ old('name') }}" required
                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('name') border-red-400 @enderror">
-                @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                @error('name') <p data-modal-server-error="name" class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Email Address <span class="text-red-500">*</span></label>
-                <input type="email" name="email" value="{{ old('email') }}" required
+                <input type="email" name="email" data-modal-unique-field value="{{ old('email') }}" required
                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('email') border-red-400 @enderror">
-                @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                @error('email') <p data-modal-server-error="email" class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Password <span class="text-red-500">*</span></label>
-                <input type="password" name="password" required
+                <input type="password" name="password" minlength="8" pattern="(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\p{N}).*" required
                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('password') border-red-400 @enderror">
                 <p class="text-xs text-gray-400 mt-1">Min 8 characters, must include uppercase, lowercase, and number.</p>
-                @error('password') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                @error('password') <p data-modal-server-error="password" class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
@@ -47,14 +47,14 @@
                 <div class="grid grid-cols-2 gap-2">
                     @foreach($roles as $role)
                     <label class="flex items-center gap-2 p-2 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
-                        <input type="checkbox" name="roles[]" value="{{ $role->name }}"
+                        <input type="checkbox" name="roles[]" @if($loop->first) data-modal-required-group="true" @endif value="{{ $role->name }}"
                                {{ in_array($role->name, old('roles', [])) ? 'checked' : '' }}
                                class="rounded border-gray-300 text-blue-600">
                         <span class="text-sm text-gray-700">{{ ucfirst(str_replace('_', ' ', $role->name)) }}</span>
                     </label>
                     @endforeach
                 </div>
-                @error('roles') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                @error('roles') <p data-modal-server-error="roles" class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex items-center gap-2">
@@ -73,7 +73,7 @@
                 @endaccess
                 <button type="submit"
                         class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
-                    <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Create User
+                    Create User
                 </button>
             </div>
         </form>

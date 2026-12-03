@@ -6,19 +6,9 @@
         <div class="bg-white rounded-xl border border-gray-200 p-5">
             <h3 class="font-semibold text-gray-900 mb-4">Select Course & Exam</h3>
             <form method="GET" class="space-y-3">
-                <div><label class="block text-xs font-medium text-gray-700 mb-1">Course</label>
-                    <select name="session_course_id" onchange="this.form.submit()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select —</option>
-                        @foreach($sessionCourses as $sc)<option value="{{ $sc->id }}" {{ $selectedCourse?->id==$sc->id?'selected':'' }}>{{ $sc->course?->name }}</option>@endforeach
-                    </select>
-                </div>
+                <div><x-searchable-select id="session_course_id" name="session_course_id" label="Course" :options="$sessionCourses->map(fn($sc)=>['id'=>$sc->id,'name'=>$sc->course?->name])" :selected="$selectedCourse?->id" submit-on-change /></div>
                 @if($selectedCourse)
-                <div><label class="block text-xs font-medium text-gray-700 mb-1">Exam Type</label>
-                    <select name="distribution_id" onchange="this.form.submit()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select —</option>
-                        @foreach($distributions as $d)<option value="{{ $d->id }}" {{ $selectedDistribution?->id==$d->id?'selected':'' }}>{{ $d->examType?->name }} ({{ $d->total_marks }} marks)</option>@endforeach
-                    </select>
-                </div>
+                <div><x-searchable-select id="distribution_id" name="distribution_id" label="Exam Type" :options="$distributions->map(fn($d)=>['id'=>$d->id,'name'=>$d->examType?->name.' ('.$d->total_marks.' marks)'])" :selected="$selectedDistribution?->id" submit-on-change /></div>
                 @endif
             </form>
         </div>

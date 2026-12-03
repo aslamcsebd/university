@@ -1,4 +1,6 @@
 import '../css/record-form-dialog.css';
+import Alpine from 'alpinejs';
+import { setupModalForm } from './modal-form';
 
 export async function openRecordFormDialog(trigger) {
     if (!trigger.isConnected || document.querySelector('.record-form-dialog[open]')) return;
@@ -22,6 +24,7 @@ export async function openRecordFormDialog(trigger) {
     const progress = body.querySelector('[role="status"]');
     const errors = body.querySelector('[role="alert"]');
     let saving = false;
+    let validation;
 
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('cancel', event => {
@@ -29,6 +32,7 @@ export async function openRecordFormDialog(trigger) {
     });
     dialog.addEventListener('close', () => {
         load.abort();
+        validation?.destroy();
         dialog.remove();
         if (trigger.isConnected) trigger.focus();
     });
@@ -92,6 +96,8 @@ export async function openRecordFormDialog(trigger) {
             if (!saving) dialog.close();
         });
         body.append(form);
+        Alpine.initTree(form);
+        validation = setupModalForm(form);
 
         form.addEventListener('submit', async event => {
             if (event.defaultPrevented) return;
@@ -135,8 +141,8 @@ export async function openRecordFormDialog(trigger) {
                 if (!refresh) {
                     saving = false;
                     close.disabled = false;
-                    if (submit) submit.disabled = false;
                     form.removeAttribute('aria-busy');
+                validation.refresh();
                 }
             }
         });

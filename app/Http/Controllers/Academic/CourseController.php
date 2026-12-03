@@ -19,7 +19,8 @@ class CourseController extends Controller
         $courses     = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $departments = Department::where('is_active', true)->orderBy('name')->get();
         $types       = ['core', 'elective', 'lab', 'thesis', 'other'];
-        return view('academic.courses.index', compact('courses', 'departments', 'types'));
+        $allCourses  = Course::orderBy('name')->get(['id', 'name', 'code']);
+        return view('academic.courses.index', compact('courses', 'departments', 'types', 'allCourses'));
     }
 
     public function create()

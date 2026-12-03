@@ -16,7 +16,7 @@
         <table class="w-full text-sm">
             <thead class="border-b border-gray-200 bg-gray-50">
                 <tr>
-                    @foreach (['Name', 'Contact', 'Phone', 'Stocks', 'Active'] as $heading)
+                    @foreach (['Supplier', 'Contact', 'Phone', 'Stocks', 'Active'] as $heading)
                         <th scope="col" class="px-5 py-3 text-left font-medium text-gray-600">{{ $heading }}</th>
                     @endforeach
                     @if ($canEdit)

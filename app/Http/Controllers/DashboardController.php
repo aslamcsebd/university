@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\University;
-use App\Models\User;
 use App\Support\DashboardCardRegistry;
 use App\Support\PermissionCatalog;
 use Illuminate\Support\Facades\Route;
@@ -15,13 +13,9 @@ class DashboardController extends Controller
         $user = auth()->user();
         $definitions = config('authorization.dashboard_cards');
 
-        $visibleCards = collect($definitions)
-            ->mapWithKeys(fn ($definition, $card) => [$card => PermissionCatalog::canSeeDashboardCard($user, $card)])
-            ->all();
-
         $groups = [];
         foreach ($definitions as $card => $definition) {
-            if (empty($definition['group']) || ! ($visibleCards[$card] ?? false)) {
+            if (empty($definition['group']) || ! PermissionCatalog::canSeeDashboardCard($user, $card)) {
                 continue;
             }
             $value = DashboardCardRegistry::value($card);
@@ -46,12 +40,7 @@ class DashboardController extends Controller
             $groups[$group] = $cards;
         }
 
-        $recentUsers = $visibleCards['recent-users']
-            ? User::visibleTo($user)->latest()->orderByDesc('id')->take(5)->get(['id', 'name', 'email', 'avatar', 'is_active'])
-            : collect();
-        $university = $visibleCards['system-info'] ? University::current(['name', 'timezone', 'currency', 'currency_symbol']) : null;
-
-        return view('dashboard.index', compact('groups', 'recentUsers', 'visibleCards', 'university'));
+        return view('dashboard.index', compact('groups'));
     }
 
     private static function groupRank(string $group): int

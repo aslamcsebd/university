@@ -27,7 +27,7 @@
             </div>
             <table class="w-full text-sm">
                 <thead class="bg-gray-50 border-b border-gray-100">
-                    <tr><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Code</th><th class="text-right px-5 py-2 font-medium text-gray-600">Remove</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
+                    <tr><th class="text-left px-5 py-2 font-medium text-gray-600">Subject</th><th class="text-left px-5 py-2 font-medium text-gray-600">Code</th><th class="text-right px-5 py-2 font-medium text-gray-600">Remove</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($course->subjects as $sub)

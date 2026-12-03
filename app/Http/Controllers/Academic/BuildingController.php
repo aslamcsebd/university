@@ -16,7 +16,8 @@ class BuildingController extends Controller
         if ($request->filled('campus'))  { $query->where('campus_id', $request->campus); }
         $buildings = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $campuses  = Campus::where('is_active', true)->orderBy('name')->get();
-        return view('academic.buildings.index', compact('buildings', 'campuses'));
+        $allBuildings = Building::orderBy('name')->get(['id', 'name']);
+        return view('academic.buildings.index', compact('buildings', 'campuses', 'allBuildings'));
     }
 
     public function create()

@@ -14,10 +14,10 @@ class DepartmentController extends Controller
         $query = Department::with('faculty')->withCount('programs')->latest()->orderByDesc('id');
         if ($request->filled('search'))  { $query->where('name', 'like', '%'.$request->search.'%'); }
         if ($request->filled('faculty')) { $query->where('faculty_id', $request->faculty); }
-        if ($request->filled('type'))    { $query->where('type', $request->type); }
         $departments = $query->paginate($this->adminRowsPerPage())->withQueryString();
         $faculties   = Faculty::where('is_active', true)->orderBy('name')->get();
-        return view('academic.departments.index', compact('departments', 'faculties'));
+        $allDepartments = Department::orderBy('name')->get(['id', 'name']);
+        return view('academic.departments.index', compact('departments', 'faculties', 'allDepartments'));
     }
 
     public function create()
@@ -33,7 +33,6 @@ class DepartmentController extends Controller
             'name'        => 'required|string|max:255',
             'short_name'  => 'nullable|string|max:50',
             'code'        => 'nullable|string|max:20',
-            'type'        => 'required|in:academic,hr,admin',
             'description' => 'nullable|string',
             'is_active'   => 'boolean',
         ]);
@@ -55,7 +54,6 @@ class DepartmentController extends Controller
             'name'        => 'required|string|max:255',
             'short_name'  => 'nullable|string|max:50',
             'code'        => 'nullable|string|max:20',
-            'type'        => 'required|in:academic,hr,admin',
             'description' => 'nullable|string',
             'is_active'   => 'boolean',
         ]);

@@ -52,15 +52,15 @@
         </div>
 
         <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
-            <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-200">
+            <table class="w-full text-[15px]">
+                <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                     <tr>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Item</th>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Supplier</th>
-                        <th class="px-4 py-3 text-center font-medium text-gray-600">Qty</th>
-                        <th class="px-4 py-3 text-right font-medium text-gray-600">Total Cost</th>
-                        <th class="px-4 py-3 text-left font-medium text-gray-600">Date</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Item</th>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Supplier</th>
+                        <th class="px-4 py-3 text-center text-base font-bold text-blue-900 dark:text-blue-200">Qty</th>
+                        <th class="px-4 py-3 text-right text-base font-bold text-blue-900 dark:text-blue-200">Total Cost</th>
+                        <th class="px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200">Date</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th></tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($stocks as $stock)

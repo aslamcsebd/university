@@ -33,7 +33,7 @@
                 @access('sessions.index')
                 <a href="{{ route('sessions.index') }}" class="px-5 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</a>
                 @endaccess
-                <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Update Session</button>
+                <button type="submit" class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Update Session</button>
             </div>
         </form>
         @endaccess
@@ -47,7 +47,7 @@
             <table class="w-full text-sm">
                 <thead class="bg-gray-50 border-b border-gray-100">
                     <tr>
-                        <th class="text-left px-5 py-2 font-medium text-gray-600">Name</th>
+                        <th class="text-left px-5 py-2 font-medium text-gray-600">Semester</th>
                         <th class="text-left px-5 py-2 font-medium text-gray-600">Term</th>
                         <th class="text-left px-5 py-2 font-medium text-gray-600">Start</th>
                         <th class="text-left px-5 py-2 font-medium text-gray-600">End</th>

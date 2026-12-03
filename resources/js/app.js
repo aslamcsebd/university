@@ -30,6 +30,7 @@ document.addEventListener('click', async event => {
 window.Alpine = Alpine;
 
 const pageComponents = [
+    ['[x-modal-form]', () => import('./modal-form').then(module => module.default(Alpine))],
     ['[data-roles-workspace]', () => import('./roles-page').then(module => module.default(Alpine))],
     ['[data-transport-allocation]', () => import('./transport-allocation').then(module => Alpine.data('transportAllocation', module.default))],
     ['[data-student-attendance]', () => import('./student-attendance').then(module => Alpine.data('studentAttendance', module.default))],

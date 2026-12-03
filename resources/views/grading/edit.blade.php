@@ -22,7 +22,7 @@
                         <td class="px-4 py-2 text-gray-700">{{ $rule->min_percentage }}</td>
                         <td class="px-4 py-2 text-gray-700">{{ $rule->max_percentage }}</td>
                         <td class="px-4 py-2 text-gray-700">{{ $rule->gpa_point }}</td>
-                        <td class="px-4 py-2">{{ $rule->is_pass ? '✅' : '❌' }}</td>
+                        <td class="px-4 py-2">{{ $rule->is_pass ? 'Yes' : 'No' }}</td>
                         <td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$rule" /></td><td class="row-action-cell px-4 py-2 text-right">
                             @access('grading.rules.destroy')
                             <form method="POST" action="{{ route('grading.rules.destroy', [$grading, $rule]) }}" data-confirm="Remove?">@csrf @method('DELETE')

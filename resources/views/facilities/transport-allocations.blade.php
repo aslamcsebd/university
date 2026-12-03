@@ -17,18 +17,18 @@
 
     {{-- Table --}}
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200">
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                 <tr>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Person</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Type</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Route</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Vehicle</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Stop</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Fare</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Start Date</th>
-                    <th class="text-left px-5 py-3 font-medium text-gray-600">Status</th>
-                    <th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Person</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Type</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Route</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Vehicle</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Stop</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Fare</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Start Date</th>
+                    <th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Status</th>
+                    <th class="row-action-heading text-right px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Actions</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100">
@@ -94,7 +94,7 @@
             </tbody>
         </table>
         @if($allocations->hasPages())
-        <div class="px-5 py-4 border-t border-gray-100">{{ $allocations->links() }}</div>
+        <div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $allocations->links() }}</div>
         @endif
     </div>
 
@@ -105,11 +105,11 @@
             'id' => $stop->id, 'name' => $stop->name, 'time' => $stop->pickup_time,
         ])]);
     @endphp
-    <div id="addAllocationModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div data-modal-panel id="addAllocationModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('addAllocationModal').classList.add('hidden')"></div>
         <div class="relative bg-white rounded-xl shadow-xl w-full max-w-lg">
             <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-                <h2 class="text-base font-semibold text-gray-900">Add Transport Allocation</h2>
+                <h2 class="text-lg font-semibold text-gray-900">Add Transport Allocation</h2>
                 <button type="button" onclick="document.getElementById('addAllocationModal').classList.add('hidden')"
                         class="text-gray-400 hover:text-gray-600">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -117,7 +117,7 @@
                     </svg>
                 </button>
             </div>
-            <form method="POST" action="{{ route('transport.allocate') }}" data-transport-allocation x-data="transportAllocation(@js($routeStops), @js(old('stop_id')))">
+            <form x-modal-form data-modal-reset method="POST" action="{{ route('transport.allocate') }}" data-transport-allocation x-data="transportAllocation(@js($routeStops), @js(old('stop_id')))">
                 @csrf
                 <div class="px-6 py-4 space-y-4">
 
@@ -129,18 +129,18 @@
                             <option value="student" {{ old('person_type','student') === 'student' ? 'selected' : '' }}>Student</option>
                             <option value="staff"   {{ old('person_type') === 'staff' ? 'selected' : '' }}>Staff</option>
                         </select>
-                        @error('person_type')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        @error('person_type')<p data-modal-server-error="person_type" class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 
                     <div id="student-field" x-ref="studentField" class="{{ old('person_type') === 'staff' ? 'hidden' : '' }}">
-                        <x-searchable-select id="transport-student" :search-url="route('transport.allocations', ['person_options' => 'student'])" name="person_id_student" label="Student" :options="$studentOptions" :selected="old('person_id_student')" />
+                        <x-searchable-select id="transport-student" :search-url="route('transport.allocations', ['person_options' => 'student'])" name="person_id_student" label="Student" required :options="$studentOptions" :selected="old('person_id_student')" />
                     </div>
 
                     <div id="staff-field" x-ref="staffField" class="{{ old('person_type') === 'staff' ? '' : 'hidden' }}">
-                        <x-searchable-select id="transport-staff" :search-url="route('transport.allocations', ['person_options' => 'staff'])" name="person_id_staff" label="Staff" :options="$staffOptions" :selected="old('person_id_staff')" />
+                        <x-searchable-select id="transport-staff" :search-url="route('transport.allocations', ['person_options' => 'staff'])" name="person_id_staff" label="Staff" required :options="$staffOptions" :selected="old('person_id_staff')" />
                     </div>
 
-                    @error('person_id')<p class="text-red-500 text-xs -mt-2">{{ $message }}</p>@enderror
+                    @error('person_id')<p data-modal-server-error="person_id" class="text-red-500 text-xs -mt-2">{{ $message }}</p>@enderror
 
                     {{-- Route --}}
                     <div>
@@ -160,7 +160,7 @@
                             </option>
                             @endforeach
                         </select>
-                        @error('route_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        @error('route_id')<p data-modal-server-error="route_id" class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 
                     {{-- Route info panel --}}
@@ -186,7 +186,7 @@
                                 class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">— Select Route first —</option>
                         </select>
-                        @error('stop_id')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        @error('stop_id')<p data-modal-server-error="stop_id" class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 
                     {{-- Start Date --}}
@@ -194,11 +194,11 @@
                         <label class="block text-sm font-medium text-gray-700 mb-1">Start Date <span class="text-red-500">*</span></label>
                         <input type="date" name="start_date" value="{{ old('start_date', now()->format('Y-m-d')) }}" required
                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 @error('start_date') border-red-400 @enderror">
-                        @error('start_date')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        @error('start_date')<p data-modal-server-error="start_date" class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
 
                 </div>
-                <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+                <div data-modal-actions class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
                     <button type="button" onclick="document.getElementById('addAllocationModal').classList.add('hidden')"
                             class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
                     <button type="submit"

@@ -23,7 +23,7 @@ $staff = [
         <select class="form-select w-48"><option>All Departments</option></select>
     </div>
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Department</th><th>Designation</th><th>Email</th><th>Phone</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>ID</th><th>Staff Member</th><th>Department</th><th>Designation</th><th>Email</th><th>Phone</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($staff as $s)
         <tr>

@@ -22,7 +22,7 @@ $staff = [
 
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>ID</th><th>Name</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>ID</th><th>Staff Member</th><th>Check In</th><th>Check Out</th><th>Hours</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($staff as $s)
         @php $colors=['Present'=>['bg-green-100 text-green-800'],'Absent'=>['bg-red-100 text-red-800'],'Late'=>['bg-amber-100 text-amber-800'],'Leave'=>['bg-violet-100 text-violet-800']]; $c=$colors[$s['status']][0]; @endphp

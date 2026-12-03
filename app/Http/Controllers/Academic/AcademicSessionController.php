@@ -9,10 +9,13 @@ use Illuminate\Http\Request;
 
 class AcademicSessionController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $sessions = AcademicSession::withCount('semesters')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
-        return view('academic.sessions.index', compact('sessions'));
+        $query = AcademicSession::withCount('semesters')->latest()->orderByDesc('id');
+        if ($request->filled('search')) { $query->where('name', 'like', '%'.$request->search.'%'); }
+        $sessions = $query->paginate($this->adminRowsPerPage())->withQueryString();
+        $allSessions = AcademicSession::orderBy('name')->get(['id', 'name']);
+        return view('academic.sessions.index', compact('sessions', 'allSessions'));
     }
 
     public function create() { return view('academic.sessions.create'); }

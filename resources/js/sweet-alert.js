@@ -79,6 +79,7 @@ export function createSweetAlert(swal) {
                 title: 'Are you sure?',
                 text,
                 showCancelButton: true,
+                reverseButtons: true,
                 confirmButtonText: 'Yes, continue',
                 cancelButtonText: 'Cancel',
                 focusCancel: true,

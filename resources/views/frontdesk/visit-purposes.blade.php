@@ -17,7 +17,7 @@ $purposes = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Name</th><th>Description</th><th>Visits</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>Visit Purpose</th><th>Description</th><th>Visits</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($purposes as $p)
         <tr>

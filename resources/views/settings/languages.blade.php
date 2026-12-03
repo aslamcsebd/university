@@ -15,7 +15,7 @@ $langs = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Name</th><th>Code</th><th>Direction</th><th>Default</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>Language</th><th>Code</th><th>Direction</th><th>Default</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($langs as $l)
         <tr>

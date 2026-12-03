@@ -25,7 +25,7 @@ $students = [
             <div class="text-xs text-gray-500">Full Mark: 100 &nbsp;|&nbsp; Pass: 40</div>
         </div>
         <table>
-            <thead><tr><th>Student ID</th><th>Name</th><th>Mid-Term <span class="font-normal text-xs">/80</span></th><th>Assignment <span class="font-normal text-xs">/20</span></th><th>Attendance <span class="font-normal text-xs">/15</span></th><th>Total</th></tr></thead>
+            <thead><tr><th>Student ID</th><th>Student</th><th>Mid-Term <span class="font-normal text-xs">/80</span></th><th>Assignment <span class="font-normal text-xs">/20</span></th><th>Attendance <span class="font-normal text-xs">/15</span></th><th>Total</th></tr></thead>
             <tbody>
             @foreach($students as $s)
             @php $total=$s['mid']+$s['assign']+$s['attend']; $grade=$total>=90?'A+':($total>=80?'A':($total>=70?'B+':($total>=60?'B':($total>=50?'C':'F')))); @endphp
@@ -45,7 +45,7 @@ $students = [
         </table>
         <div class="px-5 py-3 border-t border-gray-100 flex justify-end gap-3">
             <button class="btn btn-secondary">Save Draft</button>
-            <button class="btn btn-primary">✅ Submit Marks</button>
+            <button class="btn btn-primary">Submit Marks</button>
         </div>
     </div>
 </div>

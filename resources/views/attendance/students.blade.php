@@ -5,12 +5,7 @@
         <div class="bg-white rounded-xl border border-gray-200 p-5">
             <h3 class="font-semibold text-gray-900 mb-4">Select Class</h3>
             <form id="attendanceForm" class="flex flex-col gap-3 sm:flex-row sm:items-end">
-                <div class="flex-1"><label class="block text-sm font-medium text-gray-700 mb-1">Course</label>
-                    <select id="courseSelect" x-ref="course" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">— Select Course —</option>
-                        @foreach($sessionCourses as $sc)<option value="{{ $sc->id }}">{{ $sc->course?->name }} — {{ $sc->section?->name ?? 'No Section' }}</option>@endforeach
-                    </select>
-                </div>
+                <div class="flex-1"><x-searchable-select id="courseSelect" ref="course" name="session_course_id" label="Course" :options="$sessionCourses->map(fn($sc)=>['id'=>$sc->id,'name'=>$sc->course?->name.' — '.($sc->section?->name ?? 'No Section')])" required /></div>
                 <div class="sm:w-56"><label class="block text-sm font-medium text-gray-700 mb-1">Date</label><input type="date" id="dateInput" x-ref="date" value="{{ now()->format('Y-m-d') }}" max="{{ now()->format('Y-m-d') }}" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                 @access('attendance.students.mark')
                     @access('attendance.students.list')

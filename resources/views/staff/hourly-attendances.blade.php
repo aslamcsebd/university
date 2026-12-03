@@ -18,7 +18,7 @@ $records = [
 </div>
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Staff ID</th><th>Name</th><th>Date</th><th>Time Slot</th><th>Subject</th><th>Room</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>Staff ID</th><th>Staff Member</th><th>Date</th><th>Time Slot</th><th>Subject</th><th>Room</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($records as $r)
         <tr>

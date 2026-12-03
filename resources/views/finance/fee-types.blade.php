@@ -5,7 +5,7 @@
         <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-gray-100"><h2 class="font-semibold text-gray-900">All Fee Types</h2></div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Frequency</th><th class="text-left px-5 py-2 font-medium text-gray-600">Assignments</th><th class="text-left px-5 py-2 font-medium text-gray-600">Status</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Frequency</th><th class="text-left px-5 py-2 font-medium text-gray-600">Assignments</th><th class="text-left px-5 py-2 font-medium text-gray-600">Status</th><th class="row-action-heading text-right px-5 py-2 font-medium text-gray-600">Actions</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($feeTypes as $ft)
                     <tr class="hover:bg-gray-50">

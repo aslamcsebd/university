@@ -14,6 +14,9 @@
             <a href="/academic/timetable" style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:#fff;color:#374151;border:1.5px solid #e2e8f0;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;">
                 🗓️ Timetable
             </a>
+            <a href="{{ route('manual') }}" style="display:inline-flex;align-items:center;gap:6px;padding:9px 18px;background:#fff;color:#4f46e5;border:1.5px solid #c7d2fe;border-radius:9px;font-size:13px;font-weight:600;text-decoration:none;">
+                📘 User Manual
+            </a>
         </div>
     </div>
 

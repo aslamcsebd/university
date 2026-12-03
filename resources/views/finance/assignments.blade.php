@@ -16,8 +16,8 @@
             @endaccess
         </div>
     </div>
-    <div class="bg-white rounded-xl border border-gray-200 p-4 mb-5">
-        <form method="GET" class="flex flex-wrap gap-3">
+    <div class="bg-white rounded-xl border border-gray-200 p-3 mb-4">
+        <form method="GET" class="flex gap-3">
             <input type="text" name="search" value="{{ request('search') }}" placeholder="Search student..." class="flex-1 min-w-48 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
             <select name="status" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <option value="">All Status</option>
@@ -26,11 +26,8 @@
                 <option value="paid" {{ request('status')=='paid'?'selected':'' }}>Paid</option>
                 <option value="waived" {{ request('status')=='waived'?'selected':'' }}>Waived</option>
             </select>
-            <select name="fee_type" class="border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                <option value="">All Fee Types</option>
-                @foreach($feeTypes as $ft)<option value="{{ $ft->id }}" {{ request('fee_type')==$ft->id?'selected':'' }}>{{ $ft->name }}</option>@endforeach
-            </select>
-            <button type="submit" class="px-4 py-2 bg-gray-800 text-white rounded-lg text-sm">Filter</button>
+            <x-filter-search name="fee_type" placeholder="Search fee type..." :options="$feeTypes->map(fn($ft)=>['id'=>$ft->id,'name'=>$ft->name])" :selected="request('fee_type')" />
+            <x-search-button />
             @if(request()->hasAny(['search','status','fee_type']))@access('fee-assignments.index')
 <a href="{{ route('fee-assignments.index') }}" class="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Clear</a>
             @endaccess
@@ -38,8 +35,8 @@
         </form>
     </div>
     <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Fee Type</th><th class="text-left px-5 py-3 font-medium text-gray-600">Amount</th><th class="text-left px-5 py-3 font-medium text-gray-600">Net</th><th class="text-left px-5 py-3 font-medium text-gray-600">Paid</th><th class="text-left px-5 py-3 font-medium text-gray-600">Due</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="row-action-heading text-right px-5 py-3 font-medium text-gray-600">Actions</th></tr></thead>
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700"><tr><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Student</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Fee Type</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Amount</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Net</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Paid</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Due</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Status</th><th class="row-action-heading text-right px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Actions</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($assignments as $a)
                 <tr class="hover:bg-gray-50">
@@ -71,6 +68,6 @@
                 @endforelse
             </tbody>
         </table>
-        @if($assignments->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $assignments->links() }}</div>@endif
+        @if($assignments->hasPages())<div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $assignments->links() }}</div>@endif
     </div>
 </x-app-layout>

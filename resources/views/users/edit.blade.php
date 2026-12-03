@@ -17,29 +17,29 @@
 
     <div class="max-w-2xl">
         @access('users.update')
-        <form method="POST" data-record-form action="{{ route('users.update', $user) }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
+        <form method="POST" data-record-form data-modal-unique="{{ route('modal-uniqueness', ['form' => 'users']) }}" data-modal-record="{{ $user->getKey() }}" action="{{ route('users.update', $user) }}" class="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
             @csrf @method('PUT')
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Full Name <span class="text-red-500">*</span></label>
                 <input type="text" name="name" value="{{ old('name', $user->name) }}" required
                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                @error('name') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                @error('name') <p data-modal-server-error="name" class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">Email Address <span class="text-red-500">*</span></label>
-                <input type="email" name="email" value="{{ old('email', $user->email) }}" required
+                <input type="email" name="email" data-modal-unique-field value="{{ old('email', $user->email) }}" required
                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                @error('email') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                @error('email') <p data-modal-server-error="email" class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
                 <label class="block text-sm font-medium text-gray-700 mb-1">New Password</label>
-                <input type="password" name="password"
+                <input type="password" name="password" minlength="8" pattern="(?=.*\p{Ll})(?=.*\p{Lu})(?=.*\p{N}).*"
                        class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                 <p class="text-xs text-gray-400 mt-1">Leave blank to keep current password.</p>
-                @error('password') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                @error('password') <p data-modal-server-error="password" class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div>
@@ -54,7 +54,7 @@
                     </label>
                     @endforeach
                 </div>
-                @error('roles') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                @error('roles') <p data-modal-server-error="roles" class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex items-center gap-2">
@@ -74,7 +74,7 @@
                 @endaccess
                 <button type="submit"
                         class="ml-auto px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors">
-                    <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg> Update User
+                    Update User
                 </button>
             </div>
         </form>

@@ -9,7 +9,7 @@ export default function studentAttendance(listUrl) {
         loadedDate: '',
         statuses: { present: 'text-green-600', absent: 'text-red-600', late: 'text-yellow-600', excused: 'text-blue-600' },
         async loadStudents() {
-            const course = this.$refs.course.value;
+            const course = this.$el.querySelector('#attendanceForm input[name="session_course_id"]')?.value ?? '';
             const date = this.$refs.date.value;
             if (!course || !date) {
                 window.AppAlert.warning('Select course and date.');

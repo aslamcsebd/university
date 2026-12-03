@@ -10,7 +10,7 @@
                 @endaccess
             </div>
             <table class="w-full text-sm">
-                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Name</th><th class="text-left px-5 py-2 font-medium text-gray-600">Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Value</th><th class="text-left px-5 py-2 font-medium text-gray-600">Apps</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-2 font-medium text-gray-600">Del</th></tr></thead>
+                <thead class="bg-gray-50 border-b border-gray-100"><tr><th class="text-left px-5 py-2 font-medium text-gray-600">Scholarship</th><th class="text-left px-5 py-2 font-medium text-gray-600">Type</th><th class="text-left px-5 py-2 font-medium text-gray-600">Value</th><th class="text-left px-5 py-2 font-medium text-gray-600">Apps</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th><th class="text-right px-5 py-2 font-medium text-gray-600">Del</th></tr></thead>
                 <tbody class="divide-y divide-gray-100">
                     @forelse($scholarships as $s)
                     <tr class="hover:bg-gray-50">

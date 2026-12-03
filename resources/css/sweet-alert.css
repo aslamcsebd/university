@@ -15,6 +15,10 @@
 .swal2-title.ums-alert-title { color: inherit; font-size: 1.25rem; }
 .swal2-html-container.ums-alert-text { color: #4b5563; font-size: .925rem; white-space: pre-line; overflow-wrap: anywhere; }
 .swal2-actions.ums-alert-actions { gap: .75rem; }
+.swal2-actions.ums-alert-actions:has(.swal2-cancel:not([style*="display: none"])) {
+    width: calc(100% - 2.5rem);
+    justify-content: space-between;
+}
 .swal2-confirm.ums-alert-confirm, .swal2-cancel.ums-alert-cancel {
     padding: .625rem 1.25rem;
     border-radius: 8px;

@@ -60,7 +60,7 @@ $staff = [
     <table>
         <thead>
             <tr>
-                <th>Name</th>
+                <th>Staff Member</th>
                 <th>Department</th>
                 <th>Organisation</th>
                 <th>Manager</th>

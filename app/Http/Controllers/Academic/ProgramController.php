@@ -12,19 +12,28 @@ class ProgramController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Program::with(['department.faculty'])->withCount('batches')->latest()->orderByDesc('id');
+        $query = Program::with('department:id,name')->withCount('batches')->latest()->orderByDesc('id');
+        $facultyId = $request->query('faculty');
+        $facultyId = is_string($facultyId) ? $facultyId : '';
+        $faculty = null;
+        if ($facultyId !== '') {
+            $faculty = Faculty::find($facultyId, ['id', 'name']);
+            $query->whereIn('department_id', Department::query()->select('id')->where('faculty_id', $facultyId));
+        }
         if ($request->filled('search'))     { $query->where('name', 'like', '%'.$request->search.'%'); }
         if ($request->filled('department')) { $query->where('department_id', $request->department); }
         if ($request->filled('level'))      { $query->where('level', $request->level); }
         $programs    = $query->paginate($this->adminRowsPerPage())->withQueryString();
-        $departments = Department::with('faculty')->where('type', 'academic')->where('is_active', true)->orderBy('name')->get();
+        $departments = Department::with('faculty:id,short_name')->where('is_active', true)
+            ->orderBy('name')->get(['id', 'name', 'faculty_id']);
         $levels      = ['certificate', 'diploma', 'bachelor', 'master', 'phd', 'other'];
-        return view('academic.programs.index', compact('programs', 'departments', 'levels'));
+        $allPrograms = Program::orderBy('name')->get(['id', 'name']);
+        return view('academic.programs.index', compact('programs', 'departments', 'levels', 'facultyId', 'faculty', 'allPrograms'));
     }
 
     public function create()
     {
-        $departments = Department::with('faculty')->where('type', 'academic')->where('is_active', true)->orderBy('name')->get();
+        $departments = Department::with('faculty')->where('is_active', true)->orderBy('name')->get();
         $levels      = ['certificate', 'diploma', 'bachelor', 'master', 'phd', 'other'];
         return view('academic.programs.create', compact('departments', 'levels'));
     }
@@ -49,7 +58,7 @@ class ProgramController extends Controller
 
     public function edit(Program $program)
     {
-        $departments = Department::with('faculty')->where('type', 'academic')->where('is_active', true)->orderBy('name')->get();
+        $departments = Department::with('faculty')->where('is_active', true)->orderBy('name')->get();
         $levels      = ['certificate', 'diploma', 'bachelor', 'master', 'phd', 'other'];
         return view('academic.programs.edit', compact('program', 'departments', 'levels'));
     }

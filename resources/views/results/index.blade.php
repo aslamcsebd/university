@@ -37,8 +37,8 @@
             <h2 class="font-semibold text-gray-900">Results {{ $semester ? '— '.$semester->name : '' }}</h2>
             <span class="text-sm text-gray-400">{{ $results->total() }} records</span>
         </div>
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50 border-b border-gray-200"><tr><th class="text-left px-5 py-3 font-medium text-gray-600">Student</th><th class="text-left px-5 py-3 font-medium text-gray-600">Course</th><th class="text-left px-5 py-3 font-medium text-gray-600">Marks</th><th class="text-left px-5 py-3 font-medium text-gray-600">%</th><th class="text-left px-5 py-3 font-medium text-gray-600">Grade</th><th class="text-left px-5 py-3 font-medium text-gray-600">GPA</th><th class="text-left px-5 py-3 font-medium text-gray-600">Pass</th><th class="text-left px-5 py-3 font-medium text-gray-600">Status</th><th class="text-left px-5 py-3 font-medium text-gray-600">Active</th></tr></thead>
+        <table class="w-full text-[15px]">
+            <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700"><tr><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Student</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Course</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Marks</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">%</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Grade</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">GPA</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Pass</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Status</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th></tr></thead>
             <tbody class="divide-y divide-gray-100">
                 @forelse($results as $result)
                 <tr class="hover:bg-gray-50">
@@ -56,6 +56,6 @@
                 @endforelse
             </tbody>
         </table>
-        @if($results->hasPages())<div class="px-5 py-4 border-t border-gray-100">{{ $results->links() }}</div>@endif
+        @if($results->hasPages())<div class="bg-blue-50 dark:bg-slate-800 px-5 py-4 border-t border-blue-100 dark:border-slate-700 text-base font-semibold text-blue-900 dark:text-blue-200">{{ $results->links() }}</div>@endif
     </div>
 </x-app-layout>

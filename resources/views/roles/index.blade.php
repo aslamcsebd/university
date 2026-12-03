@@ -7,8 +7,8 @@
             .rw-page [x-cloak] { display: none !important; }
             .rw-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
             .rw-eyebrow { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; color: var(--rw-muted); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-            .rw-heading h1 { margin: 0; font-size: 27px; font-weight: 700; letter-spacing: -.035em; }
-            .rw-heading p { margin: 7px 0 0; font-size: 13px; color: var(--rw-muted); }
+            .rw-heading h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -.035em; }
+            .rw-heading p { margin: 7px 0 0; font-size: 14px; color: var(--rw-muted); }
             .rw-heading-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
             .rw-badge { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--rw-border); border-radius: 4px; background: #fff; padding: 6px 9px; color: #475569; font-size: 11px; font-weight: 600; white-space: nowrap; }
             .rw-badge-preview { border-color: #bfdbfe; color: #2563eb; background: #eff6ff; }
@@ -23,7 +23,7 @@
             .rw-create { padding: 17px 18px; border-bottom: 1px solid var(--rw-border); background: #fafbfe; }
             .rw-create label { display: block; margin-bottom: 8px; color: #475569; font-size: 11px; font-weight: 600; }
             .rw-create-row { display: flex; align-items: stretch; gap: 7px; }
-            .rw-input { min-width: 0; width: 100%; border: 1px solid #dbe1e9; border-radius: 5px; background: #fff; padding: 10px 11px; color: #0f172a; font: inherit; font-size: 12px; box-shadow: none; }
+            .rw-input { min-width: 0; width: 100%; border: 1px solid #dbe1e9; border-radius: 5px; background: #fff; padding: 10px 11px; color: #0f172a; font: inherit; font-size: 14px; box-shadow: none; }
             .rw-input::placeholder { color: #94a3b8; }
             .rw-input:focus { outline: none; border-color: #93b4ff; box-shadow: 0 0 0 3px #2563eb12; }
             .rw-create-button { display: flex; align-items: center; justify-content: center; gap: 5px; flex-shrink: 0; border: 0; border-radius: 5px; background: var(--rw-blue); padding: 0 11px; color: white; font-size: 12px; font-weight: 600; }
@@ -41,9 +41,9 @@
             .rw-role-avatar { display: grid; flex-shrink: 0; width: 36px; height: 36px; place-items: center; border: 1px solid #e8edf3; border-radius: 6px; background: #f8fafc; color: #64748b; font-size: 11px; font-weight: 700; }
             .rw-role.is-active .rw-role-avatar { border-color: #bfdbfe; background: #dbeafe; color: var(--rw-blue); }
             .rw-role-text { flex: 1; min-width: 0; }
-            .rw-role-name { display: block; overflow: hidden; color: #334155; font-size: 12px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+            .rw-role-name { display: block; overflow: hidden; color: #334155; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
             .rw-role.is-active .rw-role-name { color: #1d4ed8; }
-            .rw-role-meta { display: block; margin-top: 4px; color: #94a3b8; font-size: 10px; }
+            .rw-role-meta { display: block; margin-top: 4px; color: #94a3b8; font-size: 12px; }
             .rw-role-tail { display: flex; flex-shrink: 0; align-items: center; color: #94a3b8; }
             .rw-pill { border-radius: 3px; background: #f1f5f9; padding: 3px 6px; color: #64748b; font-size: 9px; font-weight: 700; }
             .rw-pill-draft { background: #dbeafe; color: #2563eb; }
@@ -124,7 +124,7 @@
             .rw-permission.is-checked { background: transparent; border-color: #edf0f4; }
             .rw-permission-name { flex: 1; min-width: 0; }
             .rw-permission-name > span { display: block; color: #334155; font-size: 12px; }
-            .rw-permission-name small { display: block; margin-top: 3px; color: #94a3b8; font-size: 10px; }
+            .rw-permission-name small { display: block; margin-top: 3px; color: #94a3b8; font-size: 12px; }
             .rw-permission-status { flex-shrink: 0; border-radius: 3px; background: #f1f5f9; padding: 4px 7px; color: #94a3b8 !important; font-size: 10px !important; }
             .rw-permission-status.is-enabled { background: #f0fdf4; color: #15803d !important; }
             .rw-preview-note { color: #dc2626; }
@@ -177,7 +177,7 @@
             .rw-module:last-child { border-bottom: 1px solid var(--rw-border); }
             .rw-module-heading { flex-direction: row; align-items: center; justify-content: space-between; padding: 12px; }
             .rw-module-icon { display: grid; }
-            .rw-module-title h3 { font-size: 12px; }
+            .rw-module-title h3 { font-size: 14px; }
             .rw-permission { width: 100%; margin: 0; padding: 8px; border-radius: 4px; background: #f8fafc; }
             .rw-permission.is-checked { background: #eff6ff; border-color: #dbeafe; }
             .rw-permission-name { flex: 1; }
@@ -195,13 +195,13 @@
             .rw-modules { padding: 8px 12px 12px; }
             fieldset.rw-module { min-width: 0; margin: 0 0 10px; padding: 0; border: 1px solid var(--rw-border); border-radius: 6px; overflow: hidden; }
             .rw-module-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 18px; border-bottom: 1px solid var(--rw-border); background: #f8fafc; }
-            .rw-category-name { font-size: 12px; line-height: 18px; font-weight: 600; color: #334155; white-space: nowrap; }
+            .rw-category-name { font-size: 14px; line-height: 20px; font-weight: 600; color: #334155; white-space: nowrap; }
             .rw-module-title { gap: 6px; }
             .rw-permission-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; padding: 3px 0 0; }
             .rw-permission { flex: 0 1 auto; width: auto; max-width: 100%; gap: 6px; padding: 3px 0; border: 0; border-radius: 3px; background: transparent; }
             .rw-permission:last-child, .rw-permission.is-checked, .rw-permission.is-disabled { border: 0; background: transparent; }
             .rw-permission-name { flex: 0 1 auto; }
-            .rw-permission-name > span { font-size: 12px; line-height: 18px; white-space: nowrap; }
+            .rw-permission-name > span { font-size: 14px; line-height: 20px; white-space: nowrap; }
             .rw-permission.is-editable:hover { background: #eff6ff; }
             .rw-permission-bullet { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: #2563eb; }
             .rw-permission-bullet.is-disabled { background: #cbd5e1; }
@@ -225,7 +225,7 @@
             .rw-child-pages { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
             .rw-child-page { min-width: 0; margin: 0; border: 1px solid #e8edf3; border-radius: 4px; padding: 0; background: #fff; overflow: hidden; }
             .rw-child-page-heading { display: flex; align-items: center; gap: 6px; min-width: 0; padding: 5px 9px; border-bottom: 1px solid #edf2f7; }
-            .rw-child-page-name { color: #475569; font-size: 12px; line-height: 18px; font-weight: 600; white-space: nowrap; cursor: default; }
+            .rw-child-page-name { color: #475569; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap; cursor: default; }
             .rw-child-page .rw-permission-grid { gap: 2px 18px; padding: 3px 9px 5px; }
             .dark .rw-child-page { border-color: #334155; background: #1e293b; }
             .dark .rw-child-page-heading { border-color: #334155; }
@@ -398,16 +398,33 @@
             </section>
         </div>
         @if($canCreateRole)
-            <div class="rw-modal" x-show="createModalOpen" x-cloak @click.self="closeCreateModal()" @keydown.escape.window="closeCreateModal()">
-                <section class="rw-modal-card" role="dialog" aria-modal="true" aria-labelledby="rw-create-title">
-                    <div class="rw-modal-heading"><h2 id="rw-create-title">Create role</h2><button type="button" class="rw-modal-close" @click="closeCreateModal()" :disabled="isCreating" aria-label="Close create role dialog">×</button></div>
-                    <label for="rw-new-role">Role name</label>
-                    <input id="rw-new-role" x-ref="newRoleInput" data-new-role-input class="rw-input" type="text" maxlength="100" placeholder="Enter role name" x-model="newRoleName" :disabled="isCreating" @keydown.enter.prevent="startNewRole()" :aria-invalid="Boolean(createError)" aria-describedby="rw-create-error">
-                    <p id="rw-create-error" class="rw-error" x-show="createError" x-text="createError" role="alert" x-cloak></p>
-                    <div class="rw-modal-actions"><button data-new-role-button type="button" class="rw-create-button" @click="startNewRole()" :disabled="isCreating"><span x-text="isCreating ? 'Creating…' : 'Create role'">Create role</span></button></div>
-                </section>
+        <div x-cloak x-show="createModalOpen" @keydown.escape.window="closeCreateModal()" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-black/40" @click="closeCreateModal()"></div>
+            <div data-modal-panel class="relative bg-white rounded-xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <h2 class="text-lg font-semibold text-gray-900">Create role</h2>
+                    <button type="button" @click="closeCreateModal()" :disabled="isCreating" class="text-gray-400 hover:text-gray-600" aria-label="Close create role dialog">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <hr class="border-gray-200">
+                <form x-modal-form="createModalOpen" data-modal-unique="{{ route('modal-uniqueness', ['form' => 'roles']) }}" :aria-busy="isCreating" @submit.prevent="startNewRole()">
+                    <div class="px-6 py-4 space-y-4">
+                        <div>
+                            <label for="rw-new-role" class="block text-sm font-medium text-gray-700 mb-1">Role name <span class="text-red-500">*</span></label>
+                            <input id="rw-new-role" x-ref="newRoleInput" data-new-role-input data-modal-unique-field class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" type="text" required maxlength="100" placeholder="Enter role name"
+                                   x-model="newRoleName" :disabled="isCreating" @input="createError = ''" aria-describedby="rw-create-error">
+                            <p id="rw-create-error" class="text-red-500 text-xs mt-1" x-show="createError" x-text="createError" role="alert" x-cloak></p>
+                        </div>
+                    </div>
+                    <div data-modal-actions class="flex justify-between gap-3 px-6 py-4 border-t border-gray-100">
+                        <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50" @click="closeCreateModal()" :disabled="isCreating">Cancel</button>
+                        <button data-new-role-button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700"><span x-text="isCreating ? 'Creating…' : 'Create role'">Create role</span></button>
+                    </div>
+                </form>
             </div>
-        @endif
+        </div>
+    @endif
 
     </div>
 </x-app-layout>

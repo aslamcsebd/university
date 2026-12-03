@@ -33,18 +33,8 @@
             <h2 class="font-semibold text-gray-900 mb-4">Add Distribution</h2>
             <form method="POST" action="{{ route('mark-distributions.store') }}" class="space-y-3">
                 @csrf
-                <div><label class="block text-xs font-medium text-gray-700 mb-1">Course *</label>
-                    <select name="session_course_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">—</option>
-                        @foreach($sessionCourses as $sc)<option value="{{ $sc->id }}">{{ $sc->course?->name }}</option>@endforeach
-                    </select>
-                </div>
-                <div><label class="block text-xs font-medium text-gray-700 mb-1">Exam Type *</label>
-                    <select name="exam_type_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <option value="">—</option>
-                        @foreach($examTypes as $et)<option value="{{ $et->id }}">{{ $et->name }}</option>@endforeach
-                    </select>
-                </div>
+                <div><x-searchable-select id="session_course_id" name="session_course_id" label="Course" :options="$sessionCourses->map(fn($sc)=>['id'=>$sc->id,'name'=>$sc->course?->name])" required /></div>
+                <div><x-searchable-select id="exam_type_id" name="exam_type_id" label="Exam Type" :options="$examTypes->map(fn($et)=>['id'=>$et->id,'name'=>$et->name])" required /></div>
                 <div class="grid grid-cols-2 gap-2">
                     <div><label class="block text-xs font-medium text-gray-700 mb-1">Total Marks *</label><input type="number" name="total_marks" required min="1" step="0.5" class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
                     <div><label class="block text-xs font-medium text-gray-700 mb-1">Pass Marks</label><input type="number" name="pass_marks" min="0" step="0.5" class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>

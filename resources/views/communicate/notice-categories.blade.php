@@ -17,7 +17,7 @@ $cats = [
 @endphp
 <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
     <table>
-        <thead><tr><th>Name</th><th>Description</th><th>Notices</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
+        <thead><tr><th>Notice Category</th><th>Description</th><th>Notices</th><th>Status</th><th class="row-action-heading">Actions</th></tr></thead>
         <tbody>
         @foreach($cats as $c)
         <tr>

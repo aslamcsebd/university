@@ -44,24 +44,24 @@
 
     {{-- Create Grading System Modal --}}
     @access('grading.create')
-    <div id="createGradingModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div data-modal-panel id="createGradingModal" class="{{ $errors->any() ? '' : 'hidden' }} fixed inset-0 z-50 flex items-center justify-center p-4">
         <div class="absolute inset-0 bg-black/40" onclick="document.getElementById('createGradingModal').classList.add('hidden')"></div>
         <div class="relative bg-white rounded-xl shadow-xl w-full max-w-md">
             <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-                <h2 class="text-base font-semibold text-gray-900">Add Grading System</h2>
+                <h2 class="text-lg font-semibold text-gray-900">Add Grading System</h2>
                 <button type="button" onclick="document.getElementById('createGradingModal').classList.add('hidden')" class="text-gray-400 hover:text-gray-600">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
             @access('grading.store')
-            <form method="POST" action="{{ route('grading.store') }}">
+            <form x-modal-form data-modal-reset data-modal-unique="{{ route('modal-uniqueness', ['form' => 'grading']) }}" method="POST" action="{{ route('grading.store') }}">
                 @csrf
                 <div class="px-6 py-4 space-y-4">
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Name <span class="text-red-500">*</span></label>
-                        <input type="text" name="name" value="{{ old('name') }}" required placeholder="e.g. Standard 4.0 GPA"
+                        <input type="text" name="name" data-modal-unique-field data-modal-default="" value="{{ old('name') }}" required placeholder="e.g. Standard 4.0 GPA"
                                class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        @error('name')<p class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
+                        @error('name')<p data-modal-server-error="name" class="text-red-500 text-xs mt-1">{{ $message }}</p>@enderror
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Max GPA <span class="text-red-500">*</span></label>
@@ -70,14 +70,14 @@
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-gray-700 mb-1">Description</label>
-                        <textarea name="description" rows="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">{{ old('description') }}</textarea>
+                        <textarea name="description" rows="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" data-modal-default="">{{ old('description') }}</textarea>
                     </div>
                     <div class="flex items-center gap-2">
                         <input type="checkbox" name="is_default" value="1" {{ old('is_default') ? 'checked' : '' }} class="rounded border-gray-300 text-blue-600">
                         <label class="text-sm text-gray-700">Set as Default Grading System</label>
                     </div>
                 </div>
-                <div class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
+                <div data-modal-actions class="flex justify-end gap-3 px-6 py-4 border-t border-gray-100">
                     <button type="button" onclick="document.getElementById('createGradingModal').classList.add('hidden')"
                             class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Cancel</button>
                     <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Create & Add Rules</button>
