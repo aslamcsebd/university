@@ -6,4 +6,5 @@ class Hostel extends ApplicationModel {
     protected $fillable = ['campus_id','name','type','warden_id','description'];
     public function campus() { return $this->belongsTo(Campus::class); }
     public function rooms()  { return $this->hasMany(HostelRoom::class); }
+    public function warden() { return $this->belongsTo(Staff::class, 'warden_id'); }
 }

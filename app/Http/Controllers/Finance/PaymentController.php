@@ -73,15 +73,23 @@ class PaymentController extends Controller
     }
 
     // Income & Expense
-    public function overviewIndex()
+    public function overviewIndex(Request $request)
     {
-        $incomeCategories  = IncomeCategory::withCount('incomes')->latest()->orderByDesc('id')->get();
-        $expenseCategories = ExpenseCategory::withCount('expenses')->latest()->orderByDesc('id')->get();
-        $totalIncome       = Income::whereMonth('date', now()->month)->sum('amount');
-        $totalExpense      = Expense::whereMonth('date', now()->month)->sum('amount');
-        $recentIncomes     = Income::with('category')->latest()->orderByDesc('id')->take(5)->get();
-        $recentExpenses    = Expense::with('category')->latest()->orderByDesc('id')->take(5)->get();
-        return view('finance.overview', compact('incomeCategories','expenseCategories','totalIncome','totalExpense','recentIncomes','recentExpenses'));
+        $tab = in_array($request->query('tab'), ['incomes', 'expenses']) ? $request->query('tab') : 'incomes';
+
+        $totalIncome  = Income::whereMonth('date', now()->month)->sum('amount');
+        $totalExpense = Expense::whereMonth('date', now()->month)->sum('amount');
+
+        $recentIncomes  = collect();
+        $recentExpenses = collect();
+
+        if ($tab === 'incomes') {
+            $recentIncomes = Income::with('category')->latest()->orderByDesc('id')->take(10)->get();
+        } else {
+            $recentExpenses = Expense::with('category')->latest()->orderByDesc('id')->take(10)->get();
+        }
+
+        return view('finance.overview', compact('tab', 'totalIncome', 'totalExpense', 'recentIncomes', 'recentExpenses'));
     }
 
     public function incomeIndex(Request $request)
@@ -105,6 +113,26 @@ class PaymentController extends Controller
         return back()->with('success', 'Income recorded.');
     }
 
+    public function updateIncome(Request $request, Income $income)
+    {
+        $validated = $request->validate([
+            'category_id' => 'required|exists:income_categories,id',
+            'title'       => 'required|string|max:255',
+            'amount'      => 'required|numeric|min:0.01',
+            'date'        => 'required|date',
+            'reference'   => 'nullable|string',
+            'notes'       => 'nullable|string',
+        ]);
+        $income->update($validated);
+        return back()->with('success', 'Income updated.');
+    }
+
+    public function destroyIncome(Income $income)
+    {
+        $income->delete();
+        return back()->with('success', 'Income deleted.');
+    }
+
     public function expenseIndex(Request $request)
     {
         $expenses    = Expense::with('category')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
@@ -124,6 +152,26 @@ class PaymentController extends Controller
         ]);
         Expense::create($validated);
         return back()->with('success', 'Expense recorded.');
+    }
+
+    public function updateExpense(Request $request, Expense $expense)
+    {
+        $validated = $request->validate([
+            'category_id' => 'required|exists:expense_categories,id',
+            'title'       => 'required|string|max:255',
+            'amount'      => 'required|numeric|min:0.01',
+            'date'        => 'required|date',
+            'reference'   => 'nullable|string',
+            'notes'       => 'nullable|string',
+        ]);
+        $expense->update($validated);
+        return back()->with('success', 'Expense updated.');
+    }
+
+    public function destroyExpense(Expense $expense)
+    {
+        $expense->delete();
+        return back()->with('success', 'Expense deleted.');
     }
 
     public function storeCategoryIncome(Request $request)

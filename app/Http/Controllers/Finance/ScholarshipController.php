@@ -37,6 +37,23 @@ class ScholarshipController extends Controller
         return back()->with('success', 'Scholarship created.');
     }
 
+    public function update(Request $request, Scholarship $scholarship)
+    {
+        $validated = $request->validate([
+            'name'              => 'required|string|max:100|unique:scholarships,name,'.$scholarship->id,
+            'type'              => 'required|in:merit,need_based,sports,disability,staff_dependent,other',
+            'description'       => 'nullable|string',
+            'value_type'        => 'required|in:percentage,fixed',
+            'value'             => 'required|numeric|min:0',
+            'max_recipients'    => 'nullable|integer|min:0',
+            'application_start' => 'nullable|date',
+            'application_end'   => 'nullable|date|after_or_equal:application_start',
+        ]);
+        $validated['is_active'] = $request->boolean('is_active', true);
+        $scholarship->update($validated);
+        return back()->with('success', 'Scholarship updated.');
+    }
+
     public function applicationsIndex(Request $request)
     {
         $activeStudents = Student::active()->where('is_active', true);

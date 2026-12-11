@@ -35,6 +35,18 @@ class FrontDeskController extends Controller
         return back()->with('success', 'Visitor logged.');
     }
 
+    public function updateVisitor(Request $request, VisitorLog $visitor)
+    {
+        $validated = $request->validate([
+            'name'       => 'required|string|max:255',
+            'phone'      => 'nullable|string|max:30',
+            'purpose_id' => 'nullable|exists:visit_purposes,id',
+            'notes'      => 'nullable|string',
+        ]);
+        $visitor->update($validated);
+        return back()->with('success', 'Visitor updated.');
+    }
+
     public function checkoutVisitor(VisitorLog $visitor)
     {
         $visitor->update(['check_out' => now()]);
@@ -73,6 +85,20 @@ class FrontDeskController extends Controller
         return back()->with('success', 'Enquiry logged.');
     }
 
+    public function updateEnquiry(Request $request, Enquiry $enquiry)
+    {
+        $validated = $request->validate([
+            'name'       => 'required|string|max:255',
+            'phone'      => 'nullable|string|max:30',
+            'email'      => 'nullable|email',
+            'program_id' => 'nullable|exists:programs,id',
+            'source_id'  => 'nullable|exists:enquiry_sources,id',
+            'notes'      => 'nullable|string',
+        ]);
+        $enquiry->update($validated);
+        return back()->with('success', 'Enquiry updated.');
+    }
+
     public function updateEnquiryStatus(Request $request, Enquiry $enquiry)
     {
         $request->validate(['status' => 'required|in:new,in_progress,converted,closed']);
@@ -107,6 +133,18 @@ class FrontDeskController extends Controller
         ]);
         Complaint::create($validated);
         return back()->with('success', 'Complaint logged.');
+    }
+
+    public function updateComplaint(Request $request, Complaint $complaint)
+    {
+        $validated = $request->validate([
+            'complainant_name' => 'required|string|max:255',
+            'phone'            => 'nullable|string|max:30',
+            'type_id'          => 'nullable|exists:complaint_types,id',
+            'description'      => 'required|string',
+        ]);
+        $complaint->update($validated);
+        return back()->with('success', 'Complaint updated.');
     }
 
     public function updateComplaintStatus(Request $request, Complaint $complaint)

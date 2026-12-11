@@ -13,7 +13,7 @@ class FrontWebController extends Controller
 {
     public function slidersIndex()
     {
-        $sliders = Slider::latest()->orderByDesc('id')->get();
+        $sliders = Slider::latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         return view('frontweb.sliders', compact('sliders'));
     }
 
@@ -34,6 +34,24 @@ class FrontWebController extends Controller
         $validated['order']     = $validated['order'] ?? Slider::max('order') + 1;
         Slider::create($validated);
         return back()->with('success', 'Slider added.');
+    }
+
+    public function updateSlider(Request $request, Slider $slider)
+    {
+        $validated = $request->validate([
+            'title'    => 'nullable|string|max:255',
+            'subtitle' => 'nullable|string|max:500',
+            'cta_text' => 'nullable|string|max:100',
+            'cta_link' => 'nullable|string|max:500',
+            'order'    => 'nullable|integer|min:0',
+            'image'    => 'nullable|image|max:5120',
+        ]);
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')->store('frontweb/sliders', 'public');
+        }
+        $validated['is_active'] = $request->boolean('is_active', $slider->is_active);
+        $slider->update($validated);
+        return back()->with('success', 'Slider updated.');
     }
 
     public function destroySlider(Slider $slider)
@@ -62,6 +80,20 @@ class FrontWebController extends Controller
         $validated['published_at'] = $validated['published_at'] ?? ($validated['is_published'] ? now() : null);
         FrontNews::create($validated);
         return back()->with('success', 'News article created.');
+    }
+
+    public function updateNews(Request $request, FrontNews $news)
+    {
+        $validated = $request->validate([
+            'title'        => 'required|string|max:500',
+            'body'         => 'required|string',
+            'published_at' => 'nullable|date',
+            'is_published' => 'boolean',
+        ]);
+        $validated['is_published'] = $request->boolean('is_published', $news->is_published);
+        $validated['published_at'] = $validated['published_at'] ?? ($validated['is_published'] ? now() : $news->published_at);
+        $news->update($validated);
+        return back()->with('success', 'News article updated.');
     }
 
     public function destroyNews(FrontNews $news)

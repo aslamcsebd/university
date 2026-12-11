@@ -39,6 +39,19 @@ class ExamScheduleController extends Controller
         return back()->with('success', 'Exam schedule created.');
     }
 
+    public function update(Request $request, ExamSchedule $examSchedule)
+    {
+        $validated = $request->validate([
+            'session_course_id' => 'required|exists:session_courses,id',
+            'room_id'           => 'nullable|exists:rooms,id',
+            'date'              => 'required|date',
+            'start_time'        => 'required|date_format:H:i',
+            'end_time'          => 'required|date_format:H:i|after:start_time',
+        ]);
+        $examSchedule->update($validated);
+        return back()->with('success', 'Exam schedule updated.');
+    }
+
     public function publish(ExamSchedule $examSchedule)
     {
         $examSchedule->update(['is_published' => true]);

@@ -21,6 +21,12 @@ class NoticeController extends Controller
         return view('communication.notices', compact('notices', 'categories'));
     }
 
+    public function categoriesIndex(Request $request)
+    {
+        $categories = NoticeCategory::withCount('notices')->orderBy('name')->paginate($this->adminRowsPerPage())->withQueryString();
+        return view('communicate.notice-categories', compact('categories'));
+    }
+
     public function storeNotice(Request $request)
     {
         $validated = $request->validate([
@@ -49,6 +55,24 @@ class NoticeController extends Controller
         $request->validate(['name' => 'required|string|max:100|unique:notice_categories,name']);
         NoticeCategory::create(['name' => $request->name, 'color' => $request->color ?? '#3b82f6']);
         return back()->with('success', 'Category added.');
+    }
+
+    public function updateCat(Request $request, NoticeCategory $category)
+    {
+        $request->validate([
+            'name'        => 'required|string|max:100|unique:notice_categories,name,' . $category->id,
+            'color'       => 'nullable|string|max:7',
+            'status'      => 'nullable|in:active,inactive',
+            'description' => 'nullable|string',
+        ]);
+        $category->update($request->only(['name', 'color', 'status', 'description']));
+        return back()->with('success', 'Category updated.');
+    }
+
+    public function destroyCat(NoticeCategory $category)
+    {
+        $category->delete();
+        return back()->with('success', 'Category deleted.');
     }
 
     // Events

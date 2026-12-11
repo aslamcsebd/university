@@ -1,51 +1,158 @@
 <x-app-layout>
     <x-slot name="title">Income</x-slot>
-    <div class="mb-6"><h1 class="text-2xl font-bold text-gray-900">Income Records</h1></div>
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-        <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden">
-            <table class="w-full text-[15px]">
-                <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700"><tr><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Date</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Title</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Category</th><th class="text-right px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Amount</th><th class="text-left px-5 py-3 text-base font-bold text-blue-900 dark:text-blue-200">Active</th></tr></thead>
-                <tbody class="divide-y divide-gray-100">
-                    @forelse($incomes as $income)
-                    <tr class="hover:bg-gray-50"><td class="px-5 py-2 text-gray-500">{{ $income->date->format('d M Y') }}</td><td class="px-5 py-2 font-medium text-gray-900">{{ $income->title }}</td><td class="px-5 py-2 text-gray-500">{{ $income->category?->name }}</td><td class="px-5 py-2 text-right font-semibold text-green-700">{{ number_format($income->amount,2) }}</td><td class="px-5 py-3 whitespace-nowrap"><x-record-status-switch :record="$income" /></td></tr>
-                    @empty
-                    <tr><td colspan="5" class="px-5 py-10 text-center text-gray-400">No income records.</td></tr>
-                    @endforelse
-                </tbody>
-            </table>
-            @if($incomes->hasPages())<div class="px-5 py-4 border-t">{{ $incomes->links() }}</div>@endif
-        </div>
-        <div class="space-y-5">
-            @access('finance.incomes.store')
-            <div class="bg-white rounded-xl border border-gray-200 p-5">
-                <h3 class="font-semibold text-gray-900 mb-3">Add Income</h3>
-                <form method="POST" action="{{ route('finance.incomes.store') }}" class="space-y-3">
+
+    <div x-data="{
+        open: false, mode: 'create', id: null,
+        form: { category_id: '', title: '', amount: '', date: '', reference: '', notes: '' },
+        catOpen: false,
+        catForm: { name: '' },
+        modalKey: 0,
+        openCreate() { this.mode = 'create'; this.id = null; this.form = { category_id: '', title: '', amount: '', date: '', reference: '', notes: '' }; this.modalKey++; this.open = true; },
+        openEdit(id, data) { this.mode = 'edit'; this.id = id; this.form = Object.assign({ category_id: '', title: '', amount: '', date: '', reference: '', notes: '' }, data); this.modalKey++; this.open = true; },
+        openCatCreate() { this.catForm = { name: '' }; this.catOpen = true; },
+    }">
+        <header class="mb-6 flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h1 class="text-2xl font-bold text-gray-900">Income Records</h1>
+                <p class="mt-1 text-sm text-gray-500">Manage income entries and categories.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                @access('finance.income-categories.store')
+                    <button type="button" @click="openCatCreate()"
+                            class="inline-flex items-center gap-2 px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+                        Add Category
+                    </button>
+                @endaccess
+                @access('finance.incomes.store')
+                    <button type="button" @click="openCreate()"
+                            class="inline-flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                        Add Income
+                    </button>
+                @endaccess
+            </div>
+        </header>
+
+        <section aria-labelledby="incomes-heading">
+            <div class="bg-white rounded-xl border border-gray-200 overflow-hidden">
+                <table class="w-full text-[15px]">
+                    <thead class="bg-blue-50 border-b border-blue-100"><tr>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900">Date</th>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900">Title</th>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900">Category</th>
+                        <th class="text-right px-5 py-3 text-base font-bold text-blue-900">Amount</th>
+                        <th class="text-left px-5 py-3 text-base font-bold text-blue-900">Reference</th>
+                        <th class="text-center px-5 py-3 text-base font-bold text-blue-900">Status</th>
+                        <th class="row-action-heading text-right px-5 py-3 text-base font-bold text-blue-900">Actions</th>
+                    </tr></thead>
+                    <tbody class="divide-y divide-gray-100">
+                        @forelse($incomes as $income)
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-5 py-3 text-gray-500">{{ $income->date->format('d M Y') }}</td>
+                                <td class="px-5 py-3 font-medium text-gray-900">{{ $income->title }}</td>
+                                <td class="px-5 py-3 text-gray-500">{{ $income->category?->name ?? '—' }}</td>
+                                <td class="px-5 py-3 text-right font-semibold text-green-700">{{ number_format($income->amount, 2) }}</td>
+                                <td class="px-5 py-3 text-gray-500 text-xs">{{ $income->reference ?? '—' }}</td>
+                                <td class="px-5 py-3 text-center"><x-record-status-switch :record="$income" hide-label /></td>
+                                <td class="row-action-cell px-5 py-3 text-right">
+                                    <div class="row-actions flex justify-end gap-1">
+                                        @access('finance.incomes.update')
+                                            <x-row-action icon="edit" label="Edit Income" x-on:click="openEdit('{{ $income->id }}', {{ \Illuminate\Support\Js::from($income->only(['category_id','title','amount','date','reference','notes'])) }})" />
+                                        @endaccess
+                                        @access('finance.incomes.destroy')
+                                            <x-row-action icon="delete" label="Delete Income" show-label form-method="POST" form-action="{{ route('finance.incomes.destroy', $income) }}" form-confirm="Delete this income record?" />
+                                        @endaccess
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="7" class="px-5 py-10 text-center text-gray-400">No income records.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+                @if($incomes->hasPages())<div class="bg-blue-50 px-5 py-4 border-t border-blue-100 text-base font-semibold text-blue-900">{{ $incomes->links() }}</div>@endif
+            </div>
+        </section>
+
+        {{-- Add/Edit Income modal --}}
+        @access('finance.incomes.store')
+        <div x-cloak x-show="open" :key="modalKey" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-black/40" @click="open = false"></div>
+            <div class="relative bg-white rounded-xl shadow-xl w-full max-w-md max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between px-6 py-3 border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-900" x-text="mode === 'edit' ? 'Edit Income' : 'Add Income'"></h2>
+                    <button type="button" @click="open = false" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <hr class="border-gray-200">
+                <form :action="mode === 'edit' ? '{{ url('/finance/incomes') }}/' + id : '{{ route('finance.incomes.store') }}'" method="POST" class="p-6 space-y-4">
                     @csrf
-                    <div><label class="block text-xs font-medium text-gray-700 mb-1">Category *</label>
-                        <select name="category_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <input type="hidden" name="_method" :value="mode === 'edit' ? 'PUT' : 'POST'">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Category <span class="text-red-500">*</span></label>
+                        <select name="category_id" x-model="form.category_id" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <option value="">— Select —</option>
                             @foreach($categories as $c)<option value="{{ $c->id }}">{{ $c->name }}</option>@endforeach
                         </select>
                     </div>
-                    <div><label class="block text-xs font-medium text-gray-700 mb-1">Title *</label><input type="text" name="title" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div><label class="block text-xs font-medium text-gray-700 mb-1">Amount *</label><input type="number" name="amount" required min="0.01" step="0.01" class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
-                        <div><label class="block text-xs font-medium text-gray-700 mb-1">Date *</label><input type="date" name="date" value="{{ now()->format('Y-m-d') }}" required class="w-full border border-gray-300 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Title <span class="text-red-500">*</span></label>
+                        <input type="text" name="title" x-model="form.title" required maxlength="255" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
                     </div>
-                    <button type="submit" class="w-full py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700">Add Income</button>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Amount <span class="text-red-500">*</span></label>
+                            <input type="number" name="amount" x-model="form.amount" required min="0.01" step="0.01" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Date <span class="text-red-500">*</span></label>
+                            <input type="date" name="date" x-model="form.date" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Reference</label>
+                        <input type="text" name="reference" x-model="form.reference" maxlength="255" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                        <textarea name="notes" x-model="form.notes" rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                        <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50" @click="open = false">Cancel</button>
+                        <button type="submit" class="px-5 py-2 bg-green-600 text-white rounded-lg text-sm font-medium hover:bg-green-700" x-text="mode === 'edit' ? 'Update' : 'Add Income'">Add Income</button>
+                    </div>
                 </form>
             </div>
-            @endaccess
-            @access('finance.income-categories.store')
-            <div class="bg-white rounded-xl border border-gray-200 p-5">
-                <h3 class="font-semibold text-gray-900 mb-3">Add Category</h3>
-                <form method="POST" action="{{ route('finance.income-categories.store') }}" class="flex gap-2">
-                    @csrf
-                    <input type="text" name="name" required placeholder="Category name" class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <button type="submit" class="px-3 py-2 bg-blue-600 text-white rounded-lg text-sm hover:bg-blue-700">Add</button>
-                </form>
-            </div>
-            @endaccess
         </div>
+        @endaccess
+
+        {{-- Add Category modal --}}
+        @access('finance.income-categories.store')
+        <div x-cloak x-show="catOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-black/40" @click="catOpen = false"></div>
+            <div class="relative bg-white rounded-xl shadow-xl w-full max-w-sm max-h-[90vh] overflow-y-auto">
+                <div class="flex items-center justify-between px-6 py-3 border-b border-gray-200">
+                    <h2 class="text-lg font-semibold text-gray-900">Add Category</h2>
+                    <button type="button" @click="catOpen = false" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <hr class="border-gray-200">
+                <form action="{{ route('finance.income-categories.store') }}" method="POST" class="p-6 space-y-4">
+                    @csrf
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Name <span class="text-red-500">*</span></label>
+                        <input type="text" name="name" x-model="catForm.name" required maxlength="100" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                        <button type="button" class="px-4 py-2 border border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50" @click="catOpen = false">Cancel</button>
+                        <button type="submit" class="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700">Add Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        @endaccess
     </div>
 </x-app-layout>

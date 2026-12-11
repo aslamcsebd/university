@@ -26,16 +26,20 @@
         </div>
 
         <nav class="mb-4 flex gap-1 border-b border-gray-200">
-            <a href="{{ route('inventory.index', ['tab' => 'items']) }}" class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'items' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">Items</a>
-            <a href="{{ route('inventory.index', ['tab' => 'issues']) }}" class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'issues' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">Issue History</a>
+            <a href="{{ route('inventory.index', ['tab' => 'items']) }}" class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'items' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">Items @if($tab === 'items')<span class="ml-1 text-xs">({{ number_format($items->total()) }})</span>@endif</a>
+            <a href="{{ route('inventory.index', ['tab' => 'issues']) }}" class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'issues' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">Issue History @if($tab === 'issues')<span class="ml-1 text-xs">({{ number_format($issues->total()) }})</span>@endif</a>
         </nav>
 
         @if($tab === 'items')
         <div class="bg-white rounded-xl border border-gray-200 p-3 mb-4">
             <form method="GET" class="flex gap-3">
                 <input type="hidden" name="tab" value="items">
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Search items..." class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <x-filter-search name="search" value="label" placeholder="Search items..." :options="$allItems->map(fn($i)=>['id'=>$i->id,'name'=>$i->name])" :selected="request('search')" />
                 <x-filter-search name="category" placeholder="Search category..." :options="$categories->map(fn($c)=>['id'=>$c->id,'name'=>$c->name])" :selected="request('category')" />
+                @if(request('search') || request('category'))@access('inventory.index')
+<a href="{{ route('inventory.index', ['tab' => 'items']) }}" class="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Clear</a>
+        @endaccess
+@endif
                 <x-search-button />
             </form>
         </div>
@@ -71,11 +75,19 @@
             </table>
             @if($items->hasPages())<div class="px-5 py-4 border-t">{{ $items->links() }}</div>@endif
         </div>
-        @endif
-
-        @if($tab === 'issues')
+        @else
+        <div class="bg-white rounded-xl border border-gray-200 p-3 mb-4">
+            <form method="GET" class="flex gap-3">
+                <input type="hidden" name="tab" value="issues">
+                <x-filter-search name="item" value="label" placeholder="Search item..." :options="$issueItems->map(fn($i)=>['id'=>$i->id,'name'=>$i->name])" :selected="request('item')" />
+                @if(request('item'))@access('inventory.index')
+<a href="{{ route('inventory.index', ['tab' => 'issues']) }}" class="px-4 py-2 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Clear</a>
+        @endaccess
+@endif
+                <x-search-button />
+            </form>
+        </div>
         <section>
-            <h2 class="mb-3 font-semibold text-gray-900">Stock Issue History</h2>
             <x-record-list :records="$issues" :columns="['Item' => 'item.name', 'Quantity' => 'quantity', 'Recipient type' => 'issued_to_type', 'Purpose' => 'purpose', 'Issued' => 'issued_at', 'Expected return' => 'expected_return_date']" empty="No stock has been issued." />
         </section>
         @endif

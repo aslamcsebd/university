@@ -6,7 +6,7 @@
         @endaccess
         <h1 class="text-2xl font-bold text-gray-900">Assign Fee</h1>
     </div>
-    <div class="max-w-3xl space-y-5">
+    <div class="grid gap-5 lg:grid-cols-2">
         {{-- Single Assignment --}}
         @access('fee-assignments.store')
         <div class="bg-white rounded-xl border border-gray-200 p-6">

@@ -1,4 +1,7 @@
-@props(['errors' => $errors ?? new \Illuminate\Support\ViewErrorBag])
+@props(['errors' => null])
+@php
+    $errors = $errors ?? new \Illuminate\Support\ViewErrorBag;
+@endphp
 
 @once
     @php

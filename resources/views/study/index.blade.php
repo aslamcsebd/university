@@ -2,7 +2,7 @@
     <x-slot name="title">Study Materials</x-slot>
 
     @php
-        $column = 'px-4 py-2.5 text-left font-semibold';
+        $column = 'px-4 py-3 text-left text-base font-bold text-blue-900 dark:text-blue-200';
         $field = 'block w-full min-w-0 rounded-lg border-[var(--admin-border)] bg-[var(--admin-surface)] px-3 py-2 text-sm text-[var(--admin-ink)] focus:border-[var(--admin-focus)] focus:ring-blue-500';
         $label = 'mb-1 block text-xs font-semibold text-[var(--admin-muted)]';
     @endphp
@@ -28,9 +28,18 @@
         </header>
 
         <nav class="mb-4 flex gap-1 border-b border-gray-200">
-            <a href="{{ route('study-materials.index', ['tab' => 'materials']) }}" class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'materials' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">{{ $tab === 'materials' ? number_format($contents->total()).' ' : '' }}Materials</a>
-            <a href="{{ route('study-materials.index', ['tab' => 'assignments']) }}" class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'assignments' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">{{ $tab === 'assignments' ? number_format($assignments->total()).' ' : '' }}Assignments</a>
-            <a href="{{ route('study-materials.index', ['tab' => 'types']) }}" class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'types' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">Content Types</a>
+            <a href="{{ route('study-materials.index', ['tab' => 'materials']) }}"
+               class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'materials' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">
+                Materials @if($tab === 'materials')<span class="ml-1 text-xs">({{ number_format($contents->total()) }})</span>@endif
+            </a>
+            <a href="{{ route('study-materials.index', ['tab' => 'assignments']) }}"
+               class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'assignments' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">
+                Assignments @if($tab === 'assignments')<span class="ml-1 text-xs">({{ number_format($assignments->total()) }})</span>@endif
+            </a>
+            <a href="{{ route('study-materials.index', ['tab' => 'types']) }}"
+               class="-mb-px border-b-2 px-4 py-2 text-sm font-medium {{ $tab === 'types' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700' }}">
+                Content Types @if($tab === 'types')<span class="ml-1 text-xs">({{ number_format($types->total()) }})</span>@endif
+            </a>
         </nav>
 
         {{-- Materials --}}
@@ -39,7 +48,7 @@
             <section class="dashboard-panel overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm">
-                        <thead class="bg-[var(--admin-inset)] text-xs text-[var(--admin-muted)]">
+                        <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                             <tr>
                                 <th class="{{ $column }}">Title &amp; Course</th>
                                 <th class="{{ $column }}">Type</th>
@@ -90,7 +99,7 @@
             <section class="dashboard-panel overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-sm">
-                        <thead class="bg-[var(--admin-inset)] text-xs text-[var(--admin-muted)]">
+                        <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
                             <tr>
                                 <th class="{{ $column }}">Title &amp; Course</th>
                                 <th class="{{ $column }} whitespace-nowrap">Due Date</th>

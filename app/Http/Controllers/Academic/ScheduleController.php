@@ -17,9 +17,18 @@ class ScheduleController extends Controller
             ? Semester::find($request->semester_id)
             : Semester::where('is_current', true)->first();
 
-        $schedules = ClassSchedule::with(['sessionCourse.course', 'sessionCourse.section.batch', 'room'])
-            ->whereHas('sessionCourse', fn($q) => $semester ? $q->where('semester_id', $semester->id) : $q)
-            ->orderBy('day_of_week')->orderByDesc('start_time')->orderByDesc('id')
+        $query = ClassSchedule::with(['sessionCourse.course', 'sessionCourse.section.batch', 'room'])
+            ->whereHas('sessionCourse', fn($q) => $semester ? $q->where('semester_id', $semester->id) : $q);
+
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->whereHas('sessionCourse.course', fn($q) => $q->where('name', 'like', "%{$search}%")
+                ->orWhere('code', 'like', "%{$search}%"))
+                ->orWhereHas('sessionCourse.section', fn($q) => $q->where('name', 'like', "%{$search}%"))
+                ->orWhereHas('room', fn($q) => $q->where('name', 'like', "%{$search}%"));
+        }
+
+        $schedules = $query->orderBy('day_of_week')->orderByDesc('start_time')->orderByDesc('id')
             ->paginate($this->adminRowsPerPage())->withQueryString();
 
         $semesters      = Semester::with('academicSession')->orderByDesc('created_at')->get();

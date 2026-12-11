@@ -57,9 +57,12 @@ class AdminPaginationTest extends TestCase
         $this->get('/departments')
             ->assertOk()
             ->assertViewHas('departments', fn ($page) => $page->perPage() === 10);
-        $this->get('/study-materials?assignments_page=2')
+        $this->get('/study-materials')
             ->assertOk()
             ->assertViewHas('contents', fn ($page) => $page->perPage() === 10 && $page->currentPage() === 1)
+            ->assertViewHas('assignments', fn ($page) => $page === null);
+        $this->get('/study-materials?tab=assignments&page=2')
+            ->assertOk()
             ->assertViewHas('assignments', fn ($page) => $page->perPage() === 10 && $page->currentPage() === 2);
         $this->get('/news')
             ->assertOk()
@@ -95,24 +98,27 @@ class AdminPaginationTest extends TestCase
             }
         });
 
-        $this->actingAs($admin)->get('/study-materials?page=2&assignments_page=3')
+        $this->actingAs($admin)->get('/study-materials?tab=types')
             ->assertOk()
             ->assertViewHas('types', fn ($page) => $page->perPage() === 10 && $page->first()->name === 'Sample Type 12')
-            ->assertSee('page=2&amp;assignments_page=3&amp;types_page=2#content-types', false);
+            ->assertSeeText('12 Content Types')
+            ->assertSee('tab=types&amp;page=2', false);
 
-        $this->get('/study-materials?page=2&assignments_page=3&types_page=2')
+        $this->get('/study-materials?tab=types&page=2')
             ->assertOk()
-            ->assertViewHas('contents', fn ($page) => $page->currentPage() === 2)
-            ->assertViewHas('assignments', fn ($page) => $page->currentPage() === 3)
+            ->assertViewHas('contents', fn ($page) => $page === null)
+            ->assertViewHas('assignments', fn ($page) => $page === null)
             ->assertViewHas('types', fn ($page) => $page->pluck('name')->all() === ['Sample Type 02', 'Sample Type 01'])
-            ->assertViewHas('typeOptions', fn ($options) => $options->count() === 12);
+            ->assertViewHas('typeOptions', fn ($options) => $options->count() === 12)
+            ->assertSeeText('12 Content Types');
 
         $viewer = User::factory()->create();
         $viewer->syncPermissions(['view.study-materials']);
-        $this->actingAs($viewer)->get('/study-materials?types_page=2')
+        $this->actingAs($viewer)->get('/study-materials?tab=types&page=2')
             ->assertOk()
             ->assertViewHas('types', fn ($page) => $page->currentPage() === 2)
             ->assertViewHas('typeOptions', fn ($options) => $options->isEmpty())
+            ->assertSeeText('12 Content Types')
             ->assertDontSee('id="material-type"', false);
     }
 

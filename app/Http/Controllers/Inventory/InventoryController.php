@@ -23,13 +23,20 @@ class InventoryController extends Controller
         $tab = in_array($request->query('tab'), ['items', 'issues'], true) ? $request->query('tab') : 'items';
 
         $items = $issues = null;
+        $allItems = $issueItems = collect();
         if ($tab === 'items') {
             $query = Item::with(['category', 'store'])->latest()->orderByDesc('id');
             if ($request->filled('search'))   { $query->where('name', 'like', '%'.$request->search.'%'); }
             if ($request->filled('category')) { $query->where('category_id', $request->category); }
             $items = $query->paginate($this->adminRowsPerPage())->withQueryString();
+            $allItems = Item::orderBy('name')->get(['id', 'name']);
         } else {
-            $issues = ItemIssue::with('item')->orderByDesc('issued_at')->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
+            $issueQuery = ItemIssue::with('item');
+            if ($request->filled('item')) {
+                $issueQuery->whereHas('item', fn ($q) => $q->where('name', 'like', '%'.$request->item.'%'));
+            }
+            $issues = $issueQuery->orderByDesc('issued_at')->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
+            $issueItems = Item::whereHas('issues')->orderBy('name')->get(['id', 'name']);
         }
 
         $categories = ItemCategory::orderBy('name')->get();
@@ -49,7 +56,7 @@ class InventoryController extends Controller
             $issuableItems = Item::where('status', 'active')->where('quantity', '>', 0)->orderBy('name')->get();
         }
 
-        return view('inventory.index', compact('tab', 'items', 'issues', 'categories', 'stores', 'lowStock', 'recipients', 'issuableItems'));
+        return view('inventory.index', compact('tab', 'items', 'issues', 'categories', 'stores', 'lowStock', 'allItems', 'issueItems', 'recipients', 'issuableItems'));
     }
 
     public function storeItem(Request $request)

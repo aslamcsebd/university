@@ -5,6 +5,7 @@
         $filterKeys = ['search', 'status', 'program', 'session'];
         $filters = request()->only(['search', 'program', 'session']);
         $hasFilters = request()->anyFilled($filterKeys);
+        $column = 'px-4 py-3 text-base font-bold text-blue-900 dark:text-blue-200';
         $field = 'mt-1 block w-full min-w-0 rounded-lg border-gray-300 text-sm focus:border-[var(--admin-focus)] focus:ring-blue-500';
         $label = 'block text-xs font-semibold text-[var(--admin-muted)]';
         $secondary = 'inline-flex items-center justify-center gap-2 rounded-lg border border-[var(--admin-border)] bg-[var(--admin-surface)] px-4 py-2 text-sm font-semibold text-[var(--admin-accent-text)] hover:bg-[var(--admin-inset)]';
@@ -28,24 +29,6 @@
             @endaccess
         </div>
     </header>
-
-    @access('admissions.index')
-        @if($statuses->isNotEmpty())
-            <section class="mb-5" aria-labelledby="admission-summary-heading">
-                <h2 id="admission-summary-heading" class="mb-2 text-sm font-semibold text-[var(--admin-muted)]">All applications by status</h2>
-                <div class="dashboard-metrics">
-                    @foreach($statuses as $status)
-                        @php $selected = request('status') === $status->id; @endphp
-                        <x-stat-card :label="$status->name" :value="number_format($status->applications_count)"
-                                     :accent="$status->color" icon-name="clipboard-list" compact
-                                     :href="route('admissions.index', $selected ? $filters : $filters + ['status' => $status->id])"
-                                     :aria-current="$selected ? 'true' : null"
-                                     :class="$selected ? 'dashboard-metric ring-2 ring-[var(--admin-focus)]' : 'dashboard-metric'" />
-                    @endforeach
-                </div>
-            </section>
-        @endif
-    @endaccess
 
     <section class="dashboard-panel overflow-hidden" aria-labelledby="admission-list-heading">
         <header class="dashboard-panel-header">
@@ -91,75 +74,93 @@
             </div>
         </form>
 
-        @if($applications->isNotEmpty())
-            <div class="overflow-x-auto">
-                <table class="w-full text-sm" aria-labelledby="admission-list-heading">
-                    <thead class="bg-[var(--admin-inset)] text-xs text-[var(--admin-muted)]">
-                        <tr>
-                            <th scope="col" class="px-4 py-3 text-left font-semibold">Applicant</th>
-                            <th scope="col" class="px-4 py-3 text-left font-semibold">Program &amp; Session</th>
-                            <th scope="col" class="px-4 py-3 text-left font-semibold">Status</th>
-                            <th scope="col" class="px-4 py-3 text-left font-semibold">Applied</th>
-                            <th scope="col" class="px-4 py-3 text-left font-semibold">Active</th>
-                            <th scope="col" class="row-action-heading px-4 py-3 font-semibold">Actions</th>
+        <div class="overflow-x-auto">
+            <table class="w-full text-[15px]" aria-labelledby="admission-list-heading">
+                <thead class="bg-blue-50 dark:bg-slate-800 border-b border-blue-100 dark:border-slate-700">
+                    <tr>
+                        <th scope="col" class="{{ $column }} text-left">Applicant</th>
+                        <th scope="col" class="{{ $column }} text-left">Program &amp; Session</th>
+                        <th scope="col" class="{{ $column }} text-left">Status</th>
+                        <th scope="col" class="{{ $column }} text-left">Applied</th>
+                        <th scope="col" class="{{ $column }} text-left">Active</th>
+                        <th scope="col" class="{{ $column }} row-action-heading text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--admin-border)]">
+                    @forelse($applications as $application)
+                        <tr class="hover:bg-[var(--admin-inset)]">
+                            <th scope="row" class="px-4 py-3 text-left font-normal [overflow-wrap:anywhere]">
+                                <span class="block font-semibold">{{ $application->applicant_name }}</span>
+                                <span class="mt-0.5 block text-xs text-[var(--admin-muted)]">{{ $application->email }}</span>
+                            </th>
+                            <td class="px-4 py-3 [overflow-wrap:anywhere]">
+                                <span class="block">{{ $application->program?->name ?? '—' }}</span>
+                                @if($application->academicSession)
+                                    <span class="mt-0.5 block text-xs text-[var(--admin-muted)]">{{ $application->academicSession->name }}</span>
+                                @endif
+                            </td>
+                            <td class="px-4 py-3">
+                                @if($status = $application->admissionStatus)
+                                    @php $color = preg_match('/\A#[a-f0-9]{3}(?:[a-f0-9]{3})?\z/i', (string) $status->color) ? $status->color : 'var(--admin-muted)'; @endphp
+                                    <span class="inline-flex items-center gap-1.5 rounded-md bg-[var(--admin-inset)] px-2 py-1 text-xs font-semibold">
+                                        <span class="size-2 shrink-0 rounded-full" style="background-color: {{ $color }}" aria-hidden="true"></span>
+                                        {{ $status->name }}
+                                    </span>
+                                @else
+                                    <span class="text-[var(--admin-muted)]">—</span>
+                                @endif
+                            </td>
+                            <td class="whitespace-nowrap px-4 py-3 tabular-nums text-[var(--admin-muted)]">
+                                <time datetime="{{ $application->created_at->toDateString() }}">{{ $application->created_at->format('d M Y') }}</time>
+                            </td>
+                            <td class="px-4 py-3"><x-record-status-switch :record="$application" /></td>
+                            <td class="row-action-cell px-4 py-3">
+                                <div class="row-actions">
+                                    @access('admissions.show')
+                                        <x-row-action icon="view" label="View Application" href="{{ route('admissions.show', $application) }}" />
+                                    @endaccess
+                                    @access('admissions.destroy')
+                                        <form method="POST" action="{{ route('admissions.destroy', $application) }}" data-confirm="Delete this application?">
+                                            @csrf
+                                            @method('DELETE')
+                                            <x-row-action icon="delete" label="Delete Application" type="submit" />
+                                        </form>
+                                    @endaccess
+                                </div>
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody class="divide-y divide-[var(--admin-border)]">
-                        @foreach($applications as $application)
-                            <tr class="hover:bg-[var(--admin-inset)]">
-                                <th scope="row" class="px-4 py-3 text-left font-normal [overflow-wrap:anywhere]">
-                                    <span class="block font-semibold">{{ $application->applicant_name }}</span>
-                                    <span class="mt-0.5 block text-xs text-[var(--admin-muted)]">{{ $application->email }}</span>
-                                </th>
-                                <td class="px-4 py-3 [overflow-wrap:anywhere]">
-                                    <span class="block">{{ $application->program?->name ?? '—' }}</span>
-                                    @if($application->academicSession)
-                                        <span class="mt-0.5 block text-xs text-[var(--admin-muted)]">{{ $application->academicSession->name }}</span>
-                                    @endif
-                                </td>
-                                <td class="px-4 py-3">
-                                    @if($status = $application->admissionStatus)
-                                        @php $color = preg_match('/\A#[a-f0-9]{3}(?:[a-f0-9]{3})?\z/i', (string) $status->color) ? $status->color : 'var(--admin-muted)'; @endphp
-                                        <span class="inline-flex items-center gap-1.5 rounded-md bg-[var(--admin-inset)] px-2 py-1 text-xs font-semibold">
-                                            <span class="size-2 shrink-0 rounded-full" style="background-color: {{ $color }}" aria-hidden="true"></span>
-                                            {{ $status->name }}
-                                        </span>
-                                    @else
-                                        <span class="text-[var(--admin-muted)]">—</span>
-                                    @endif
-                                </td>
-                                <td class="whitespace-nowrap px-4 py-3 tabular-nums text-[var(--admin-muted)]">
-                                    <time datetime="{{ $application->created_at->toDateString() }}">{{ $application->created_at->format('d M Y') }}</time>
-                                </td>
-                                <td class="px-4 py-3"><x-record-status-switch :record="$application" /></td>
-                                <td class="row-action-cell px-4 py-3">
-                                    <div class="row-actions">
-                                        @access('admissions.show')
-                                            <x-row-action icon="view" label="View Application" href="{{ route('admissions.show', $application) }}" />
-                                        @endaccess
-                                        @access('admissions.destroy')
-                                            <form method="POST" action="{{ route('admissions.destroy', $application) }}" data-confirm="Delete this application?">
-                                                @csrf
-                                                @method('DELETE')
-                                                <x-row-action icon="delete" label="Delete Application" type="submit" />
-                                            </form>
-                                        @endaccess
-                                    </div>
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        @else
-            <p class="px-5 py-10 text-center text-sm text-[var(--admin-muted)]">
-                {{ $hasFilters ? 'No applications match these filters.' : 'No applications to display.' }}
-            </p>
-        @endif
+                    @empty
+                        <tr>
+                            <td colspan="6" class="px-5 py-10 text-center text-sm text-[var(--admin-muted)]">
+                                {{ $hasFilters ? 'No applications match these filters.' : 'No applications to display.' }}
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
         @if($applications->hasPages())
             <div class="border-t border-[var(--admin-border)] px-5 py-4">{{ $applications->links() }}</div>
         @endif
     </section>
+
+    @access('admissions.index')
+        @if($statuses->isNotEmpty())
+            <section class="mt-5" aria-labelledby="admission-summary-heading">
+                <h2 id="admission-summary-heading" class="mb-2 text-sm font-semibold text-[var(--admin-muted)]">All applications by status</h2>
+                <div class="dashboard-metrics">
+                    @foreach($statuses as $status)
+                        @php $selected = request('status') === $status->id; @endphp
+                        <x-stat-card :label="$status->name" :value="number_format($status->applications_count)"
+                                     :accent="$status->color" icon-name="clipboard-list" compact
+                                     :href="route('admissions.index', $selected ? $filters : $filters + ['status' => $status->id])"
+                                     :aria-current="$selected ? 'true' : null"
+                                     :class="$selected ? 'dashboard-metric ring-2 ring-[var(--admin-focus)]' : 'dashboard-metric'" />
+                    @endforeach
+                </div>
+            </section>
+        @endif
+    @endaccess
 
     @access('admissions.store')
         <x-modal name="create-admission" :show="$errors->any()" max-width="xl" focusable>

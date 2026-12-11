@@ -221,6 +221,7 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     // Exam Schedules
     Route::get('/exam-schedules', [Academic\ExamScheduleController::class, 'index'])->name('exam-schedules.index');
     Route::post('/exam-schedules', [Academic\ExamScheduleController::class, 'store'])->name('exam-schedules.store');
+    Route::put('/exam-schedules/{examSchedule}', [Academic\ExamScheduleController::class, 'update'])->name('exam-schedules.update');
     Route::post('/exam-schedules/{examSchedule}/publish', [Academic\ExamScheduleController::class, 'publish'])->name('exam-schedules.publish');
     Route::delete('/exam-schedules/{examSchedule}', [Academic\ExamScheduleController::class, 'destroy'])->name('exam-schedules.destroy');
 
@@ -238,11 +239,13 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     // Exam Types
     Route::get('/exam-types', [Examination\ExamController::class, 'typesIndex'])->name('exam-types.index');
     Route::post('/exam-types', [Examination\ExamController::class, 'storeType'])->name('exam-types.store');
+    Route::put('/exam-types/{examType}', [Examination\ExamController::class, 'updateType'])->name('exam-types.update');
     Route::delete('/exam-types/{examType}', [Examination\ExamController::class, 'destroyType'])->name('exam-types.destroy');
 
     // Mark Distributions
     Route::get('/mark-distributions', [Examination\ExamController::class, 'distributionsIndex'])->name('mark-distributions.index');
     Route::post('/mark-distributions', [Examination\ExamController::class, 'storeDistribution'])->name('mark-distributions.store');
+    Route::put('/mark-distributions/{distribution}', [Examination\ExamController::class, 'updateDistribution'])->name('mark-distributions.update');
     Route::delete('/mark-distributions/{distribution}', [Examination\ExamController::class, 'destroyDistribution'])->name('mark-distributions.destroy');
 
     // Mark Entry
@@ -332,14 +335,19 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::get('/finance/overview', [Finance\PaymentController::class, 'overviewIndex'])->name('finance.overview');
     Route::get('/finance/incomes', [Finance\PaymentController::class, 'incomeIndex'])->name('finance.incomes.index');
     Route::post('/finance/incomes', [Finance\PaymentController::class, 'storeIncome'])->name('finance.incomes.store');
+    Route::put('/finance/incomes/{income}', [Finance\PaymentController::class, 'updateIncome'])->name('finance.incomes.update');
+    Route::delete('/finance/incomes/{income}', [Finance\PaymentController::class, 'destroyIncome'])->name('finance.incomes.destroy');
     Route::get('/finance/expenses', [Finance\PaymentController::class, 'expenseIndex'])->name('finance.expenses.index');
     Route::post('/finance/expenses', [Finance\PaymentController::class, 'storeExpense'])->name('finance.expenses.store');
+    Route::put('/finance/expenses/{expense}', [Finance\PaymentController::class, 'updateExpense'])->name('finance.expenses.update');
+    Route::delete('/finance/expenses/{expense}', [Finance\PaymentController::class, 'destroyExpense'])->name('finance.expenses.destroy');
     Route::post('/finance/income-categories', [Finance\PaymentController::class, 'storeCategoryIncome'])->name('finance.income-categories.store');
     Route::post('/finance/expense-categories', [Finance\PaymentController::class, 'storeCategoryExpense'])->name('finance.expense-categories.store');
 
     // Scholarships
     Route::get('/scholarships', [Finance\ScholarshipController::class, 'index'])->name('scholarships.index');
     Route::post('/scholarships', [Finance\ScholarshipController::class, 'store'])->name('scholarships.store');
+    Route::put('/scholarships/{scholarship}', [Finance\ScholarshipController::class, 'update'])->name('scholarships.update');
     Route::delete('/scholarships/{scholarship}', [Finance\ScholarshipController::class, 'destroy'])->name('scholarships.destroy');
     Route::get('/scholarships/applications', [Finance\ScholarshipController::class, 'applicationsIndex'])->name('scholarships.applications');
     Route::post('/scholarships/apply', [Finance\ScholarshipController::class, 'apply'])->name('scholarships.apply');
@@ -357,6 +365,7 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::post('/library/members', [Library\LibraryController::class, 'storeMember'])->name('library.members.store');
     Route::get('/library/issue', [Library\LibraryController::class, 'issueIndex'])->name('library.issue');
     Route::post('/library/issue', [Library\LibraryController::class, 'issueBook'])->name('library.issue.store');
+    Route::put('/library/issue/{issue}', [Library\LibraryController::class, 'updateIssue'])->name('library.issue.update');
     Route::post('/library/return/{issue}', [Library\LibraryController::class, 'returnBook'])->name('library.return');
     Route::get('/library/overdue', [Library\LibraryController::class, 'overdueIndex'])->name('library.overdue');
 
@@ -416,24 +425,30 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     Route::get('/notices', [Communication\NoticeController::class, 'noticesIndex'])->name('notices.index');
     Route::post('/notices', [Communication\NoticeController::class, 'storeNotice'])->name('notices.store');
     Route::delete('/notices/{notice}', [Communication\NoticeController::class, 'destroyNotice'])->name('notices.destroy');
+    Route::get('/notices/categories', [Communication\NoticeController::class, 'categoriesIndex'])->name('notices.categories.index');
     Route::post('/notices/categories', [Communication\NoticeController::class, 'storeCat'])->name('notices.categories.store');
+    Route::put('/notices/categories/{category}', [Communication\NoticeController::class, 'updateCat'])->name('notices.categories.update');
+    Route::delete('/notices/categories/{category}', [Communication\NoticeController::class, 'destroyCat'])->name('notices.categories.destroy');
     Route::get('/events', [Communication\NoticeController::class, 'eventsIndex'])->name('events.index');
     Route::post('/events', [Communication\NoticeController::class, 'storeEvent'])->name('events.store');
     Route::delete('/events/{event}', [Communication\NoticeController::class, 'destroyEvent'])->name('events.destroy');
 
     // Front Desk
-    Route::get('/visitors', [FrontDesk\FrontDeskController::class, 'visitorsIndex'])->name('visitors.index');
-    Route::post('/visitors', [FrontDesk\FrontDeskController::class, 'storeVisitor'])->name('visitors.store');
-    Route::patch('/visitors/{visitor}/checkout', [FrontDesk\FrontDeskController::class, 'checkoutVisitor'])->name('visitors.checkout');
-    Route::post('/visitors/purposes', [FrontDesk\FrontDeskController::class, 'storePurpose'])->name('visitors.purposes.store');
-    Route::get('/enquiries', [FrontDesk\FrontDeskController::class, 'enquiriesIndex'])->name('enquiries.index');
-    Route::post('/enquiries', [FrontDesk\FrontDeskController::class, 'storeEnquiry'])->name('enquiries.store');
-    Route::patch('/enquiries/{enquiry}/status', [FrontDesk\FrontDeskController::class, 'updateEnquiryStatus'])->name('enquiries.status');
-    Route::post('/enquiries/sources', [FrontDesk\FrontDeskController::class, 'storeSource'])->name('enquiries.sources.store');
     Route::get('/complaints', [FrontDesk\FrontDeskController::class, 'complaintsIndex'])->name('complaints.index');
     Route::post('/complaints', [FrontDesk\FrontDeskController::class, 'storeComplaint'])->name('complaints.store');
+    Route::put('/complaints/{complaint}', [FrontDesk\FrontDeskController::class, 'updateComplaint'])->name('complaints.update');
     Route::patch('/complaints/{complaint}/status', [FrontDesk\FrontDeskController::class, 'updateComplaintStatus'])->name('complaints.status');
     Route::post('/complaints/types', [FrontDesk\FrontDeskController::class, 'storeComplaintType'])->name('complaints.types.store');
+    Route::get('/enquiries', [FrontDesk\FrontDeskController::class, 'enquiriesIndex'])->name('enquiries.index');
+    Route::post('/enquiries', [FrontDesk\FrontDeskController::class, 'storeEnquiry'])->name('enquiries.store');
+    Route::put('/enquiries/{enquiry}', [FrontDesk\FrontDeskController::class, 'updateEnquiry'])->name('enquiries.update');
+    Route::patch('/enquiries/{enquiry}/status', [FrontDesk\FrontDeskController::class, 'updateEnquiryStatus'])->name('enquiries.status');
+    Route::post('/enquiries/sources', [FrontDesk\FrontDeskController::class, 'storeSource'])->name('enquiries.sources.store');
+    Route::get('/visitors', [FrontDesk\FrontDeskController::class, 'visitorsIndex'])->name('visitors.index');
+    Route::post('/visitors', [FrontDesk\FrontDeskController::class, 'storeVisitor'])->name('visitors.store');
+    Route::put('/visitors/{visitor}', [FrontDesk\FrontDeskController::class, 'updateVisitor'])->name('visitors.update');
+    Route::patch('/visitors/{visitor}/checkout', [FrontDesk\FrontDeskController::class, 'checkoutVisitor'])->name('visitors.checkout');
+    Route::post('/visitors/purposes', [FrontDesk\FrontDeskController::class, 'storePurpose'])->name('visitors.purposes.store');
 
     // Transcripts
     Route::get('/transcripts', [Transcripts\TranscriptController::class, 'index'])->name('transcripts.index');
@@ -451,9 +466,11 @@ Route::middleware(['auth', AuthorizeModule::class])->group(function () {
     // Front Website CMS
     Route::get('/frontweb/sliders', [FrontWeb\FrontWebController::class, 'slidersIndex'])->name('frontweb.sliders.index');
     Route::post('/frontweb/sliders', [FrontWeb\FrontWebController::class, 'storeSlider'])->name('frontweb.sliders.store');
+    Route::put('/frontweb/sliders/{slider}', [FrontWeb\FrontWebController::class, 'updateSlider'])->name('frontweb.sliders.update');
     Route::delete('/frontweb/sliders/{slider}', [FrontWeb\FrontWebController::class, 'destroySlider'])->name('frontweb.sliders.destroy');
     Route::get('/frontweb/news', [FrontWeb\FrontWebController::class, 'newsIndex'])->name('frontweb.news.index');
     Route::post('/frontweb/news', [FrontWeb\FrontWebController::class, 'storeNews'])->name('frontweb.news.store');
+    Route::put('/frontweb/news/{news}', [FrontWeb\FrontWebController::class, 'updateNews'])->name('frontweb.news.update');
     Route::delete('/frontweb/news/{news}', [FrontWeb\FrontWebController::class, 'destroyNews'])->name('frontweb.news.destroy');
     Route::get('/frontweb/pages', [FrontWeb\FrontWebController::class, 'pagesIndex'])->name('frontweb.pages.index');
 

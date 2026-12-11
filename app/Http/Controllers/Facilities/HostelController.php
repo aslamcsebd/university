@@ -26,7 +26,7 @@ class HostelController extends Controller
         abort_unless(in_array($tab, ['hostels', 'room-types'], true), 404);
 
         $hostels = $tab === 'hostels'
-            ? Hostel::withCount('rooms')->with('campus:id,name')->latest()->orderByDesc('id')->paginate($perPage)->withQueryString()
+            ? Hostel::withCount('rooms')->with(['campus:id,name', 'warden:id,first_name,last_name'])->latest()->orderByDesc('id')->paginate($perPage)->withQueryString()
             : collect();
         $roomTypes = $tab === 'room-types'
             ? HostelRoomType::latest()->orderByDesc('id')->paginate($perPage, ['id', 'name', 'capacity', 'status'], 'room_types_page')->withQueryString()

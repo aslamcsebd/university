@@ -2,7 +2,10 @@
     <x-slot name="title">Events</x-slot>
 
     <header class="mb-6 flex items-center justify-between gap-3">
-        <h1 class="text-2xl">Events</h1>
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Events</h1>
+            <p class="mt-1 text-sm text-gray-500">Manage university events and announcements.</p>
+        </div>
         @access('events.store')
             <button type="button" x-data x-on:click="$dispatch('open-modal', 'create-event')"
                     class="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">

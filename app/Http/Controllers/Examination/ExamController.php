@@ -19,7 +19,7 @@ class ExamController extends Controller
     {
         $semester  = Semester::where('is_current', true)->first();
         $examTypes = ExamType::with('semester')->where('semester_id', $semester?->id)
-            ->orWhereNull('semester_id')->latest()->orderByDesc('id')->get();
+            ->orWhereNull('semester_id')->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $semesters = Semester::orderByDesc('created_at')->get();
         return view('examinations.types', compact('examTypes', 'semesters', 'semester'));
     }
@@ -33,6 +33,17 @@ class ExamController extends Controller
         ]);
         ExamType::create($validated);
         return back()->with('success', 'Exam type added.');
+    }
+
+    public function updateType(Request $request, ExamType $examType)
+    {
+        $validated = $request->validate([
+            'semester_id'  => 'nullable|exists:semesters,id',
+            'name'         => 'required|string|max:100',
+            'description'  => 'nullable|string',
+        ]);
+        $examType->update($validated);
+        return back()->with('success', 'Exam type updated.');
     }
 
     public function destroyType(ExamType $examType)
@@ -51,7 +62,7 @@ class ExamController extends Controller
         $sessionCourses = SessionCourse::with(['course', 'section'])
             ->whereHas('semester', fn($q) => $q->where('is_current', true))->get();
         $distributions  = MarkDistribution::with(['sessionCourse.course', 'examType'])
-            ->whereHas('sessionCourse.semester', fn($q) => $q->where('is_current', true))->latest()->orderByDesc('id')->get();
+            ->whereHas('sessionCourse.semester', fn($q) => $q->where('is_current', true))->latest()->orderByDesc('id')->paginate($this->adminRowsPerPage())->withQueryString();
         $examTypes      = ExamType::orderBy('name')->get();
 
         return view('examinations.distributions', compact('distributions', 'sessionCourses', 'examTypes', 'semester'));
@@ -71,6 +82,19 @@ class ExamController extends Controller
             $validated
         );
         return back()->with('success', 'Mark distribution saved.');
+    }
+
+    public function updateDistribution(Request $request, MarkDistribution $distribution)
+    {
+        $validated = $request->validate([
+            'session_course_id' => 'required|exists:session_courses,id',
+            'exam_type_id'      => 'required|exists:exam_types,id',
+            'total_marks'       => 'required|numeric|min:1',
+            'pass_marks'        => 'nullable|numeric|min:0|lte:total_marks',
+            'weightage'         => 'required|numeric|min:0.01|max:100',
+        ]);
+        $distribution->update($validated);
+        return back()->with('success', 'Mark distribution updated.');
     }
 
     public function destroyDistribution(MarkDistribution $distribution)
